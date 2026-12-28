@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { fmt, parseTime, dur, planTransport, rankHealth, carePlan } from "../src/calc.mjs";
+import { fmt, parseTime, dur, planTransport, rankHealth, carePlan, resolveDayType, seasonForDate } from "../src/calc.mjs";
 
 const load = async (n) => JSON.parse(await readFile(new URL(`../data/current/${n}.json`, import.meta.url), "utf8"));
 const data = { manifest: await load("manifest"), transporte: await load("transporte"),
-  salud: await load("salud"), cuidados: await load("cuidados") };
+  salud: await load("salud"), cuidados: await load("cuidados"), festivos: await load("datasets/cam-festivos") };
 
 test("Cerceda → Fundación Jiménez Díaz, estar 9:00 laborable", () => {
   const r = planTransport(data, { origin: "cerceda", destination: "fjd", arriveBy: "09:00" });
@@ -310,4 +310,127 @@ test("fmt, parseTime y dur validan y normalizan horas", () => {
   assert.equal(dur(59.6), "1 h 00 min");
   assert.equal(dur(60), "1 h 00 min");
   assert.equal(dur(119.6), "2 h 00 min");
+});
+
+test("resolveDayType aplica fin de semana, festivo regional y festivo local por entidad", () => {
+  const local = resolveDayType({ date: "2026-05-04", holidayScope: "023:02", festivos: data.festivos });
+  assert.equal(local.dayType, "domingo");
+  assert.equal(local.source, "festivo-local");
+  assert.equal(local.holidayName, "Cerceda");
+  assert.equal(local.holidays[0].kind, "local");
+
+  const otherEntity = resolveDayType({ date: "2026-05-04", holidayScope: "023:00", festivos: data.festivos });
+  assert.equal(otherEntity.dayType, "laborable");
+  assert.equal(otherEntity.source, "laborable");
+
+  const otherLocal = resolveDayType({ date: "2026-05-15", holidayScope: "023:00", festivos: data.festivos });
+  assert.equal(otherLocal.dayType, "domingo");
+  assert.match(otherLocal.holidayName, /El Boalo/);
+
+  const regional = resolveDayType({ date: "2026-05-01", holidayScope: "023:02", festivos: data.festivos });
+  assert.equal(regional.dayType, "domingo");
+  assert.equal(regional.source, "festivo-regional");
+  assert.match(regional.holidayName, /Fiesta del Trabajo/);
+
+  const saturdayHoliday = resolveDayType({ date: "2026-05-02", holidayScope: "023:02", festivos: data.festivos });
+  assert.equal(saturdayHoliday.dayType, "sabado");
+  assert.equal(saturdayHoliday.source, "sabado");
+  assert.match(saturdayHoliday.holidayName, /Comunidad de Madrid/);
+
+  const sunday = resolveDayType({ date: "2026-05-03", holidayScope: "023:02", festivos: data.festivos });
+  assert.equal(sunday.dayType, "domingo");
+  assert.equal(sunday.source, "domingo");
+
+  assert.throws(() => resolveDayType({ date: "2026-02-30", holidayScope: "023:02", festivos: data.festivos }), /Fecha no válida/);
+  assert.equal(seasonForDate("2026-08-15"), "agosto");
+  assert.equal(seasonForDate("2026-07-15"), "jul-sep");
+  assert.equal(seasonForDate("2026-09-30"), "jul-sep");
+  assert.equal(seasonForDate("2026-06-30"), "oct-jun");
+});
+
+test("resolveDayType pide modo manual si el año no está publicado y respeta el override", () => {
+  const missing = resolveDayType({ date: "2027-01-04", holidayScope: "023:02", festivos: data.festivos });
+  assert.equal(missing.calendarAvailable, false);
+  assert.equal(missing.needsManual, true);
+  assert.equal(missing.reason, "año-sin-publicar");
+
+  const manual = resolveDayType({ date: "2027-01-04", holidayScope: "023:02", festivos: data.festivos, manualDayType: "domingo" });
+  assert.equal(manual.dayType, "domingo");
+  assert.equal(manual.source, "manual");
+  assert.equal(manual.needsManual, false);
+
+  const forced = resolveDayType({ date: "2026-05-04", holidayScope: "023:02", festivos: data.festivos, manualDayType: "laborable" });
+  assert.equal(forced.dayType, "laborable");
+  assert.equal(forced.source, "manual");
+});
+
+test("planTransport resuelve ida y vuelta con el ámbito de cada extremo", () => {
+  const outboundLocal = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2026-05-04", arriveBy: "09:00" });
+  assert.equal(outboundLocal.dayType, "domingo");
+  assert.equal(outboundLocal.returnDayType, "laborable");
+  assert.equal(outboundLocal.recommended.line, "672");
+  assert.equal(outboundLocal.recommended.dep, "7:30");
+  assert.equal(outboundLocal.recommended.arr, "8:35");
+  assert.equal(outboundLocal.firstReturn.dep, "10:20");
+  assert.equal(outboundLocal.dayInfo.holidayName, "Cerceda");
+  assert.ok(outboundLocal.warnings.some((w) => /Cerceda/.test(w)));
+
+  const returnLocal = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2026-05-15", arriveBy: "09:00" });
+  assert.equal(returnLocal.dayType, "laborable");
+  assert.equal(returnLocal.returnDayType, "domingo");
+  assert.equal(returnLocal.recommended.line, "672A");
+  assert.equal(returnLocal.recommended.dep, "7:28");
+  assert.equal(returnLocal.firstReturn.line, "672");
+  assert.equal(returnLocal.firstReturn.dep, "11:30");
+  assert.match(returnLocal.returnDayInfo.holidayName, /Madrid/);
+});
+
+test("un sábado festivo mantiene horario de sábado; el viernes festivo pasa a domingo", () => {
+  const saturday = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2026-05-02", arriveBy: "09:00" });
+  assert.equal(saturday.dayType, "sabado");
+  assert.equal(saturday.returnDayType, "sabado");
+  assert.match(saturday.dayInfo.holidayName, /Comunidad de Madrid/);
+
+  const friday = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2026-05-01", arriveBy: "09:00" });
+  assert.equal(friday.dayType, "domingo");
+  assert.equal(friday.returnDayType, "domingo");
+  assert.equal(friday.recommended.line, "672");
+  assert.equal(friday.recommended.dep, "7:30");
+});
+
+test("la fecha fija la temporada salvo que se indique otra", () => {
+  const agosto = planTransport(data, { origin: "cerceda", destination: "moncloa", date: "2026-08-15", arriveBy: "10:02" });
+  assert.equal(agosto.season, "agosto");
+  assert.equal(agosto.dayType, "sabado");
+  const explicit = planTransport(data, { origin: "cerceda", destination: "moncloa", date: "2026-08-15", arriveBy: "10:02", season: "oct-jun" });
+  assert.equal(explicit.season, "oct-jun");
+});
+
+test("fecha sin año publicado avisa y admite override manual", () => {
+  const auto = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2027-01-04", arriveBy: "09:00" });
+  assert.equal(auto.dayInfo.calendarAvailable, false);
+  assert.equal(auto.dayInfo.needsManual, true);
+  assert.ok(auto.warnings.some((w) => /Calendario de festivos no disponible para 2027/.test(w)));
+
+  const manual = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2027-01-04", dayType: "domingo", arriveBy: "09:00" });
+  assert.equal(manual.dayType, "domingo");
+  assert.equal(manual.returnDayType, "domingo");
+  assert.equal(manual.recommended.line, "672");
+  assert.equal(manual.recommended.dep, "7:30");
+  assert.throws(() => planTransport(data, { origin: "cerceda", destination: "fjd", date: "04/05/2026" }), /Fecha no válida/);
+});
+
+test("rankHealth expone día de ida, día de vuelta y veredicto conscientes de la fecha", () => {
+  const rows = rankHealth(data, { origin: "cerceda", healthCase: "traumatologia", date: "2026-05-04" });
+  assert.equal(rows.length, 12);
+  const villalba = rows.find((r) => r.hospital === "villalba");
+  assert.equal(villalba.dayType, "domingo");
+  assert.equal(villalba.returnDayType, "laborable");
+  assert.ok(["llegas-y-vuelves", "ida-verificada", "sin-vuelta", "ida-parcial", "por-verificar", "no-llegas"].includes(villalba.verdict));
+  assert.equal(typeof villalba.score, "number");
+  for (const row of rows) {
+    assert.ok(["laborable", "sabado", "domingo"].includes(row.dayType));
+    assert.ok(["laborable", "sabado", "domingo"].includes(row.returnDayType));
+    assert.ok(typeof row.verdict === "string");
+  }
 });

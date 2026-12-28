@@ -3,6 +3,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateFestivos } from "./lib/datasets/festivos.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, "data/current");
@@ -22,6 +23,7 @@ const manifest = await read("manifest.json").catch((e) => { errors.push(`manifes
 const t = await read("transporte.json").catch((e) => { errors.push(`transporte: ${e.message}`); return null; });
 const s = await read("salud.json").catch((e) => { errors.push(`salud: ${e.message}`); return null; });
 const c = await read("cuidados.json").catch((e) => { errors.push(`cuidados: ${e.message}`); return null; });
+const ds = await read("datasets/cam-festivos.json").catch((e) => { errors.push(`datasets.cam-festivos: ${e.message}`); return null; });
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isText = (v) => typeof v === "string" && v.trim().length > 0;
@@ -94,9 +96,34 @@ if (manifest) {
     if (l?.stale && !isText(l.staleReason)) errors.push(`manifest.${layer}: stale sin staleReason`);
     if (l?.staleReason && !l?.stale) errors.push(`manifest.${layer}: staleReason sin stale`);
   }
-  const anyStale = Object.values(manifest.layers ?? {}).some((l) => l?.stale);
-  if (manifest.status !== (anyStale ? "stale" : "ok")) errors.push("manifest: status incoherente con layers.stale");
+  const md = manifest.datasets?.["cam-festivos"];
+  if (!isObj(md)) errors.push("manifest.datasets.cam-festivos: falta");
+  else {
+    if (!Array.isArray(md.layers) || md.layers.length === 0) errors.push("manifest.datasets.cam-festivos.layers: inválido");
+    if (!isDate(md.dataDate)) errors.push("manifest.datasets.cam-festivos.dataDate: inválida");
+    if (!isText(md.source)) errors.push("manifest.datasets.cam-festivos.source: falta");
+    if (typeof md.stale !== "boolean") errors.push("manifest.datasets.cam-festivos.stale: debe ser booleano");
+    if (md.stale && !isText(md.staleReason)) errors.push("manifest.datasets.cam-festivos: stale sin staleReason");
+    if (md.staleReason && !md.stale) errors.push("manifest.datasets.cam-festivos: staleReason sin stale");
+  }
+  const anyStale = [...Object.values(manifest.layers ?? {}), ...Object.values(manifest.datasets ?? {})].some((l) => l?.stale);
+  if (manifest.status !== (anyStale ? "stale" : "ok")) errors.push("manifest: status incoherente con layers/datasets.stale");
 }
+
+if (ds) {
+  for (const problem of validateFestivos(ds)) errors.push(`datasets.cam-festivos: ${problem}`);
+  const md = manifest?.datasets?.["cam-festivos"];
+  if (md) {
+    if (md.dataDate !== ds.meta?.dataDate) errors.push("manifest.datasets.cam-festivos.dataDate no coincide con el dataset");
+    if (md.stale !== ds.meta?.stale) errors.push("manifest.datasets.cam-festivos.stale no coincide con el dataset");
+    if (md.source !== ds.meta?.source) errors.push("manifest.datasets.cam-festivos.source no coincide con el dataset");
+  }
+}
+const knownScopes = new Set(Object.values(ds?.years ?? {}).flatMap((bucket) => Object.keys(bucket?.local ?? {})));
+const checkHolidayScope = (label, value) => {
+  if (typeof value !== "string" || !/^\d{3}:\d{2}$/.test(value)) errors.push(`${label}.holidayScope: clave de ámbito inválida`);
+  else if (ds && !knownScopes.has(value)) errors.push(`${label}.holidayScope: ámbito ${value} inexistente en cam-festivos`);
+};
 
 if (t) {
   checkMeta("transporte", t.meta);
@@ -108,6 +135,7 @@ if (t) {
         errors.push(`transporte.origins.${id}: estructura inválida`);
       if (!isObj(origin.care) || !isText(origin.care.entity) || !isText(origin.care.detail) || !isText(origin.care.phone) || !isUrl(origin.care.url))
         errors.push(`transporte.origins.${id}.care: estructura inválida`);
+      checkHolidayScope(`transporte.origins.${id}`, origin.holidayScope);
       for (const dest of origin.destinations ?? []) {
         if (!t.interchanges?.[dest] && !t.originLines?.[id]?.[dest])
           errors.push(`transporte.origins.${id}: destino desconocido ${dest}`);
@@ -117,6 +145,7 @@ if (t) {
   if (!isObj(t.interchanges) || Object.keys(t.interchanges).length === 0) errors.push("transporte: sin intercambiadores");
   for (const [id, v] of Object.entries(t.interchanges ?? {})) {
     if (!isText(v?.name) || !isText(v?.detail) || !isText(v?.lines)) errors.push(`transporte.interchanges.${id}: estructura inválida`);
+    checkHolidayScope(`transporte.interchanges.${id}`, v?.holidayScope);
   }
   if (!isObj(t.originLines)) errors.push("transporte.originLines: falta");
   else {
@@ -345,6 +374,7 @@ if (s) {
   if (!isObj(s.hospitals) || Object.keys(s.hospitals).length !== EXPECTED.hospitals) errors.push(`salud: deben ser ${EXPECTED.hospitals} hospitales`);
   for (const [id, v] of Object.entries(s.hospitals ?? {})) {
     if (!isObj(v) || !isText(v.name) || typeof v.travelVerified !== "boolean") errors.push(`salud.hospitals.${id}: estructura inválida`);
+    checkHolidayScope(`salud.hospitals.${id}`, v?.holidayScope);
   }
   if (!Array.isArray(s.waits) || s.waits.length === 0) errors.push("salud: sin demoras");
   const seen = new Set();

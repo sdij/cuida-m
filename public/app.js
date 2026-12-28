@@ -21,8 +21,13 @@ const noticeBlock = (notice) => notice ? `${esc(notice.text)} <span class="note"
 const confidenceNote = (r) => r.travelConfidence === "verificado" ? ""
   : r.travelConfidence === "parcial" ? "; viaje parcial: salida verificada, llegada estimada"
     : `; ${r.travelConfidence === "estimado" ? "viaje estimado, sin horario verificado" : "viaje por verificar"}`;
-const LAYERS = ["manifest", "transporte", "salud", "cuidados"];
-const LAYER_LABELS = { manifest: "Manifiesto", transporte: "Transporte", salud: "Salud", cuidados: "Cuidados" };
+const LAYERS = ["manifest", "transporte", "salud", "cuidados", "datasets/cam-festivos"];
+const DATASET_ID = "cam-festivos";
+const LAYER_LABELS = { manifest: "Manifiesto", transporte: "Transporte", salud: "Salud", cuidados: "Cuidados",
+  "datasets/cam-festivos": "Festivos" };
+const DAY_LABELS = { laborable: "laborable", sabado: "sábado", domingo: "domingo/festivo" };
+const dayLabel = (type) => DAY_LABELS[type] ?? type;
+const holidayNote = (info) => info?.holidayName ? ` (${info.holidayName})` : "";
 const TAB_REQUIREMENTS = { transporte: ["transporte", "salud"], salud: ["transporte", "salud"], cuidados: ["transporte", "cuidados"] };
 const TAB_OUT = { transporte: "t-out", salud: "s-out", cuidados: "c-out" };
 let data = {};
@@ -142,17 +147,22 @@ function populateUi() {
     : "";
   $("s-legal").innerHTML = salud ? noticeBlock(salud.notices?.guarantee180) : "";
   const L = data.manifest?.layers;
+  const D = data.manifest?.datasets;
   $("sources").textContent = L
-    ? `Fuentes: ${L.transporte?.source ?? "?"}; ${L.salud?.source ?? "?"}; ${L.cuidados?.source ?? "?"}. Versión de datos ${data.manifest.version}.`
+    ? `Fuentes: ${L.transporte?.source ?? "?"}; ${L.salud?.source ?? "?"}; ${L.cuidados?.source ?? "?"}; festivos: ${D?.[DATASET_ID]?.source ?? "?"}. Versión de datos ${data.manifest.version}.`
     : "Fuentes no disponibles hasta cargar el manifiesto.";
 }
 
 function renderFreshness() {
   const L = data.manifest?.layers;
-  const stale = L ? Object.entries(L).filter(([, v]) => v?.stale) : [];
+  const D = data.manifest?.datasets;
+  const stale = [
+    ...(L ? Object.entries(L) : []),
+    ...(D ? Object.entries(D) : []),
+  ].filter(([, v]) => v?.stale).map(([k, v]) => [LAYER_LABELS[k] ?? k, v]);
   const staleText = stale.map(([k, v]) => `${k}${v.staleReason ? ` (${v.staleReason})` : ""}`).join("; ");
   let html = L
-    ? `Datos: Transporte ${esc(L.transporte?.checkedOn ?? "sin fecha")} · Salud corte ${esc(L.salud?.cut ?? "sin fecha")} · Cuidados ${esc(L.cuidados?.cut ?? "sin fecha")}`
+    ? `Datos: Transporte ${esc(L.transporte?.checkedOn ?? "sin fecha")} · Salud corte ${esc(L.salud?.cut ?? "sin fecha")} · Cuidados ${esc(L.cuidados?.cut ?? "sin fecha")} · Festivos ${esc(D?.[DATASET_ID]?.checkedOn ?? "sin fecha")}`
     : "Manifiesto de datos no disponible.";
   if (stale.length) html += `<br><strong>Actualización pendiente:</strong> ${esc(staleText)}. Se muestra la última versión verificada.`;
   const failed = Object.entries(layerErrors);
@@ -163,6 +173,15 @@ function renderFreshness() {
   $("freshness").classList.toggle("warn", stale.length > 0 || failed.length > 0);
   const retry = $("retry-load");
   if (retry) retry.addEventListener("click", () => { retry.disabled = true; start(); });
+}
+
+function syncDayControls(prefix) {
+  const tab = prefix === "t" ? "transporte" : "salud";
+  const blocked = missingLayers(TAB_REQUIREMENTS[tab]).length > 0;
+  const date = $(`${prefix}-date`).value;
+  const manual = $(`${prefix}-manual`).checked;
+  $(`${prefix}-day`).disabled = blocked || Boolean(date && !manual);
+  if (prefix === "t") $("t-season").disabled = blocked || Boolean(date);
 }
 
 function applyLayerAvailability() {
@@ -181,6 +200,8 @@ function applyLayerAvailability() {
       out.innerHTML = "";
     }
   }
+  syncDayControls("t");
+  syncDayControls("s");
 }
 
 async function load() {
@@ -188,8 +209,9 @@ async function load() {
   data = {};
   layerErrors = {};
   for (const result of results) {
-    if (result.ok) data[result.name] = result.data;
-    else layerErrors[result.name] = result.error;
+    if (!result.ok) layerErrors[result.name] = result.error;
+    else if (result.name === "datasets/cam-festivos") data.festivos = result.data;
+    else data[result.name] = result.data;
   }
   populateUi();
   renderFreshness();
@@ -229,8 +251,13 @@ $("t-go").addEventListener("click", () => {
     const inputs = { arriveBy: $("t-time").value,
       durationMin: numberInput("t-dur", "la duración de la cita", 5, 720),
       marginMin: numberInput("t-margin", "el margen", 0, 240) };
+    const date = $("t-date").value;
+    const manual = $("t-manual").checked;
+    const calendar = date
+      ? { date, ...(manual ? { dayType: $("t-day").value } : {}) }
+      : { dayType: $("t-day").value, season: $("t-season").value };
     const r = planTransport(requireData("transporte", "salud"), { origin: $("t-origin").value, destination: $("t-dest").value,
-      dayType: $("t-day").value, season: $("t-season").value, ...inputs });
+      ...calendar, ...inputs });
     const back = !r.firstReturn.available
       ? "Sin vuelta verificada tras la cita."
       : r.firstReturn.estimated
@@ -240,6 +267,7 @@ $("t-go").addEventListener("click", () => {
     $("t-out").className = `out ${VERDICT_CLASS[r.verdict] ?? ""}`;
     $("t-out").innerHTML = `<h2>${esc(r.headline)}</h2>
       <p class="note"><strong>Resultado:</strong> ${verdictLabel(r.verdict, VERDICT_LABELS)} · <strong>Fiabilidad:</strong> ${esc(CONFIDENCE_LABELS[r.scheduleConfidence] ?? r.scheduleConfidence)}</p>
+      ${r.date ? `<p class="note"><strong>Calendario:</strong> ${esc(r.date)} · ida ${esc(dayLabel(r.dayType))}${esc(holidayNote(r.dayInfo))} · vuelta ${esc(dayLabel(r.returnDayType))}${esc(holidayNote(r.returnDayInfo))} · temporada ${esc(r.season)}.</p>` : ""}
       ${r.estimateReason ? `<p class="note"><strong>Motivo:</strong> ${esc(REASON_LABELS[r.estimateReason] ?? r.estimateReason)}.</p>` : ""}
       ${r.departureWindow ? `<p><strong>Franja de salida orientativa:</strong> ${esc(shareWindowLabel(r.departureWindow))}${r.departureWindow.dayOffset === -1 ? " (el día anterior)" : ""}.</p>` : ""}
       <p><strong>Ruta:</strong> ${esc(r.route)} · ≈${esc(r.oneWayMin)} min por trayecto (${esc(r.oneWayRange[0])}-${esc(r.oneWayRange[1])}), ${esc(r.transfers)} transbordo(s). Riesgo si pierdes el autobús: ${esc(r.risk)}.</p>
@@ -258,11 +286,22 @@ $("t-go").addEventListener("click", () => {
 
 $("s-go").addEventListener("click", () => {
   try {
-    const rows = rankHealth(requireData("transporte", "salud"), { origin: $("s-origin").value, healthCase: $("s-case").value, preference: $("s-pref").value });
+    const date = $("s-date").value;
+    const manual = $("s-manual").checked;
+    const calendar = date
+      ? { date, ...(manual ? { dayType: $("s-day").value } : {}) }
+      : { dayType: $("s-day").value };
+    const rows = rankHealth(requireData("transporte", "salud"), { origin: $("s-origin").value, healthCase: $("s-case").value,
+      preference: $("s-pref").value, ...calendar });
     syncHashFromControls();
     $("s-out").innerHTML = rows.length
-      ? `<ol>${rows.map((r) => `<li><strong>${esc(r.hospitalName)}</strong> — puntuación ${esc(r.score)}
-        (demora media ${esc(r.meanWaitDays)} días, ${esc(r.patients)} pacientes; viaje ≈${esc(r.oneWayMin)} min, ${esc(r.transfers)} transbordo(s)${r.status === "verificado-poco-razonable" ? "; poco razonable" : ""}${confidenceNote(r)})<br><span class="note">${esc(r.route)}</span></li>`).join("")}</ol>`
+      ? `<ol>${rows.map((r) => {
+        const dayNote = r.date
+          ? ` · ${esc(r.date)}: ida ${esc(dayLabel(r.dayType))}${esc(holidayNote(r.dayInfo))}, vuelta ${esc(dayLabel(r.returnDayType))}${esc(holidayNote(r.returnDayInfo))}`
+          : "";
+        return `<li><strong>${esc(r.hospitalName)}</strong> — puntuación ${esc(r.score)}
+        (demora media ${esc(r.meanWaitDays)} días, ${esc(r.patients)} pacientes; viaje ≈${esc(r.oneWayMin)} min, ${esc(r.transfers)} transbordo(s)${r.status === "verificado-poco-razonable" ? "; poco razonable" : ""}${confidenceNote(r)}; ${verdictLabel(r.verdict, VERDICT_LABELS)}${dayNote})<br><span class="note">${esc(r.route)}</span></li>`;
+      }).join("")}</ol>`
       : `<p class="warn">No hay esperas publicadas para ese caso.</p>`;
   } catch (e) {
     $("s-out").innerHTML = `<p class="warn">${esc(e?.message ?? "No se pudo comparar los hospitales.")}</p>`;
@@ -315,12 +354,17 @@ $("c-go").addEventListener("click", () => {
 });
 
 // --- Limpiar: controles por defecto, sin hash y panel de resultados vacío ---
+function setControlValue(id, value) {
+  const el = $(id);
+  if (el.type === "checkbox") el.checked = value === "1" || value === "true";
+  else if (el.tagName === "SELECT" && !value) el.selectedIndex = 0;
+  else el.value = value ?? "";
+}
+
 $("t-clear").addEventListener("click", () => {
   clearHash();
-  for (const [id, value] of Object.entries(DEFAULT_TRANSPORT_CONTROLS)) {
-    if (value) $(id).value = value;
-    else $(id).selectedIndex = 0;
-  }
+  for (const [id, value] of Object.entries(DEFAULT_TRANSPORT_CONTROLS)) setControlValue(id, value);
+  syncDayControls("t");
   $("t-out").className = "out";
   $("t-out").innerHTML = "";
 });
@@ -330,6 +374,10 @@ $("s-clear").addEventListener("click", () => {
   $("s-origin").selectedIndex = 0;
   $("s-case").selectedIndex = 0;
   $("s-pref").value = "equilibrio";
+  setControlValue("s-date", "");
+  setControlValue("s-manual", "0");
+  setControlValue("s-day", "laborable");
+  syncDayControls("s");
   $("s-out").innerHTML = "";
 });
 
@@ -346,6 +394,8 @@ $("c-clear").addEventListener("click", () => {
 // El enlace compartible sigue a los controles: cambiar cualquiera de ellos
 // actualiza el hash sin esperar a pulsar el botón de cálculo.
 for (const [, id] of SHARE_FIELDS) $(id).addEventListener("change", syncHashFromControls);
+for (const id of ["t-date", "t-manual"]) $(id).addEventListener("change", () => syncDayControls("t"));
+for (const id of ["s-date", "s-manual"]) $(id).addEventListener("change", () => syncDayControls("s"));
 
 // Arranque secuencial: los selects se pueblan en load(), así que el hash
 // compartido solo puede restaurarse después (antes, la carrera dejaba los
@@ -359,6 +409,8 @@ async function start() {
     $("freshness").textContent = "Cargando fechas de los datos…";
     await load();
     const applied = applyControlsFromHash();
+    syncDayControls("t");
+    syncDayControls("s");
     if (applied) {
       const tab = TAB_FOR_PREFIX.find(([prefix]) => applied.some((id) => id.startsWith(prefix)));
       if (tab) $(tab[1]).click();

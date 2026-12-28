@@ -1017,7 +1017,8 @@
         "detail": "integra El Boalo-Cerceda-Mataelpino, Manzanares el Real, Soto del Real y Miraflores de la Sierra; sede central en C/ La Paloma, 1, Soto del Real. Pide cita previa con tu trabajador/a social: el informe social lo emite Atención Social Primaria. Despachos locales y horarios fuera de la sede: confírmalos al llamar.",
         "phone": "91 848 00 70",
         "url": "https://www.mancomunidadlascanadas.es/"
-      }
+      },
+      "holidayScope": "023:02"
     },
     "el-boalo": {
       "name": "El Boalo",
@@ -1034,7 +1035,8 @@
         "detail": "integra El Boalo-Cerceda-Mataelpino, Manzanares el Real, Soto del Real y Miraflores de la Sierra; sede central en C/ La Paloma, 1, Soto del Real. Pide cita previa con tu trabajador/a social: el informe social lo emite Atención Social Primaria. Despachos locales y horarios fuera de la sede: confírmalos al llamar.",
         "phone": "91 848 00 70",
         "url": "https://www.mancomunidadlascanadas.es/"
-      }
+      },
+      "holidayScope": "023:00"
     },
     "mataelpino": {
       "name": "Mataelpino",
@@ -1051,7 +1053,8 @@
         "detail": "integra El Boalo-Cerceda-Mataelpino, Manzanares el Real, Soto del Real y Miraflores de la Sierra; sede central en C/ La Paloma, 1, Soto del Real. Pide cita previa con tu trabajador/a social: el informe social lo emite Atención Social Primaria. Despachos locales y horarios fuera de la sede: confírmalos al llamar.",
         "phone": "91 848 00 70",
         "url": "https://www.mancomunidadlascanadas.es/"
-      }
+      },
+      "holidayScope": "023:03"
     },
     "moralzarzal": {
       "name": "Moralzarzal",
@@ -1068,7 +1071,8 @@
         "detail": "la Mancomunidad THAM (Torrelodones, Hoyo de Manzanares, Alpedrete y Moralzarzal) presta la Atención Social Primaria; centro en C/ Iglesia, 7, Moralzarzal, con cita previa. El informe social lo emite tu trabajador/a social de referencia.",
         "phone": "91 849 47 21",
         "url": "https://www.mancomunidad-tham.es/contacto/"
-      }
+      },
+      "holidayScope": "090:00"
     },
     "collado-villalba": {
       "name": "Collado Villalba",
@@ -1085,7 +1089,8 @@
         "detail": "servicio municipal propio (sin mancomunidad), en Plaza Príncipe de España, s/n, Collado Villalba. Es la puerta de entrada para dependencia: pide cita con una trabajadora social.",
         "phone": "91 850 69 11",
         "url": "https://www.colladovillalba.es/servicios-sociales"
-      }
+      },
+      "holidayScope": "047:00"
     },
     "manzanares-el-real": {
       "name": "Manzanares el Real",
@@ -1102,7 +1107,8 @@
         "detail": "integra Manzanares el Real junto a El Boalo-Cerceda-Mataelpino, Soto del Real y Miraflores de la Sierra; sede central en C/ La Paloma, 1, Soto del Real, y despacho local en el Centro de Atención Ciudadana (C/ Peña Sacra, s/n) con cita previa según el ayuntamiento: confírmalo al llamar. El informe social lo emite Atención Social Primaria.",
         "phone": "91 848 00 70",
         "url": "https://www.mancomunidadlascanadas.es/"
-      }
+      },
+      "holidayScope": "082:00"
     },
     "soto-del-real": {
       "name": "Soto del Real",
@@ -1119,7 +1125,8 @@
         "detail": "la sede central de la Mancomunidad Las Cañadas está en tu municipio: C/ La Paloma, 1, Soto del Real (Hogar del Pensionista), con cita previa. Integra también El Boalo-Cerceda-Mataelpino, Manzanares el Real y Miraflores de la Sierra. El informe social lo emite Atención Social Primaria.",
         "phone": "91 848 00 70",
         "url": "https://www.mancomunidadlascanadas.es/"
-      }
+      },
+      "holidayScope": "144:00"
     },
     "colmenar-viejo": {
       "name": "Colmenar Viejo",
@@ -1135,7 +1142,8 @@
         "detail": "servicio municipal propio (sin mancomunidad), en el Edificio Municipal La Estación, C/ Carlos Aragón Cancela, 5, Colmenar Viejo, lunes a viernes de 9:00 a 14:00 según el ayuntamiento. Pide cita con tu trabajador/a social para el informe social.",
         "phone": "91 138 00 95",
         "url": "https://colmenarviejo.com/ayuntamiento/concejalias/politica-social"
-      }
+      },
+      "holidayScope": "045:00"
     },
     "alpedrete": {
       "name": "Alpedrete",
@@ -1152,7 +1160,8 @@
         "detail": "la Mancomunidad THAM (Torrelodones, Hoyo de Manzanares, Alpedrete y Moralzarzal) presta la Atención Social Primaria; centro en C/ Pozo Nuevo, 4-6, Alpedrete, con cita previa. El informe social lo emite tu trabajador/a social de referencia.",
         "phone": "91 850 80 80",
         "url": "https://www.mancomunidad-tham.es/contacto/"
-      }
+      },
+      "holidayScope": "010:00"
     },
     "guadarrama": {
       "name": "Guadarrama",
@@ -1169,39 +1178,46 @@
         "detail": "integra Guadarrama, Cercedilla, Collado Mediano, Becerril de la Sierra, Los Molinos y Navacerrada; sede en C/ Recaredo Collar, 6, Guadarrama, con cita previa imprescindible según la mancomunidad. El informe social lo emite Atención Social Primaria.",
         "phone": "91 854 12 17",
         "url": "https://mancomunidad-lamaliciosa.org/"
-      }
+      },
+      "holidayScope": "068:00"
     }
   },
   "interchanges": {
     "hospital": {
       "name": "Hospital Universitario General de Villalba",
       "detail": "Parada Hospital General de Villalba, en Collado Villalba",
-      "lines": "720"
+      "lines": "720",
+      "holidayScope": "047:00"
     },
     "collado": {
       "name": "Estación de Collado Villalba",
       "detail": "Estación de autobuses de Collado Villalba (junto a Cercanías)",
-      "lines": "720"
+      "lines": "720",
+      "holidayScope": "047:00"
     },
     "moncloa": {
       "name": "Intercambiador de Moncloa",
       "detail": "Madrid, intercambiador de Moncloa",
-      "lines": "672 y 672A"
+      "lines": "672 y 672A",
+      "holidayScope": "079:00"
     },
     "colmenar": {
       "name": "Estación de Colmenar Viejo",
       "detail": "Estación de Cercanías de Colmenar Viejo (la 724 para en el casco, no en la estación)",
-      "lines": "720 y 724"
+      "lines": "720 y 724",
+      "holidayScope": "045:00"
     },
     "plaza-castilla": {
       "name": "Plaza de Castilla",
       "detail": "Madrid, intercambiador de Plaza de Castilla (con parada previa en Ramón y Cajal y La Paz en varias líneas)",
-      "lines": "876 y 724"
+      "lines": "876 y 724",
+      "holidayScope": "079:00"
     },
     "escorial": {
       "name": "Hospital El Escorial",
       "detail": "Hospital El Escorial, en San Lorenzo de El Escorial",
-      "lines": "660"
+      "lines": "660",
+      "holidayScope": "131:00"
     }
   },
   "pdfSources": [

@@ -1,0 +1,1261 @@
+{
+  "meta": {
+    "id": "cam-festivos",
+    "source": "Comunidad de Madrid, datos abiertos: festivos regionales y locales",
+    "url": "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f",
+    "resources": {
+      "local": "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/db6a3cb0-5504-4db8-9fe7-e42af1ae329b/download/festivos_locales.json",
+      "regional": "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/975f579d-92c2-42de-bfa9-aff5bd164586/download/festivos_regionales.json"
+    },
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "Comunidad de Madrid",
+    "dataDate": "2026-01-13",
+    "checkedOn": "27 de diciembre de 2026",
+    "stale": false,
+    "limitations": [
+      "El recurso oficial cubre el año en curso; si el año elegido no está publicado se pide seleccionar el tipo de día manualmente.",
+      "Un festivo local no implica necesariamente horario de domingo en el autobús interurbano; confirma en CRTM.",
+      "No se extrapolan calendarios de años no publicados ni se inventan festivos locales."
+    ]
+  },
+  "years": {
+    "2026": {
+      "regional": [
+        {
+          "date": "2026-01-01",
+          "name": "Año Nuevo"
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Epifanía del Señor"
+        },
+        {
+          "date": "2026-04-02",
+          "name": "Jueves Santo"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Viernes Santo"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Fiesta del Trabajo"
+        },
+        {
+          "date": "2026-05-02",
+          "name": "Fiesta Comunidad de Madrid"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Asunción de la Virgen"
+        },
+        {
+          "date": "2026-10-12",
+          "name": "Fiesta Nacional de España"
+        },
+        {
+          "date": "2026-11-02",
+          "name": "Todos los Santos"
+        },
+        {
+          "date": "2026-12-07",
+          "name": "Día de la Constitución Española"
+        },
+        {
+          "date": "2026-12-08",
+          "name": "Inmaculada Concepción"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Natividad del Señor"
+        }
+      ],
+      "local": {
+        "002:00": {
+          "name": "Ajalvir",
+          "dates": [
+            "2026-02-03",
+            "2026-05-15"
+          ]
+        },
+        "003:00": {
+          "name": "Alameda del Valle",
+          "dates": [
+            "2026-07-17",
+            "2026-07-27"
+          ]
+        },
+        "005:00": {
+          "name": "Alcalá de Henares",
+          "dates": [
+            "2026-08-06",
+            "2026-10-09"
+          ]
+        },
+        "006:00": {
+          "name": "Alcobendas",
+          "dates": [
+            "2026-01-24",
+            "2026-05-15"
+          ]
+        },
+        "007:00": {
+          "name": "Alcorcón",
+          "dates": [
+            "2026-04-06",
+            "2026-09-08"
+          ]
+        },
+        "008:00": {
+          "name": "Aldea del Fresno",
+          "dates": [
+            "2026-01-17",
+            "2026-06-29"
+          ]
+        },
+        "009:00": {
+          "name": "Algete",
+          "dates": [
+            "2026-09-11",
+            "2026-09-14"
+          ]
+        },
+        "010:00": {
+          "name": "Alpedrete",
+          "dates": [
+            "2026-05-21",
+            "2026-05-22"
+          ]
+        },
+        "011:00": {
+          "name": "Ambite",
+          "dates": [
+            "2026-05-04",
+            "2026-09-14"
+          ]
+        },
+        "012:00": {
+          "name": "Anchuelo",
+          "dates": [
+            "2026-04-29",
+            "2026-04-30"
+          ]
+        },
+        "013:00": {
+          "name": "Aranjuez",
+          "dates": [
+            "2026-05-29",
+            "2026-09-04"
+          ]
+        },
+        "014:00": {
+          "name": "Arganda del Rey",
+          "dates": [
+            "2026-09-11",
+            "2026-09-14"
+          ]
+        },
+        "015:00": {
+          "name": "Arroyomolinos",
+          "dates": [
+            "2026-06-04",
+            "2026-06-05"
+          ]
+        },
+        "017:00": {
+          "name": "Batres",
+          "dates": [
+            "2026-02-09",
+            "2026-08-31"
+          ]
+        },
+        "018:00": {
+          "name": "Becerril de la Sierra",
+          "dates": [
+            "2026-08-17",
+            "2026-09-14"
+          ]
+        },
+        "019:00": {
+          "name": "Belmonte de Tajo",
+          "dates": [
+            "2026-05-15",
+            "2026-09-08"
+          ]
+        },
+        "020:00": {
+          "name": "Berzosa del Lozoya",
+          "dates": [
+            "2026-04-30",
+            "2026-10-30"
+          ]
+        },
+        "022:00": {
+          "name": "Boadilla del Monte",
+          "dates": [
+            "2026-06-01",
+            "2026-10-05"
+          ]
+        },
+        "024:00": {
+          "name": "Braojos",
+          "dates": [
+            "2026-01-22",
+            "2026-09-08"
+          ]
+        },
+        "025:00": {
+          "name": "Brea de Tajo",
+          "dates": [
+            "2026-10-05",
+            "2026-10-06"
+          ]
+        },
+        "027:00": {
+          "name": "Buitrago del Lozoya",
+          "dates": [
+            "2026-08-14",
+            "2026-09-15"
+          ]
+        },
+        "028:00": {
+          "name": "Bustarviejo",
+          "dates": [
+            "2026-05-15",
+            "2026-09-14"
+          ]
+        },
+        "029:00": {
+          "name": "Cabanillas de la Sierra",
+          "dates": [
+            "2026-06-05",
+            "2026-12-04"
+          ]
+        },
+        "031:00": {
+          "name": "Cadalso de los Vidrios",
+          "dates": [
+            "2026-04-06",
+            "2026-09-14"
+          ]
+        },
+        "032:00": {
+          "name": "Camarma de Esteruelas",
+          "dates": [
+            "2026-09-03",
+            "2026-09-04"
+          ]
+        },
+        "033:00": {
+          "name": "Campo Real",
+          "dates": [
+            "2026-05-15",
+            "2026-09-14"
+          ]
+        },
+        "034:00": {
+          "name": "Canencia",
+          "dates": [
+            "2026-04-06",
+            "2026-10-13"
+          ]
+        },
+        "035:00": {
+          "name": "Carabaña",
+          "dates": [
+            "2026-09-14",
+            "2026-12-14"
+          ]
+        },
+        "036:00": {
+          "name": "Casarrubuelos",
+          "dates": [
+            "2026-05-04",
+            "2026-07-24"
+          ]
+        },
+        "037:00": {
+          "name": "Cenicientos",
+          "dates": [
+            "2026-05-15",
+            "2026-08-14"
+          ]
+        },
+        "038:00": {
+          "name": "Cercedilla",
+          "dates": [
+            "2026-01-20",
+            "2026-09-08"
+          ]
+        },
+        "051:00": {
+          "name": "Chapinería",
+          "dates": [
+            "2026-03-02",
+            "2026-10-05"
+          ]
+        },
+        "052:00": {
+          "name": "Chinchón",
+          "dates": [
+            "2026-08-14",
+            "2026-08-17"
+          ]
+        },
+        "040:00": {
+          "name": "Ciempozuelos",
+          "dates": [
+            "2026-09-14",
+            "2026-09-15"
+          ]
+        },
+        "041:00": {
+          "name": "Cobeña",
+          "dates": [
+            "2026-05-08",
+            "2026-10-02"
+          ]
+        },
+        "046:00": {
+          "name": "Collado Mediano",
+          "dates": [
+            "2026-01-23",
+            "2026-01-26"
+          ]
+        },
+        "047:00": {
+          "name": "Collado Villalba",
+          "dates": [
+            "2026-06-12",
+            "2026-07-24"
+          ]
+        },
+        "042:00": {
+          "name": "Colmenar del Arroyo",
+          "dates": [
+            "2026-01-22",
+            "2026-09-11"
+          ]
+        },
+        "045:00": {
+          "name": "Colmenar Viejo",
+          "dates": [
+            "2026-08-31",
+            "2026-09-01"
+          ]
+        },
+        "044:00": {
+          "name": "Colmenarejo",
+          "dates": [
+            "2026-05-15",
+            "2026-07-24"
+          ]
+        },
+        "048:00": {
+          "name": "Corpa",
+          "dates": [
+            "2026-05-15",
+            "2026-09-14"
+          ]
+        },
+        "049:00": {
+          "name": "Coslada",
+          "dates": [
+            "2026-05-15",
+            "2026-06-08"
+          ]
+        },
+        "050:00": {
+          "name": "Cubas de la Sagra",
+          "dates": [
+            "2026-02-03",
+            "2026-09-14"
+          ]
+        },
+        "053:00": {
+          "name": "Daganzo de Arriba",
+          "dates": [
+            "2026-06-12",
+            "2026-09-07"
+          ]
+        },
+        "004:00": {
+          "name": "El Álamo",
+          "dates": [
+            "2026-05-15",
+            "2026-09-02"
+          ]
+        },
+        "016:00": {
+          "name": "El Atazar",
+          "dates": [
+            "2026-05-04",
+            "2026-11-25"
+          ]
+        },
+        "021:00": {
+          "name": "El Berrueco",
+          "dates": [
+            "2026-05-11",
+            "2026-05-12"
+          ]
+        },
+        "023:02": {
+          "name": "Cerceda",
+          "dates": [
+            "2026-05-04",
+            "2026-09-14"
+          ]
+        },
+        "023:00": {
+          "name": "El Boalo",
+          "dates": [
+            "2026-01-20",
+            "2026-05-15"
+          ]
+        },
+        "023:03": {
+          "name": "Mataelpino",
+          "dates": [
+            "2026-02-05",
+            "2026-08-24"
+          ]
+        },
+        "054:00": {
+          "name": "El Escorial",
+          "dates": [
+            "2026-06-11",
+            "2026-09-07"
+          ]
+        },
+        "086:00": {
+          "name": "El Molar",
+          "dates": [
+            "2026-05-14",
+            "2026-05-15"
+          ]
+        },
+        "168:01": {
+          "name": "El Espartal",
+          "dates": [
+            "2026-03-20",
+            "2026-10-09"
+          ]
+        },
+        "168:00": {
+          "name": "El Vellón",
+          "dates": [
+            "2026-10-02",
+            "2026-10-05"
+          ]
+        },
+        "055:00": {
+          "name": "Estremera",
+          "dates": [
+            "2026-10-13",
+            "2026-10-16"
+          ]
+        },
+        "056:00": {
+          "name": "Fresnedillas de la Oliva",
+          "dates": [
+            "2026-01-20",
+            "2026-08-24"
+          ]
+        },
+        "057:00": {
+          "name": "Fresno de Torote",
+          "dates": [
+            "2026-08-13",
+            "2026-08-14"
+          ]
+        },
+        "058:00": {
+          "name": "Fuenlabrada",
+          "dates": [
+            "2026-09-14",
+            "2026-12-26"
+          ]
+        },
+        "059:00": {
+          "name": "Fuente el Saz de Jarama",
+          "dates": [
+            "2026-09-07",
+            "2026-09-08"
+          ]
+        },
+        "060:00": {
+          "name": "Fuentidueña de Tajo",
+          "dates": [
+            "2026-09-14",
+            "2026-09-15"
+          ]
+        },
+        "061:00": {
+          "name": "Galapagar",
+          "dates": [
+            "2026-05-15",
+            "2026-09-14"
+          ]
+        },
+        "062:00": {
+          "name": "Garganta de los Montes",
+          "dates": [
+            "2026-05-15",
+            "2026-10-05"
+          ]
+        },
+        "063:00": {
+          "name": "Gargantilla del Lozoya y Pinilla de Buitrago",
+          "dates": [
+            "2026-03-21",
+            "2026-08-24"
+          ]
+        },
+        "064:00": {
+          "name": "Gascones",
+          "dates": [
+            "2026-08-03",
+            "2026-10-05"
+          ]
+        },
+        "065:00": {
+          "name": "Getafe",
+          "dates": [
+            "2026-05-14",
+            "2026-05-25"
+          ]
+        },
+        "066:00": {
+          "name": "Griñón",
+          "dates": [
+            "2026-06-17",
+            "2026-08-14"
+          ]
+        },
+        "067:00": {
+          "name": "Guadalix de la Sierra",
+          "dates": [
+            "2026-05-15",
+            "2026-09-08"
+          ]
+        },
+        "068:00": {
+          "name": "Guadarrama",
+          "dates": [
+            "2026-09-29",
+            "2026-10-05"
+          ]
+        },
+        "070:00": {
+          "name": "Horcajo de la Sierra-Aoslos",
+          "dates": [
+            "2026-05-15",
+            "2026-08-17"
+          ]
+        },
+        "071:00": {
+          "name": "Horcajuelo de la Sierra",
+          "dates": [
+            "2026-06-15",
+            "2026-12-04"
+          ]
+        },
+        "072:00": {
+          "name": "Hoyo de Manzanares",
+          "dates": [
+            "2026-09-07",
+            "2026-09-08"
+          ]
+        },
+        "073:00": {
+          "name": "Humanes de Madrid",
+          "dates": [
+            "2026-08-08",
+            "2026-09-21"
+          ]
+        },
+        "001:00": {
+          "name": "La Acebeda",
+          "dates": [
+            "2026-01-19",
+            "2026-09-29"
+          ]
+        },
+        "030:00": {
+          "name": "La Cabrera",
+          "dates": [
+            "2026-06-12",
+            "2026-10-19"
+          ]
+        },
+        "138:00": {
+          "name": "La Serna del Monte",
+          "dates": [
+            "2026-08-27",
+            "2026-08-28"
+          ]
+        },
+        "127:00": {
+          "name": "Las Rozas de Madrid",
+          "dates": [
+            "2026-05-04",
+            "2026-09-29"
+          ]
+        },
+        "074:00": {
+          "name": "Leganés",
+          "dates": [
+            "2026-08-14",
+            "2026-10-09"
+          ]
+        },
+        "075:00": {
+          "name": "Loeches",
+          "dates": [
+            "2026-09-10",
+            "2026-09-11"
+          ]
+        },
+        "087:00": {
+          "name": "Los Molinos",
+          "dates": [
+            "2026-01-20",
+            "2026-09-14"
+          ]
+        },
+        "137:00": {
+          "name": "Los Santos de la Humosa",
+          "dates": [
+            "2026-05-15",
+            "2026-09-08"
+          ]
+        },
+        "076:00": {
+          "name": "Lozoya",
+          "dates": [
+            "2026-08-06",
+            "2026-10-06"
+          ]
+        },
+        "078:00": {
+          "name": "Madarcos",
+          "dates": [
+            "2026-03-02",
+            "2026-07-27"
+          ]
+        },
+        "079:00": {
+          "name": "Madrid",
+          "dates": [
+            "2026-05-15",
+            "2026-11-09"
+          ]
+        },
+        "080:00": {
+          "name": "Majadahonda",
+          "dates": [
+            "2026-09-14",
+            "2026-11-25"
+          ]
+        },
+        "082:00": {
+          "name": "Manzanares el Real",
+          "dates": [
+            "2026-05-25",
+            "2026-09-14"
+          ]
+        },
+        "083:00": {
+          "name": "Meco",
+          "dates": [
+            "2026-09-10",
+            "2026-09-11"
+          ]
+        },
+        "084:00": {
+          "name": "Mejorada del Campo",
+          "dates": [
+            "2026-09-21",
+            "2026-09-22"
+          ]
+        },
+        "085:00": {
+          "name": "Miraflores de la Sierra",
+          "dates": [
+            "2026-02-03",
+            "2026-05-15"
+          ]
+        },
+        "089:00": {
+          "name": "Moraleja de Enmedio",
+          "dates": [
+            "2026-09-07",
+            "2026-09-08"
+          ]
+        },
+        "090:00": {
+          "name": "Moralzarzal",
+          "dates": [
+            "2026-09-24",
+            "2026-09-25"
+          ]
+        },
+        "091:00": {
+          "name": "Morata de Tajuña",
+          "dates": [
+            "2026-05-15",
+            "2026-09-08"
+          ]
+        },
+        "092:00": {
+          "name": "Móstoles",
+          "dates": [
+            "2026-05-15",
+            "2026-09-12"
+          ]
+        },
+        "093:00": {
+          "name": "Navacerrada",
+          "dates": [
+            "2026-06-13",
+            "2026-09-08"
+          ]
+        },
+        "094:00": {
+          "name": "Navalafuente",
+          "dates": [
+            "2026-02-03",
+            "2026-08-24"
+          ]
+        },
+        "095:00": {
+          "name": "Navalagamella",
+          "dates": [
+            "2026-05-08",
+            "2026-09-14"
+          ]
+        },
+        "096:00": {
+          "name": "Navalcarnero",
+          "dates": [
+            "2026-05-15",
+            "2026-09-08"
+          ]
+        },
+        "097:00": {
+          "name": "Navarredonda y San Mamés",
+          "dates": [
+            "2026-08-17",
+            "2026-09-29"
+          ]
+        },
+        "099:00": {
+          "name": "Navas del Rey",
+          "dates": [
+            "2026-09-07",
+            "2026-09-08"
+          ]
+        },
+        "100:00": {
+          "name": "Nuevo Baztán",
+          "dates": [
+            "2026-05-11",
+            "2026-12-03"
+          ]
+        },
+        "101:00": {
+          "name": "Olmeda de las Fuentes",
+          "dates": [
+            "2026-04-06",
+            "2026-08-24"
+          ]
+        },
+        "102:00": {
+          "name": "Orusco de Tajuña",
+          "dates": [
+            "2026-09-14",
+            "2026-12-28"
+          ]
+        },
+        "104:00": {
+          "name": "Paracuellos de Jarama",
+          "dates": [
+            "2026-05-25",
+            "2026-05-26"
+          ]
+        },
+        "106:00": {
+          "name": "Parla",
+          "dates": [
+            "2026-06-15",
+            "2026-09-14"
+          ]
+        },
+        "107:00": {
+          "name": "Patones",
+          "dates": [
+            "2026-02-02",
+            "2026-06-24"
+          ]
+        },
+        "108:00": {
+          "name": "Pedrezuela",
+          "dates": [
+            "2026-09-29",
+            "2026-09-30"
+          ]
+        },
+        "109:00": {
+          "name": "Pelayos de la Presa",
+          "dates": [
+            "2026-02-03",
+            "2026-08-17"
+          ]
+        },
+        "110:00": {
+          "name": "Perales de Tajuña",
+          "dates": [
+            "2026-02-03",
+            "2026-05-15"
+          ]
+        },
+        "111:00": {
+          "name": "Pezuela de las Torres",
+          "dates": [
+            "2026-05-04",
+            "2026-09-14"
+          ]
+        },
+        "112:00": {
+          "name": "Pinilla del Valle",
+          "dates": [
+            "2026-09-29",
+            "2026-09-30"
+          ]
+        },
+        "113:00": {
+          "name": "Pinto",
+          "dates": [
+            "2026-03-19",
+            "2026-05-15"
+          ]
+        },
+        "114:00": {
+          "name": "Piñuécar-Gandullas",
+          "dates": [
+            "2026-01-23",
+            "2026-10-07"
+          ]
+        },
+        "115:00": {
+          "name": "Pozuelo de Alarcón",
+          "dates": [
+            "2026-07-16",
+            "2026-09-07"
+          ]
+        },
+        "116:00": {
+          "name": "Pozuelo del Rey",
+          "dates": [
+            "2026-05-15",
+            "2026-09-28"
+          ]
+        },
+        "117:00": {
+          "name": "Prádena del Rincón",
+          "dates": [
+            "2026-07-16",
+            "2026-10-09"
+          ]
+        },
+        "118:00": {
+          "name": "Puebla de la Sierra",
+          "dates": [
+            "2026-04-27",
+            "2026-05-15"
+          ]
+        },
+        "902:00": {
+          "name": "Puentes Viejas",
+          "dates": [
+            "2026-06-08",
+            "2026-07-27"
+          ]
+        },
+        "119:00": {
+          "name": "Quijorna",
+          "dates": [
+            "2026-05-15",
+            "2026-12-28"
+          ]
+        },
+        "121:00": {
+          "name": "Redueña",
+          "dates": [
+            "2026-09-14",
+            "2026-12-14"
+          ]
+        },
+        "122:00": {
+          "name": "Ribatejada",
+          "dates": [
+            "2026-05-29",
+            "2026-08-28"
+          ]
+        },
+        "123:00": {
+          "name": "Rivas-Vaciamadrid",
+          "dates": [
+            "2026-05-14",
+            "2026-05-15"
+          ]
+        },
+        "124:00": {
+          "name": "Robledillo de la Jara",
+          "dates": [
+            "2026-08-10",
+            "2026-10-05"
+          ]
+        },
+        "125:00": {
+          "name": "Robledo de Chavela",
+          "dates": [
+            "2026-08-27",
+            "2026-08-31"
+          ]
+        },
+        "126:00": {
+          "name": "Robregordo",
+          "dates": [
+            "2026-08-17",
+            "2026-08-18"
+          ]
+        },
+        "128:00": {
+          "name": "Rozas de Puerto Real",
+          "dates": [
+            "2026-02-05",
+            "2026-06-24"
+          ]
+        },
+        "129:00": {
+          "name": "San Agustín del Guadalix",
+          "dates": [
+            "2026-09-18",
+            "2026-09-21"
+          ]
+        },
+        "130:00": {
+          "name": "San Fernando de Henares",
+          "dates": [
+            "2026-05-15",
+            "2026-05-29"
+          ]
+        },
+        "131:00": {
+          "name": "San Lorenzo de El Escorial",
+          "dates": [
+            "2026-08-10",
+            "2026-09-14"
+          ]
+        },
+        "132:00": {
+          "name": "San Martín de la Vega",
+          "dates": [
+            "2026-04-27",
+            "2026-04-28"
+          ]
+        },
+        "133:00": {
+          "name": "San Martín de Valdeiglesias",
+          "dates": [
+            "2026-09-08",
+            "2026-11-11"
+          ]
+        },
+        "134:00": {
+          "name": "San Sebastián de los Reyes",
+          "dates": [
+            "2026-01-20",
+            "2026-08-28"
+          ]
+        },
+        "136:00": {
+          "name": "Santorcaz",
+          "dates": [
+            "2026-05-15",
+            "2026-09-14"
+          ]
+        },
+        "140:00": {
+          "name": "Serranillos del Valle",
+          "dates": [
+            "2026-08-17",
+            "2026-09-03"
+          ]
+        },
+        "141:00": {
+          "name": "Sevilla la Nueva",
+          "dates": [
+            "2026-05-15",
+            "2026-09-14"
+          ]
+        },
+        "143:00": {
+          "name": "Somosierra",
+          "dates": [
+            "2026-07-31",
+            "2026-08-03"
+          ]
+        },
+        "144:00": {
+          "name": "Soto del Real",
+          "dates": [
+            "2026-08-03",
+            "2026-10-07"
+          ]
+        },
+        "146:00": {
+          "name": "Tielmes",
+          "dates": [
+            "2026-05-15",
+            "2026-08-06"
+          ]
+        },
+        "147:00": {
+          "name": "Titulcia",
+          "dates": [
+            "2026-08-31",
+            "2026-09-01"
+          ]
+        },
+        "148:00": {
+          "name": "Torrejón de Ardoz",
+          "dates": [
+            "2026-06-22",
+            "2026-06-23"
+          ]
+        },
+        "149:00": {
+          "name": "Torrejón de la Calzada",
+          "dates": [
+            "2026-01-20",
+            "2026-09-08"
+          ]
+        },
+        "150:00": {
+          "name": "Torrejón de Velasco",
+          "dates": [
+            "2026-05-15",
+            "2026-10-09"
+          ]
+        },
+        "152:00": {
+          "name": "Torrelodones",
+          "dates": [
+            "2026-07-16",
+            "2026-08-14"
+          ]
+        },
+        "153:00": {
+          "name": "Torremocha de Jarama",
+          "dates": [
+            "2026-05-14",
+            "2026-05-15"
+          ]
+        },
+        "154:00": {
+          "name": "Torres de la Alameda",
+          "dates": [
+            "2026-10-05",
+            "2026-10-06"
+          ]
+        },
+        "903:00": {
+          "name": "Tres Cantos",
+          "dates": [
+            "2026-03-21",
+            "2026-06-24"
+          ]
+        },
+        "155:00": {
+          "name": "Valdaracete",
+          "dates": [
+            "2026-05-04",
+            "2026-09-14"
+          ]
+        },
+        "156:00": {
+          "name": "Valdeavero",
+          "dates": [
+            "2026-09-11",
+            "2026-09-14"
+          ]
+        },
+        "158:00": {
+          "name": "Valdemanco",
+          "dates": [
+            "2026-07-16",
+            "2026-08-17"
+          ]
+        },
+        "159:00": {
+          "name": "Valdemaqueda",
+          "dates": [
+            "2026-02-18",
+            "2026-08-17"
+          ]
+        },
+        "160:00": {
+          "name": "Valdemorillo",
+          "dates": [
+            "2026-02-03",
+            "2026-09-08"
+          ]
+        },
+        "161:00": {
+          "name": "Valdemoro",
+          "dates": [
+            "2026-05-11",
+            "2026-09-08"
+          ]
+        },
+        "162:01": {
+          "name": "Alalpardo",
+          "dates": [
+            "2026-05-15",
+            "2026-08-24"
+          ]
+        },
+        "162:00": {
+          "name": "Valdeolmos-Alalpardo",
+          "dates": [
+            "2026-05-15",
+            "2026-08-10"
+          ]
+        },
+        "163:00": {
+          "name": "Valdepiélagos",
+          "dates": [
+            "2026-05-14",
+            "2026-05-15"
+          ]
+        },
+        "165:00": {
+          "name": "Valdilecha",
+          "dates": [
+            "2026-09-08",
+            "2026-11-11"
+          ]
+        },
+        "166:00": {
+          "name": "Valverde de Alcalá",
+          "dates": [
+            "2026-05-15",
+            "2026-09-04"
+          ]
+        },
+        "167:00": {
+          "name": "Velilla de San Antonio",
+          "dates": [
+            "2026-09-28",
+            "2026-09-29"
+          ]
+        },
+        "169:00": {
+          "name": "Venturada",
+          "dates": [
+            "2026-05-15",
+            "2026-06-24"
+          ]
+        },
+        "171:00": {
+          "name": "Villa del Prado",
+          "dates": [
+            "2026-04-06",
+            "2026-09-08"
+          ]
+        },
+        "172:00": {
+          "name": "Villalbilla",
+          "dates": [
+            "2026-05-04",
+            "2026-09-25"
+          ]
+        },
+        "173:00": {
+          "name": "Villamanrique de Tajo",
+          "dates": [
+            "2026-04-24",
+            "2026-09-14"
+          ]
+        },
+        "174:00": {
+          "name": "Villamanta",
+          "dates": [
+            "2026-01-30",
+            "2026-05-22"
+          ]
+        },
+        "175:00": {
+          "name": "Villamantilla",
+          "dates": [
+            "2026-09-29",
+            "2026-12-30"
+          ]
+        },
+        "176:00": {
+          "name": "Villanueva de la Cañada",
+          "dates": [
+            "2026-05-15",
+            "2026-07-24"
+          ]
+        },
+        "178:00": {
+          "name": "Villanueva de Perales",
+          "dates": [
+            "2026-05-04",
+            "2026-12-09"
+          ]
+        },
+        "177:00": {
+          "name": "Villanueva del Pardillo",
+          "dates": [
+            "2026-10-15",
+            "2026-10-16"
+          ]
+        },
+        "179:00": {
+          "name": "Villar del Olmo",
+          "dates": [
+            "2026-05-15",
+            "2026-09-21"
+          ]
+        },
+        "181:00": {
+          "name": "Villaviciosa de Odón",
+          "dates": [
+            "2026-01-20",
+            "2026-09-21"
+          ]
+        },
+        "182:00": {
+          "name": "Villavieja del Lozoya",
+          "dates": [
+            "2026-08-24",
+            "2026-12-04"
+          ]
+        },
+        "183:00": {
+          "name": "Zarzalejo",
+          "dates": [
+            "2026-06-29",
+            "2026-09-08"
+          ]
+        }
+      }
+    }
+  }
+}

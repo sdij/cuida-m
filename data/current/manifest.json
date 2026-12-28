@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-23",
-  "generatedAt": "2026-12-23",
+  "version": "2026-12-28",
+  "generatedAt": "2026-12-28",
   "status": "ok",
   "layers": {
     "transporte": {
@@ -21,6 +21,19 @@
       "cut": "30 de noviembre de 2026",
       "checkedOn": "21 de diciembre de 2026",
       "source": "Comunidad de Madrid, dependencia: listas y guía práctica",
+      "stale": false
+    }
+  },
+  "datasets": {
+    "cam-festivos": {
+      "layers": [
+        "transporte",
+        "salud"
+      ],
+      "dataDate": "2026-01-13",
+      "checkedOn": "27 de diciembre de 2026",
+      "source": "Comunidad de Madrid, datos abiertos: festivos regionales y locales",
+      "scope": "Comunidad de Madrid",
       "stale": false
     }
   }

@@ -102,6 +102,44 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   normativas rotaban contenido); la compuerta se mantiene en el pipeline y se
   cubre con una fuente sintética en los tests.
 
+## Festivos — Comunidad de Madrid, datos abiertos (mensual)
+
+- Portal: https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f
+  (consultado el 27-12-2026; `Last-Modified` de los recursos: 13-01-2026).
+- Recursos JSON:
+  - Locales: `.../resource/db6a3cb0-5504-4db8-9fe7-e42af1ae329b/download/festivos_locales.json`.
+  - Regionales: `.../resource/975f579d-92c2-42de-bfa9-aff5bd164586/download/festivos_regionales.json`.
+  - Licencia: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/).
+- Esquema de origen: listas `data`; los locales traen
+  `municipio_codigo`, `entidad_codigo`, `municipio_nombre`, `entidad_nombre`,
+  `año` y `fecha_festivo`; los regionales traen `festividad`, `año` y
+  `fecha_festivo`. El campo es `año` (no `year`) y los códigos son texto con
+  ceros a la izquierda.
+- Dataset normalizado: `data/current/datasets/cam-festivos.json` (incluye todos
+  los municipios publicados, no solo los orígenes de la beta).
+  `meta` guarda fuente, URLs, licencia, `dataDate`, `checkedOn`, `stale` y
+  limitaciones; `years["2026"].regional` es una lista `{date, name}` y
+  `years["2026"].local["municipio:entidad"]` es `{name, dates}`.
+- En 2026 El Boalo agrupa tres entidades con festivos locales distintos:
+  `023:00` El Boalo, `023:02` Cerceda y `023:03` Mataelpino. Cada origen,
+  hospital e intercambiador de `transporte.json`/`salud.json` declara su
+  `holidayScope`; la ida usa el ámbito del origen y la vuelta el del destino.
+- Reglas de tipo de día: sábado → `sabado`; domingo o festivo regional/local
+  en laborable → `domingo`; un sábado festivo sigue siendo `sabado`. La fecha
+  también fija la temporada (`agosto`, `jul-sep` u `oct-jun`) salvo indicación
+  expresa. Si el año no está publicado o falla el dataset, la UI pide elegir el
+  tipo de día manual y no extrapola calendarios.
+- Extracción/actualización: `npm run extract:festivos -- --out /tmp/festivos.json`
+  (o `node scripts/extract-dataset.mjs cam-festivos ...`) y
+  `npm run update:festivos` / `node scripts/update.mjs festivos`. El pipeline
+  descarga ambos recursos, normaliza, valida y promueve solo si cambia el
+  contenido normalizado; un fallo o candidato inválido conserva el último
+  dataset bueno y marca solo `manifest.datasets["cam-festivos"].stale`. Una
+  promoción posterior de una capa no limpia ese stale.
+- Limitación: un festivo local no garantiza por sí solo horario de domingo en
+  el autobús interurbano; confirma en CRTM. Los avisos de 24 y 31 de diciembre,
+  y de 25 de diciembre y 1 de enero, se mantienen como en el resto del motor.
+
 ## Ajustables del motor (curados a mano, no extraídos)
 
 - `transporte.json > corridors`: corredores con expediciones verificadas
@@ -139,7 +177,9 @@ ya exige revisión humana.
 
 `node scripts/update.mjs todas` (o `npm run update:all`) y la opción `todas`
 del workflow manual ejecutan las comprobaciones en orden fijo `transporte →
-salud → cuidados`. Cada capa conserva su política de promoción y cuarentena;
+salud → cuidados`; `festivos` se actualiza aparte (cron mensual o
+`npm run update:festivos`) porque es un dataset derivado compartido por
+Transporte y Salud. Cada capa conserva su política de promoción y cuarentena;
 un fallo de fuente o una cuarentena no impide comprobar las capas siguientes.
 Cada capa deja su informe en `update-reports/<capa>.json` y su issue
 independiente. Si varias capas promueven en la misma ejecución, comparten un

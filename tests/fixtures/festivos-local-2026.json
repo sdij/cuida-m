@@ -1,0 +1,76 @@
+{
+  "data": [
+    {
+      "municipio_codigo": "090",
+      "entidad_codigo": "00",
+      "municipio_nombre": "Moralzarzal",
+      "año": "2026",
+      "entidad_nombre": "Moralzarzal",
+      "fecha_festivo": "2026-09-24"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "02",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "Cerceda",
+      "fecha_festivo": "2026-09-14"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "00",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "El Boalo",
+      "fecha_festivo": "2026-01-20"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "03",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "Mataelpino",
+      "fecha_festivo": "2026-08-24"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "02",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "Cerceda",
+      "fecha_festivo": "2026-05-04"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "00",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "El Boalo",
+      "fecha_festivo": "2026-05-15"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "03",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "Mataelpino",
+      "fecha_festivo": "2026-02-05"
+    },
+    {
+      "municipio_codigo": "090",
+      "entidad_codigo": "00",
+      "municipio_nombre": "Moralzarzal",
+      "año": "2026",
+      "entidad_nombre": "Moralzarzal",
+      "fecha_festivo": "2026-09-25"
+    },
+    {
+      "municipio_codigo": "023",
+      "entidad_codigo": "02",
+      "municipio_nombre": "El Boalo",
+      "año": "2026",
+      "entidad_nombre": "Cerceda",
+      "fecha_festivo": "2026-09-14"
+    }
+  ]
+}

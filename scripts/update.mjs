@@ -1,5 +1,5 @@
 // Pipeline de actualización por capa o para todas las capas.
-//   node scripts/update.mjs transporte|salud|cuidados [--candidate DIR] [--dry-run] [--report FILE | --report-dir DIR]
+//   node scripts/update.mjs transporte|salud|cuidados|festivos [--candidate DIR] [--dry-run] [--report FILE | --report-dir DIR]
 //   node scripts/update.mjs todas [--candidate-root DIR] [--dry-run] [--report-dir DIR]
 // - Descarga las fuentes oficiales de cada capa y compara hash/ETag con data/state.json.
 // - Si no hay cambios: registra la comprobación y sale 0.
@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { VALID_LAYERS, runUpdate } from "./lib/update-core.mjs";
 import { runUpdateAll } from "./lib/update-all.mjs";
+import { runDatasetUpdate } from "./lib/dataset-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -28,11 +29,36 @@ const candidateRootArg = valueFor("--candidate-root");
 const reportArg = valueFor("--report");
 const reportDirArg = valueFor("--report-dir");
 const dryRun = args.includes("--dry-run");
-const usage = "Uso: node scripts/update.mjs transporte|salud|cuidados|todas [--candidate DIR | --candidate-root DIR] [--dry-run] [--report FILE | --report-dir DIR]";
+const usage = "Uso: node scripts/update.mjs transporte|salud|cuidados|festivos|todas [--candidate DIR | --candidate-root DIR] [--dry-run] [--report FILE | --report-dir DIR]";
 
-if (![...VALID_LAYERS, "todas"].includes(layer)) {
+if (![...VALID_LAYERS, "festivos", "todas"].includes(layer)) {
   console.error(usage);
   process.exit(2);
+}
+
+if (layer === "festivos") {
+  if (candidateArg || candidateRootArg) {
+    console.error("El dataset festivos se extrae automáticamente; no usa --candidate.");
+    process.exit(2);
+  }
+  if (reportArg && reportDirArg) {
+    console.error("Usa --report o --report-dir, no ambos.");
+    process.exit(2);
+  }
+  const reportPath = reportArg
+    ? path.resolve(reportArg)
+    : reportDirArg
+      ? path.join(path.resolve(reportDirArg), "festivos.json")
+      : null;
+  try {
+    if (reportDirArg && reportPath) await mkdir(path.dirname(reportPath), { recursive: true });
+    const report = await runDatasetUpdate({ root, datasetId: "cam-festivos", dryRun, reportPath });
+    console.log(JSON.stringify(report, null, 2));
+    process.exit(report.failures.length ? 1 : 0);
+  } catch (e) {
+    console.error(String(e?.stack ?? e));
+    process.exit(1);
+  }
 }
 
 if (layer === "todas") {

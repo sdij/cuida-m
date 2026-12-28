@@ -4,7 +4,8 @@
 // el arranque con un enlace compartido (los <input> no tienen .options).
 export const SHARE_FIELDS = [
   ["o", "t-origin"], ["d", "t-dest"], ["day", "t-day"], ["season", "t-season"], ["t", "t-time"], ["dur", "t-dur"], ["m", "t-margin"],
-  ["so", "s-origin"], ["sc", "s-case"], ["sp", "s-pref"],
+  ["date", "t-date"], ["manual", "t-manual"],
+  ["so", "s-origin"], ["sc", "s-case"], ["sp", "s-pref"], ["sdate", "s-date"], ["smanual", "s-manual"], ["sday", "s-day"],
   ["co", "c-origin"], ["cp", "c-phase"], ["cg", "c-grade"], ["ck", "c-alone"], ["cf", "c-pref"],
 ];
 
@@ -18,6 +19,8 @@ export const DEFAULT_TRANSPORT_CONTROLS = {
   "t-time": "10:00",
   "t-dur": "60",
   "t-margin": "15",
+  "t-date": "",
+  "t-manual": "0",
 };
 
 // Defaults de todos los controles compartibles ("" = primera opción del select).
@@ -26,6 +29,9 @@ export const DEFAULT_CONTROLS = {
   "s-origin": "",
   "s-case": "",
   "s-pref": "equilibrio",
+  "s-date": "",
+  "s-manual": "0",
+  "s-day": "laborable",
   "c-origin": "",
   "c-phase": "sin-solicitar",
   "c-grade": "desconocido",
@@ -34,6 +40,15 @@ export const DEFAULT_CONTROLS = {
 };
 
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const validIsoDate = (value) => {
+  if (!DATE_RE.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  if (month < 1 || month > 12 || day < 1) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  return day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+};
+const DAY_TYPE_LABELS = { laborable: "laborable", sabado: "sábado", domingo: "domingo/festivo" };
 
 export const VERDICT_LABELS = { "llegas-y-vuelves": "Llegas y vuelves", "ida-verificada": "Llegas; vuelta por verificar",
   "ida-parcial": "Salida verificada; llegada estimada",
@@ -47,10 +62,16 @@ export function shareWindowLabel(w) {
 }
 
 export function buildShareText(r, inputs, url) {
+  const dayLine = r.date
+    ? `Fecha: ${r.date} · ida ${DAY_TYPE_LABELS[r.dayType] ?? r.dayType} · vuelta ${DAY_TYPE_LABELS[r.returnDayType] ?? r.returnDayType}.`
+      + (r.dayInfo?.holidayName ? ` Festivo en la ida: ${r.dayInfo.holidayName}.` : "")
+      + (r.returnDayInfo?.holidayName ? ` Festivo en la vuelta: ${r.returnDayInfo.holidayName}.` : "")
+    : null;
   return [
     r.headline,
     `Resultado: ${VERDICT_LABELS[r.verdict] ?? r.verdict}`,
     `Fiabilidad: ${CONFIDENCE_LABELS[r.scheduleConfidence] ?? r.scheduleConfidence}${r.departureWindow ? ` · salida orientativa ${shareWindowLabel(r.departureWindow)}` : ""}`,
+    ...(dayLine ? [dayLine] : []),
     `Ruta: ${r.route} · ≈${r.oneWayMin} min por trayecto (${r.oneWayRange[0]}-${r.oneWayRange[1]}), ${r.transfers} transbordo(s).`,
     `Debo estar a las ${inputs.arriveBy} (cita de ${inputs.durationMin} min, margen ${inputs.marginMin} min).`,
     `Verificado con ¿Puedo llegar de verdad? ${url}`,
@@ -74,6 +95,8 @@ export function applyShareParams(params, resolve) {
     if (!el) continue;
     if (el.options != null) {
       if ([...el.options].some((o) => o && o.value === value)) { el.value = value; applied.push(id); }
+    } else if (el.type === "date") {
+      if (validIsoDate(value)) { el.value = value; applied.push(id); }
     } else if (el.type === "time") {
       if (TIME_RE.test(value)) { el.value = value; applied.push(id); }
     } else if (el.type === "number") {

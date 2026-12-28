@@ -60,51 +60,63 @@
   "hospitals": {
     "villalba": {
       "name": "Hospital Universitario General de Villalba",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "047:00"
     },
     "escorial": {
       "name": "Hospital Universitario El Escorial",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "131:00"
     },
     "puerta-hierro": {
       "name": "Hospital Universitario Puerta de Hierro Majadahonda",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "080:00"
     },
     "infanta-sofia": {
       "name": "Hospital Universitario Infanta Sofía",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "134:00"
     },
     "la-paz": {
       "name": "Hospital Universitario La Paz",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "079:00"
     },
     "clinico": {
       "name": "Hospital Clínico San Carlos",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "079:00"
     },
     "fjd": {
       "name": "Hospital Universitario Fundación Jiménez Díaz",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "079:00"
     },
     "ramon-y-cajal": {
       "name": "Hospital Universitario Ramón y Cajal",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "079:00"
     },
     "maranon": {
       "name": "Hospital General Universitario Gregorio Marañón",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "079:00"
     },
     "infanta-elena": {
       "name": "Hospital Universitario Infanta Elena",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "161:00"
     },
     "rey-juan-carlos": {
       "name": "Hospital Universitario Rey Juan Carlos",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "092:00"
     },
     "torrejon": {
       "name": "Hospital Universitario de Torrejón",
-      "travelVerified": true
+      "travelVerified": true,
+      "holidayScope": "148:00"
     }
   },
   "waits": [

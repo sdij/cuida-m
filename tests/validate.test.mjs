@@ -91,3 +91,23 @@ test("validate rechaza datos de cuidados mal definidos", async () => {
     }, /cuidados\.privateCenters: duplicado/],
   ]);
 });
+
+test("validate exige ámbitos de festivos válidos y dataset coherente", async () => {
+  await assertRejected("transporte", [
+    ["origen sin holidayScope", (t) => { delete t.origins.cerceda.holidayScope; }, /transporte\.origins\.cerceda\.holidayScope: clave de ámbito inválida/],
+    ["intercambiador con ámbito inexistente", (t) => { t.interchanges.hospital.holidayScope = "999:00"; }, /intercambiador.*ámbito 999:00 inexistente|interchanges\.hospital\.holidayScope: ámbito 999:00 inexistente/],
+  ]);
+  await assertRejected("salud", [
+    ["hospital sin holidayScope", (s) => { delete s.hospitals.fjd.holidayScope; }, /salud\.hospitals\.fjd\.holidayScope: clave de ámbito inválida/],
+    ["hospital con ámbito mal formado", (s) => { s.hospitals.fjd.holidayScope = "079"; }, /salud\.hospitals\.fjd\.holidayScope: clave de ámbito inválida/],
+  ]);
+  await assertRejected("datasets/cam-festivos", [
+    ["sin año", (d) => { d.years = {}; }, /years: sin años publicados/],
+    ["festivo local con año incoherente", (d) => { d.years["2026"].local["023:02"].dates[0] = "2025-05-04"; }, /no coincide con el año/],
+    ["festivo duplicado", (d) => { d.years["2026"].regional.push(structuredClone(d.years["2026"].regional[0])); }, /fecha duplicada/],
+  ]);
+  await assertRejected("manifest", [
+    ["dataDate de dataset incoherente", (m) => { m.datasets["cam-festivos"].dataDate = "2026-01-14"; }, /dataDate no coincide con el dataset/],
+    ["dataset stale sin reflejar en estado", (m) => { m.datasets["cam-festivos"].stale = true; m.datasets["cam-festivos"].staleReason = "x"; }, /status incoherente/],
+  ]);
+});

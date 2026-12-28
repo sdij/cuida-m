@@ -21,6 +21,8 @@
     "update:salud": "node scripts/update.mjs salud",
     "update:cuidados": "node scripts/update.mjs cuidados",
     "update:all": "node scripts/update.mjs todas",
+    "update:festivos": "node scripts/update-dataset.mjs cam-festivos",
+    "extract:festivos": "node scripts/extract-dataset.mjs cam-festivos",
     "build": "node scripts/build.mjs",
     "preview": "node server.mjs",
     "coverage": "node scripts/coverage.mjs",

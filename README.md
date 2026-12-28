@@ -16,13 +16,14 @@ workflow de despliegue.
 
 - `npm run build` (`scripts/build.mjs`) valida los datos y genera `dist/` con
   la UI (`public/`), el motor (`src/calc.mjs`), `data/current/*.json` +
-  `data/manifest.json`, manifest PWA, service worker con versión de caché
+  `data/current/datasets/` + `data/manifest.json`, manifest PWA, service worker con versión de caché
   estampada por build y `.nojekyll`. Si existe un archivo `CNAME` en la raíz,
   también se copia.
 - Todas las rutas son **relativas**, así que la misma build funciona en
   `https://usuario.github.io/repo/` y en un dominio propio en la raíz.
 - La UI lee el JSON al abrir y muestra banner con fecha/fuente por capa. Si
-  una capa está `stale`, avisa y sirve la última versión verificada.
+  una capa o el dataset de festivos está `stale`, avisa y sirve la última
+  versión verificada.
 - El botón «Limpiar» de cada pestaña restaura sus controles por defecto,
   quita el hash de la URL y vacía el panel de resultados: la página vuelve al
   estado inicial sin calcular nada.
@@ -40,6 +41,13 @@ workflow de despliegue.
   concertadas (`cuidados.json > privateCenters`), separado en «En tu zona» y
   «Otros municipios cercanos»; no se filtra por `nearbyTowns` y enlaza al
   registro oficial de centros de la Comunidad de Madrid.
+- Transporte y Salud aceptan una fecha (y tipo de día manual si el año no está
+  publicado). El tipo de día se resuelve con festivos regionales y locales por
+  entidad: la ida usa el ámbito del origen y la vuelta el del destino. Un
+  sábado festivo sigue siendo sábado; un festivo en laborable pasa a
+  domingo/festivo. La fecha también determina la temporada de autobús. El
+  calendario vive en `data/current/datasets/cam-festivos.json` y puede quedar
+  `stale` de forma independiente a las capas.
 - La cobertura esperada (orígenes, corredores, tablas de líneas y
   matriciales, fuentes PDF, casos y hospitales) se declara en
   `config/coverage.json`; la aplica `scripts/validate.mjs` y se resume con
@@ -53,7 +61,7 @@ workflow de despliegue.
 | Workflow | Cuándo | Qué hace |
 |---|---|---|
 | `.github/workflows/deploy.yml` | Push a `main`, manual o llamado por el de actualización | `npm test` + `npm run build` + despliegue a Pages (permisos mínimos: `contents: read` para construir; `pages: write` + `id-token: write` solo en el job de despliegue) |
-| `.github/workflows/update.yml` | Transporte diario 05:15 UTC · Salud lunes 05:30 UTC · Cuidados día 2 05:45 UTC · manual (`transporte`, `salud`, `cuidados` o `todas`) | Comprueba la fuente oficial con `scripts/update.mjs`, usa peticiones condicionales y extracción semántica de HTML, guarda un informe por capa como artefacto y decide cuarentena/issue por capa. Con `todas` ejecuta las tres capas en orden y hace un único commit y despliegue |
+| `.github/workflows/update.yml` | Transporte diario 05:15 UTC · Salud lunes 05:30 UTC · Cuidados día 2 05:45 UTC · Festivos día 3 06:00 UTC · manual (`transporte`, `salud`, `cuidados`, `festivos` o `todas`) | Comprueba la fuente oficial con `scripts/update.mjs`, usa peticiones condicionales y extracción semántica de HTML, guarda un informe por capa como artefacto y decide cuarentena/issue por capa. Con `todas` ejecuta las tres capas en orden y hace un único commit y despliegue. `festivos` actualiza su dataset derivado sin candidato manual |
 | `.github/workflows/ci.yml` | Pull request a `main` o manual | `npm run validate` + `npm run coverage` + `npm test` + `npm run build` antes de integrar cambios |
 
 Resultados posibles de una comprobación:
@@ -97,6 +105,7 @@ promueve, todas las promociones válidas comparten un único commit/push y un
 | Transporte | Diario | Detectar cambios en GTFS/PDF CRTM por hash y avisar con issue | Regenerar horarios: el GTFS de interurbanos es parcial (sin 720/724 completas) y los PDF exigen extracción; hace falta preparar un JSON candidato, validarlo y relanzar el workflow manual con `candidate_dir` |
 | Salud | Semanal | Detectar nuevo corte en las páginas oficiales y avisar | Extraer demora por hospital/caso: no hay API estable localizada para ese detalle; candidato asistido igual que Transporte |
 | Cuidados | Mensual | Detectar cambios en listas y guía y avisar; promover un candidato que solo cambie `waitingLists` y metadatos permitidos | Cuantías, copagos, plazos, derechos, corredores y centros: **cuarentena normativa**, nunca se autoaplican; revisión humana siempre |
+| Festivos | Mensual | Descargar los JSON oficiales, normalizar, validar y promover el calendario por entidad; avisar si falla o el candidato no valida | Si falta el año publicado o el dataset está `stale`, la UI pide tipo de día manual; no se extrapolan calendarios |
 
 Es decir: la app **nunca sirve datos viejos como si fueran nuevos**; o están
 actualizados y validados, o el banner dice la fecha y que hay actualización
@@ -157,6 +166,8 @@ npm run validate    # esquema, rangos y cobertura de data/current
 npm run coverage    # informe de cobertura y horarios verificados/parciales/estimados
 npm run extract:transporte -- --id 8653H1 --pdf-dir /tmp/crtm --out /tmp/candidato.json
 npm run update:transporte   # o update:salud / update:cuidados
+npm run update:festivos     # dataset de festivos regionales y locales
+npm run extract:festivos -- --out /tmp/festivos.json
 npm run update:all          # las tres capas en orden (transporte → salud → cuidados)
 npm start           # solo vista previa local con Node; producción es estática
 ```
@@ -174,7 +185,10 @@ por zona, cuantías y horas); pipeline con `fetch` simulado en
 directorios temporales (first-check, no-change, cuarentena, stale, dry-run,
 promoción de listas, bloqueo normativo y manifest candidato no confiable);
 `runUpdateAll` con todas las capas, informes por capa, promoción y cuarentena
-en la misma ejecución, aislamiento de fallos y dry-run;
+en la misma ejecución, aislamiento de fallos y dry-run; normalización y
+validación de festivos, resolución de festivo local por entidad, ida/vuelta
+con distinto tipo de día, fecha sin año publicado con override manual,
+staleness independiente del dataset y promoción/cuarentena del calendario;
 enlaces compartibles restaurados sin romper el arranque (selects, hora y
 números validados); versión de datos secuencial cuando hay dos promociones
 el mismo día; recuperación de `data/current` desde `current.old` si una
@@ -211,7 +225,7 @@ con `--report-dir`.
 ## Rollback
 
 - **Datos:** cada promoción guarda copia en `data/versions/backup-<fecha>-<capa>`
-  en local (ignorada por git); en GitHub, el historial de commits de
+  o `backup-<fecha>-cam-festivos` en local (ignorada por git); en GitHub, el historial de commits de
   `data/current` es el rollback: revierte el commit de datos y el push a
   `main` redespliega.
 - **Web:** revierte el commit que rompió el build; Pages sirve el último

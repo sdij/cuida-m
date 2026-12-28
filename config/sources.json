@@ -13,6 +13,25 @@
       ]
     }
   },
+  "datasets": [
+    {
+      "id": "cam-festivos",
+      "workflowTarget": "festivos",
+      "layers": ["transporte", "salud"],
+      "cadence": "monthly",
+      "kind": "dataset",
+      "extractor": "cam-festivos",
+      "url": "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/db6a3cb0-5504-4db8-9fe7-e42af1ae329b/download/festivos_locales.json",
+      "also": [
+        "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/975f579d-92c2-42de-bfa9-aff5bd164586/download/festivos_regionales.json"
+      ],
+      "landing": "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "Comunidad de Madrid, datos abiertos: festivos regionales y locales",
+      "notes": "Calendario anual de festivos regionales y locales por municipio y entidad. Se actualiza por dataset; si falta el año elegido la UI exige tipo de día manual."
+    }
+  ],
   "sources": [
     {
       "id": "crtm-gtfs",

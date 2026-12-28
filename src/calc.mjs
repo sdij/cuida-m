@@ -21,6 +21,56 @@ export const dur = (min) => {
 };
 
 const DAY_LABELS = { laborable: "laborable", sabado: "sábado", domingo: "domingo/festivo" };
+const DAY_TYPES = ["laborable", "sabado", "domingo"];
+const isValidIsoDate = (value) => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  if (month < 1 || month > 12 || day < 1) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  return day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+};
+export const seasonForDate = (date) => {
+  if (!isValidIsoDate(date)) throw new Error(`Fecha no válida: ${date}. Usa formato YYYY-MM-DD.`);
+  const month = Number(date.slice(5, 7));
+  return month === 8 ? "agosto" : month === 7 || month === 9 ? "jul-sep" : "oct-jun";
+};
+// Decide el tipo de día de una fecha. Un festivo regional o local solo cambia
+// a domingo/festivo si cae en laborable; un sábado festivo sigue siendo sábado.
+export function resolveDayType({ date, holidayScope, festivos, manualDayType } = {}) {
+  const manual = manualDayType !== undefined && manualDayType !== null && manualDayType !== "";
+  if (manual && !DAY_TYPES.includes(manualDayType)) throw new Error(`Día no válido: ${manualDayType}`);
+  if (!date) {
+    return { dayType: manual ? manualDayType : "laborable", source: manual ? "manual" : "sin-fecha",
+      holidayName: null, holidays: [], calendarAvailable: null, needsManual: false, reason: null };
+  }
+  if (!isValidIsoDate(date)) throw new Error(`Fecha no válida: ${date}. Usa formato YYYY-MM-DD.`);
+  const year = date.slice(0, 4);
+  const bucket = festivos?.years?.[year];
+  const calendarAvailable = Boolean(bucket);
+  const base = manual ? manualDayType : "laborable";
+  if (!calendarAvailable) {
+    return { dayType: base, source: manual ? "manual" : "sin-datos", holidayName: null, holidays: [],
+      calendarAvailable: false, needsManual: !manual, reason: festivos ? "año-sin-publicar" : "sin-dataset" };
+  }
+  const holidays = [];
+  const regional = bucket.regional?.find((h) => h.date === date);
+  if (regional) holidays.push({ kind: "regional", name: regional.name });
+  if (holidayScope) {
+    const local = bucket.local?.[holidayScope];
+    if (local?.dates?.includes(date)) holidays.push({ kind: "local", name: local.name });
+  }
+  const holidayName = holidays.length ? holidays.map((h) => h.name).join(" / ") : null;
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  let dayType; let source;
+  if (manual) { dayType = manualDayType; source = "manual"; }
+  else if (weekday === 6) { dayType = "sabado"; source = "sabado"; }
+  else if (weekday === 0) { dayType = "domingo"; source = "domingo"; }
+  else if (holidays.length) {
+    dayType = "domingo";
+    source = holidays.some((h) => h.kind === "regional") ? "festivo-regional" : "festivo-local";
+  } else { dayType = "laborable"; source = "laborable"; }
+  return { dayType, source, holidayName, holidays, calendarAvailable: true, needsManual: false, reason: null };
+}
 const SEASONS = ["oct-jun", "jul-sep", "agosto"];
 const safeParse = (token) => {
   if (typeof token !== "string" || !token.trim() || token.trim() === "-") return null;
@@ -211,6 +261,13 @@ function windowText(window) {
   return `${prefix}${window.from}–${window.to}`;
 }
 
+function destinationHolidayScope(data, t, destination) {
+  return data.salud?.hospitals?.[destination]?.holidayScope
+    ?? t.interchanges?.[destination]?.holidayScope
+    ?? t.origins?.[destination]?.holidayScope
+    ?? null;
+}
+
 function validateTransportInput(data, t, { origin, destination, dayType, arriveBy, durationMin, marginMin, season }) {
   if (!t?.origins?.[origin]) throw new Error(`Origen desconocido: ${origin}`);
   const isHospital = Boolean(data.salud?.hospitals?.[destination]);
@@ -224,10 +281,25 @@ function validateTransportInput(data, t, { origin, destination, dayType, arriveB
   return parseTime(arriveBy);
 }
 
-export function planTransport(data, { origin = "cerceda", destination, dayType = "laborable",
-  arriveBy = "10:00", durationMin = 60, marginMin = 15, season = "oct-jun" } = {}) {
+export function planTransport(data, { origin = "cerceda", destination, dayType, returnDayType,
+  date, festivos, arriveBy = "10:00", durationMin = 60, marginMin = 15, season } = {}) {
   const t = data.transporte;
-  const target = validateTransportInput(data, t, { origin, destination, dayType, arriveBy, durationMin, marginMin, season });
+  if (dayType !== undefined && !DAY_TYPES.includes(dayType)) throw new Error(`Día no válido: ${dayType}`);
+  if (returnDayType !== undefined && !DAY_TYPES.includes(returnDayType)) throw new Error(`Día no válido: ${returnDayType}`);
+  const hasDate = typeof date === "string" && date.length > 0;
+  if (date !== undefined && date !== null && !hasDate) throw new Error(`Fecha no válida: ${date}. Usa formato YYYY-MM-DD.`);
+  if (hasDate && !isValidIsoDate(date)) throw new Error(`Fecha no válida: ${date}. Usa formato YYYY-MM-DD.`);
+  const calendar = festivos ?? data.festivos;
+  const dayInfo = resolveDayType({ date: hasDate ? date : undefined,
+    holidayScope: t?.origins?.[origin]?.holidayScope, festivos: calendar, manualDayType: dayType });
+  const outDayType = dayInfo.dayType;
+  const returnDayInfo = hasDate
+    ? resolveDayType({ date, holidayScope: destinationHolidayScope(data, t, destination), festivos: calendar,
+        manualDayType: returnDayType ?? dayType })
+    : resolveDayType({ manualDayType: returnDayType ?? outDayType });
+  const retDayType = returnDayInfo.dayType;
+  const effectiveSeason = season ?? (hasDate ? seasonForDate(date) : "oct-jun");
+  const target = validateTransportInput(data, t, { origin, destination, dayType: outDayType, arriveBy, durationMin, marginMin, season: effectiveSeason });
   const isHospital = Boolean(data.salud?.hospitals?.[destination]);
   const interchange = t.defaults?.interchangeTemplate ?? {};
   const tpl = isHospital ? travelTemplate(t, origin, destination)
@@ -239,7 +311,7 @@ export function planTransport(data, { origin = "cerceda", destination, dayType =
         status: "estimado", lastReturnText: "Por verificar en CRTM" };
   const holidayNotice = t.notices?.holidays;
   const cutoff = target - marginMin;
-  const outbound = resolveOutbound(t, origin, destination, dayType, season, tpl);
+  const outbound = resolveOutbound(t, origin, destination, outDayType, effectiveSeason, tpl);
   const hasVerifiedDepartures = outbound.mode !== "none";
   let recommended = null, exact = false, departureExact = false, estimateReason = null, departureWindow = null;
 
@@ -262,7 +334,7 @@ export function planTransport(data, { origin = "cerceda", destination, dayType =
   }
 
   const end = target + durationMin;
-  const returnInfo = resolveReturn(t, origin, destination, dayType, season, tpl);
+  const returnInfo = resolveReturn(t, origin, destination, retDayType, effectiveSeason, tpl);
   const readyForReturn = end + (tpl.walkMin ?? 0) + (returnInfo?.accessMin ?? 0);
   const returnDeps = returnInfo?.deps ?? null;
   const returnCandidate = returnDeps ? returnDeps.find((d) => d.dep >= readyForReturn) : null;
@@ -289,7 +361,7 @@ export function planTransport(data, { origin = "cerceda", destination, dayType =
   const route = recommended?.route ?? outbound.corridor?.route ?? tpl.route;
   const depMarker = departureExact ? "" : "≈";
   const arrMarker = outbound.mode === "full" && exact ? "" : "≈";
-  const dayLabel = DAY_LABELS[dayType];
+  const dayLabel = DAY_LABELS[outDayType];
   let headline;
   if (missedMargin) {
     const estimated = outbound.mode === "full" ? "" : " estimada";
@@ -298,7 +370,7 @@ export function planTransport(data, { origin = "cerceda", destination, dayType =
       : `No llegas con ${marginMin} min de margen a las ${arriveBy}: la primera llegada${estimated} es ≈${fmt(recommended.arr)}`;
   } else if (!hasVerifiedDepartures) {
     const cause = estimateReason === "sin-servicio-dia"
-      ? `Sin expediciones verificadas para ${dayType === "laborable" ? `laborable (${season})` : dayLabel} en este trayecto`
+      ? `Sin expediciones verificadas para ${outDayType === "laborable" ? `laborable (${effectiveSeason})` : dayLabel} en este trayecto`
       : "Sin horario verificado para este trayecto";
     headline = `${cause}: salida orientativa entre ${windowText(departureWindow)} (${route}) y llegada ≈${fmt(recommended.arr)}. Confirma en CRTM.`;
   } else if (outbound.mode === "partial") {
@@ -316,6 +388,26 @@ export function planTransport(data, { origin = "cerceda", destination, dayType =
     headline = `Sal a las ${depMarker}${fmt(recommended.dep)} (${recommended.line}) y llegas ${arrMarker}${fmt(recommended.arr)}. Primera vuelta verificada: ${fmt(returnCandidate.dep)} (${returnCandidate.line}) → ≈${fmt(returnCandidate.arr)}.`;
   }
 
+  const calendarWarnings = [];
+  if (hasDate) {
+    if (!dayInfo.calendarAvailable || !returnDayInfo.calendarAvailable) {
+      const missingOut = !dayInfo.calendarAvailable;
+      const missingRet = !returnDayInfo.calendarAvailable;
+      const manualUsed = (missingOut && dayInfo.source === "manual") || (missingRet && returnDayInfo.source === "manual");
+      const where = missingOut && missingRet ? "" : missingOut ? " en el origen" : " en el destino";
+      calendarWarnings.push(`Calendario de festivos no disponible para ${date.slice(0, 4)}${where}: ${manualUsed ? "se usa el tipo de día manual seleccionado" : "selecciona el tipo de día manualmente; se usa laborable como orientación"}.`);
+    }
+    const describeHoliday = (label, info) => {
+      if (!info.holidays?.length) return null;
+      const applied = info.dayType === "domingo" ? "se aplica horario de domingo/festivo"
+        : info.dayType === "sabado" ? "se mantiene horario de sábado" : "se usa el tipo de día manual";
+      return `Festivo en ${label}: ${info.holidayName}; ${applied}.`;
+    };
+    const outMsg = describeHoliday("la ida", dayInfo);
+    const retMsg = describeHoliday("la vuelta", returnDayInfo);
+    if (outMsg) calendarWarnings.push(outMsg);
+    if (retMsg && retMsg !== outMsg) calendarWarnings.push(retMsg);
+  }
   const warnings = [
     "Sin tiempo real en interurbanos: confirma en crtm.es antes de viajar.",
     ...(!hasVerifiedDepartures
@@ -326,11 +418,13 @@ export function planTransport(data, { origin = "cerceda", destination, dayType =
     ...(returnPartial ? ["La vuelta verificada sale del intercambiador: el tramo desde el destino hasta allí es estimado."] : []),
     ...(noReturn ? ["No hay vuelta verificada tras la cita: revisa la última vuelta y valora otro medio."] : []),
     ...(poco ? ["Verificado, pero poco razonable: más de ~2 h por trayecto o 3+ transbordos."] : []),
+    ...calendarWarnings,
     ...(holidayNotice?.text ? [holidayNotice.text] : []),
   ];
 
   return {
-    origin, destination, dayType, season, exact, departureExact, arrivalExact: outbound.mode === "full" && exact,
+    origin, destination, date: hasDate ? date : null, dayType: outDayType, returnDayType: retDayType,
+    season: effectiveSeason, dayInfo, returnDayInfo, exact, departureExact, arrivalExact: outbound.mode === "full" && exact,
     verdict,
     headline,
     route, oneWayMin: tpl.oneWayMin, oneWayRange: tpl.oneWayRange,
@@ -353,7 +447,8 @@ const WEIGHTS = { espera: { perHour: 0.8, perTransfer: 0.75, gapFactor: 0.5, lon
   equilibrio: { perHour: 2, perTransfer: 2, gapFactor: 1, longFactor: 1 },
   viaje: { perHour: 3.5, perTransfer: 3, gapFactor: 2, longFactor: 2 } };
 
-export function rankHealth(data, { origin = "cerceda", healthCase = "traumatologia", preference = "equilibrio" } = {}) {
+export function rankHealth(data, { origin = "cerceda", healthCase = "traumatologia", preference = "equilibrio",
+  date, festivos, dayType, returnDayType, season } = {}) {
   if (!data.transporte?.origins?.[origin]) throw new Error(`Origen desconocido: ${origin}`);
   if (!data.salud?.cases?.[healthCase]) throw new Error(`Caso de salud desconocido: ${healthCase}`);
   if (!Object.keys(WEIGHTS).includes(preference)) throw new Error(`Preferencia no válida: ${preference}`);
@@ -361,13 +456,15 @@ export function rankHealth(data, { origin = "cerceda", healthCase = "traumatolog
   const gapLoad = (g) => (g <= 15 ? 0 : g <= 30 ? 1 : g <= 45 ? 1.75 : g <= 60 ? 2.5 : 4) * w.gapFactor;
   const longLoad = (m) => (m > 120 ? 6 : m > 105 ? 3 : 0) * w.longFactor;
   return data.salud.waits.filter((r) => r.healthCase === healthCase).map((r) => {
-    const plan = planTransport(data, { origin, destination: r.hospital });
+    const plan = planTransport(data, { origin, destination: r.hospital, date, festivos, dayType, returnDayType, season });
     const load = plan.oneWayMin * 2 / 60 * w.perHour + plan.transfers * w.perTransfer
       + gapLoad(plan.criticalGapMin) + longLoad(plan.oneWayMin) + (plan.uncertaintyDays ?? 0);
     return { hospital: r.hospital, hospitalName: data.salud.hospitals[r.hospital]?.name ?? r.hospital,
       patients: r.patients, meanWaitDays: r.meanWaitDays, oneWayMin: plan.oneWayMin,
       transfers: plan.transfers, route: plan.route, status: plan.status,
       travelConfidence: plan.travelConfidence,
+      date: plan.date, dayType: plan.dayType, returnDayType: plan.returnDayType,
+      dayInfo: plan.dayInfo, returnDayInfo: plan.returnDayInfo, verdict: plan.verdict,
       travelLoadDays: Math.round(load * 10) / 10,
       score: Math.round((r.meanWaitDays + load) * 10) / 10 };
   }).sort((a, b) => a.score - b.score);

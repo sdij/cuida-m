@@ -17,14 +17,28 @@ export function classifyOutcome({ promoted, failures, realChanges, quarantined, 
   return "no-change";
 }
 
+function recomputeManifestStatus(next) {
+  const items = [...Object.values(next.layers ?? {}), ...Object.values(next.datasets ?? {})];
+  next.status = items.some((item) => item?.stale) ? "stale" : "ok";
+  return next;
+}
+
 export function markLayerStale(manifest, layer, stale, reason = null) {
   const next = structuredClone(manifest);
   if (!next.layers?.[layer]) throw new Error(`Capa desconocida en manifest: ${layer}`);
   next.layers[layer].stale = Boolean(stale);
   if (stale && reason) next.layers[layer].staleReason = reason;
   else delete next.layers[layer].staleReason;
-  next.status = Object.values(next.layers).some((l) => l.stale) ? "stale" : "ok";
-  return next;
+  return recomputeManifestStatus(next);
+}
+
+export function markDatasetStale(manifest, datasetId, stale, reason = null) {
+  const next = structuredClone(manifest);
+  if (!next.datasets?.[datasetId]) throw new Error(`Dataset desconocido en manifest: ${datasetId}`);
+  next.datasets[datasetId].stale = Boolean(stale);
+  if (stale && reason) next.datasets[datasetId].staleReason = reason;
+  else delete next.datasets[datasetId].staleReason;
+  return recomputeManifestStatus(next);
 }
 
 export function normalizePromotedManifest(manifest, layer) {
