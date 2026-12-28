@@ -9,7 +9,7 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
 - Conjunto GTFS interurbanos: https://datos.comunidad.madrid/dataset/red_de_autobuses_interurbanos_horarios_topologia
   (licencia personalizada: https://www.crtm.es/licencia-de-uso)
 - Horarios PDF por línea: `https://www.crtm.es/datos_lineas/horarios/{id}.pdf`;
-  18 PDF con SHA-256 y tamaño en `data/current/transporte.json > pdfSources`.
+  22 PDF con SHA-256 y tamaño en `data/current/transporte.json > pdfSources`.
   Reediciones alternativas del mismo contenido se declaran en
   `config/sources.json > crtm-pdfs.alternateSha256` (ver «PDF pendientes»).
 - Limitación conocida: el GTFS es parcial (sin viajes completos 720/724 y con
@@ -23,7 +23,7 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   y ordenadas por rejilla) y avisos. El candidato **no** modifica
   `data/current`: se contrasta con el PDF y se promociona a mano.
 - Horarios promovidos desde PDF: 653H1/H2 y 655H1/H2 ya están en
-  `schedules.lines` (26 tablas). Notas de revisión: en 653H2 el PDF imprime
+  `schedules.lines` (27 tablas). Notas de revisión: en 653H2 el PDF imprime
   `19:19` literal y un `15:45` duplicado (se conserva el primero y se
   deduplica el segundo); el esquema no distingue fin de semana de agosto, así
   que 653 usa la rejilla general de septiembre-julio para sábado/domingo.
@@ -51,6 +51,38 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   `pdfSources` fija el hash canónico (2-ago) y `alternateSha256` declara el de
   la otra reedición: el ciclo entre nodos del CDN no dispara cuarentenas, pero
   un tercer hash sí se detectaría como cambio real.
+- Lote 724 (28-12-2026): se añaden corredores verificados El Boalo → Colmenar
+  y Mataelpino → Colmenar con las columnas de la matriz 724; Manzanares el
+  Real → Colmenar combina 728 (laborable) y 724 (fin de semana) con las mismas
+  tablas. Para los orígenes con corredor a Plaza de Castilla se añade el enlace
+  estimado `onwardTravel.plaza.moncloa` (25 min, Metro L9/L6) para calcular
+  Moncloa como trayecto parcial: la salida es verificada y la llegada al
+  intercambiador es estimada. La 720 solo publica horas de salida en sus dos
+  cabeceras (Colmenar y Collado), sin horas de paso por Cerceda, El Boalo,
+  Manzanares o Soto, así que esos corredores intermedios siguen pendientes.
+- Lote 685 y enlace Moncloa → Plaza (28-12-2026): se añaden corredores
+  verificados Alpedrete → Collado y Guadarrama → Collado con la matriz 685
+  (columnas de Collado Villalba). Para Alpedrete, Guadarrama y Moralzarzal se
+  añade `onwardTravel.moncloa.plaza-castilla` (25 min, Metro L6/L9) y Plaza de
+  Castilla se calcula como trayecto parcial desde sus corredores a Moncloa.
+- Lote urbano Collado Villalba → Hospital (28-12-2026): se añade el corredor
+  `collado-hospital-urbano-l3-l4` con las líneas urbanas L3 (laborable) y L4
+  (laborable y sábado) desde Collado Villalba al Hospital General de Villalba.
+  Las salidas y los pasos por el hospital se toman de los PDF oficiales
+  93047H1/H2 y 94047H1/H2: la matriz `L3H1` guarda las horas de paso exactas
+  (incluido el 8:00e desde la estación de autobuses Rafael Alberti, que llega
+  a las 8:30) y la tabla `L4H1` usa los 30 min constantes entre salida y
+  hospital. El corredor solo publica la ida: los PDF dan pasos por el hospital,
+  no salidas verificadas del hospital hacia la estación. L3 y L4 no tienen
+  servicio en domingo/festivo.
+- Límite de la 720 (28-12-2026): el GTFS interurbano no incluye viajes completos
+  de 720/724/728; los PDF 8720H1/H2 (y las imágenes de madridbuses/interbus)
+  solo traen salidas de cabecera; la API CRTM
+  `GetLinesTimePlanning.php?codLine=8__720___` devuelve vacío y
+  `GetStopsTimes.php` es tiempo real. La 672 (Moncloa–Cerceda) y la 876
+  (Collado) no llegan a la estación de autobuses ni al hospital, así que no
+  cubren `mataelpino/cerceda → collado` (estación) ni `→ hospital`. Siguen
+  pendientes los corredores intermedios de la 720.
 - Cobertura del motor: `npm run coverage` resume corredores, tablas, fuentes
   PDF, escenarios verificados/parciales/estimados y PDFs pendientes; los
   recuentos esperados viven en `config/coverage.json`. Devuelve código 1 si

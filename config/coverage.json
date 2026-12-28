@@ -1,10 +1,10 @@
 {
   "transporte": {
     "origins": 10,
-    "corridors": 29,
-    "lineTables": 26,
-    "matrixTables": 12,
-    "pdfSources": 18
+    "corridors": 34,
+    "lineTables": 27,
+    "matrixTables": 13,
+    "pdfSources": 22
   },
   "salud": {
     "cases": 8,

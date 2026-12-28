@@ -89,7 +89,7 @@ test("returnOffset en tablas de líneas solo desplaza la salida, no la llegada",
   assert.equal(r.firstReturn.arr, "10:20");
 });
 test("sin corredor verificado devuelve estimación con motivo y franja", () => {
-  const r = planTransport(data, { origin: "mataelpino", destination: "moncloa", arriveBy: "10:00" });
+  const r = planTransport(data, { origin: "cerceda", destination: "hospital", arriveBy: "10:00" });
   assert.equal(r.verdict, "por-verificar");
   assert.equal(r.exact, false);
   assert.equal(r.recommended.line, null);
@@ -99,6 +99,124 @@ test("sin corredor verificado devuelve estimación con motivo y franja", () => {
   assert.ok(r.departureWindow);
   assert.match(r.headline, /salida orientativa entre/);
   assert.ok(r.warnings.some((w) => /orientativa/.test(w)));
+});
+test("corredores 724 de El Boalo y Mataelpino a Colmenar con expediciones verificadas", () => {
+  for (const [origin, dep, satDep] of [["el-boalo", "8:35", "7:45"], ["mataelpino", "8:20", "7:30"]]) {
+    const laborable = planTransport(data, { origin, destination: "colmenar", arriveBy: "10:00" });
+    assert.equal(laborable.verdict, "llegas-y-vuelves");
+    assert.equal(laborable.scheduleConfidence, "verificado");
+    assert.equal(laborable.recommended.line, "724");
+    assert.equal(laborable.recommended.dep, dep);
+    assert.equal(laborable.recommended.arr, "9:05");
+    assert.equal(laborable.returnVerified, true);
+    assert.equal(laborable.returnPartial, false);
+    const sabado = planTransport(data, { origin, destination: "colmenar", dayType: "sabado", arriveBy: "10:00" });
+    assert.equal(sabado.verdict, "llegas-y-vuelves");
+    assert.equal(sabado.scheduleConfidence, "verificado");
+    assert.equal(sabado.recommended.dep, satDep);
+    assert.equal(sabado.recommended.arr, "8:15");
+  }
+});
+test("Manzanares el Real → Colmenar usa 728 en laborable y 724 en fin de semana", () => {
+  const laborable = planTransport(data, { origin: "manzanares-el-real", destination: "colmenar", arriveBy: "10:00" });
+  assert.equal(laborable.verdict, "llegas-y-vuelves");
+  assert.equal(laborable.scheduleConfidence, "verificado");
+  assert.ok(["728", "724"].includes(laborable.recommended.line));
+  const sabado = planTransport(data, { origin: "manzanares-el-real", destination: "colmenar", dayType: "sabado", arriveBy: "10:00" });
+  assert.equal(sabado.verdict, "llegas-y-vuelves");
+  assert.equal(sabado.scheduleConfidence, "verificado");
+  assert.equal(sabado.recommended.line, "724");
+  assert.equal(sabado.recommended.dep, "9:00");
+  assert.equal(sabado.recommended.arr, "9:10");
+});
+test("corredores 685 de Alpedrete y Guadarrama a Collado con expediciones verificadas", () => {
+  for (const [origin, dep] of [["alpedrete", "8:35"], ["guadarrama", "8:20"]]) {
+    const r = planTransport(data, { origin, destination: "collado", arriveBy: "10:00" });
+    assert.equal(r.verdict, "llegas-y-vuelves");
+    assert.equal(r.scheduleConfidence, "verificado");
+    assert.equal(r.recommended.line, "685");
+    assert.equal(r.recommended.dep, dep);
+    assert.equal(r.recommended.arr, "8:50");
+    assert.equal(r.returnVerified, true);
+    assert.equal(r.returnPartial, false);
+    assert.equal(r.firstReturn.line, "685");
+  }
+});
+test("Collado Villalba → Hospital General usa L3 y L4 urbanas con horarios oficiales", () => {
+  const l3 = planTransport(data, { origin: "collado-villalba", destination: "villalba", arriveBy: "10:00" });
+  assert.equal(l3.verdict, "ida-verificada");
+  assert.equal(l3.scheduleConfidence, "verificado");
+  assert.equal(l3.travelConfidence, "verificado");
+  assert.equal(l3.recommended.line, "L3");
+  assert.equal(l3.recommended.dep, "9:10");
+  assert.equal(l3.recommended.arr, "9:35");
+  assert.equal(l3.departureExact, true);
+  assert.equal(l3.arrivalExact, true);
+  assert.equal(l3.returnVerified, false);
+  assert.equal(l3.firstReturn.estimated, true);
+  assert.match(l3.route, /L3\/L4 urbanas/);
+
+  const l4 = planTransport(data, { origin: "collado-villalba", destination: "villalba", arriveBy: "9:40" });
+  assert.equal(l4.verdict, "ida-verificada");
+  assert.equal(l4.scheduleConfidence, "verificado");
+  assert.equal(l4.recommended.line, "L4");
+  assert.equal(l4.recommended.dep, "8:45");
+  assert.equal(l4.recommended.arr, "9:15");
+
+  const l3e = planTransport(data, { origin: "collado-villalba", destination: "villalba", arriveBy: "8:50" });
+  assert.equal(l3e.recommended.line, "L3");
+  assert.equal(l3e.recommended.dep, "8:00");
+  assert.equal(l3e.recommended.arr, "8:30");
+
+  const l3Corto = planTransport(data, { origin: "collado-villalba", destination: "villalba", arriveBy: "10:40" });
+  assert.equal(l3Corto.recommended.line, "L3");
+  assert.equal(l3Corto.recommended.dep, "10:05");
+  assert.equal(l3Corto.recommended.arr, "10:25");
+
+  const sabado = planTransport(data, { origin: "collado-villalba", destination: "villalba", dayType: "sabado", arriveBy: "10:00" });
+  assert.equal(sabado.verdict, "ida-verificada");
+  assert.equal(sabado.scheduleConfidence, "verificado");
+  assert.equal(sabado.recommended.line, "L4");
+  assert.equal(sabado.recommended.dep, "8:45");
+  assert.equal(sabado.recommended.arr, "9:15");
+
+  const domingo = planTransport(data, { origin: "collado-villalba", destination: "villalba", dayType: "domingo", arriveBy: "10:00" });
+  assert.equal(domingo.verdict, "por-verificar");
+  assert.equal(domingo.estimateReason, "sin-servicio-dia");
+
+  const hospital = planTransport(data, { origin: "collado-villalba", destination: "hospital", arriveBy: "10:00" });
+  assert.equal(hospital.scheduleConfidence, "verificado");
+  assert.equal(hospital.recommended.line, "L3");
+  assert.equal(hospital.recommended.dep, "9:10");
+  assert.equal(hospital.recommended.arr, "9:35");
+});
+test("Plaza de Castilla desde Alpedrete, Guadarrama y Moralzarzal se compone vía Moncloa", () => {
+  for (const [origin, dep, gateDep, gateLine] of [
+    ["alpedrete", "8:15", "681", "681"],
+    ["guadarrama", "8:20", "682", "682"],
+    ["moralzarzal", "8:22", "671", "671"],
+  ]) {
+    const r = planTransport(data, { origin, destination: "plaza-castilla", arriveBy: "10:00" });
+    assert.equal(r.verdict, "llegas-y-vuelves");
+    assert.equal(r.scheduleConfidence, "parcial");
+    assert.equal(r.recommended.line, gateLine);
+    assert.equal(r.recommended.dep, dep);
+    assert.equal(r.departureExact, true);
+    assert.equal(r.returnPartial, true);
+    assert.match(r.route, new RegExp(`Metro L6/L9 a Plaza de Castilla`));
+  }
+});
+test("Moncloa desde origen con corredor a Plaza se compone como trayecto parcial", () => {
+  const r = planTransport(data, { origin: "el-boalo", destination: "moncloa", arriveBy: "10:00" });
+  assert.equal(r.verdict, "llegas-y-vuelves");
+  assert.equal(r.scheduleConfidence, "parcial");
+  assert.equal(r.recommended.line, "724");
+  assert.equal(r.recommended.dep, "8:15");
+  assert.equal(r.recommended.arr, "9:40");
+  assert.equal(r.departureExact, true);
+  assert.equal(r.exact, false);
+  assert.equal(r.returnPartial, true);
+  assert.match(r.route, /724 El Boalo → Plaza de Castilla \+ Metro L9\/L6 a Moncloa/);
 });
 test("sin servicio verificado ese día devuelve motivo sin servicio y no duplica aviso", () => {
   const r = planTransport(data, { origin: "moralzarzal", destination: "hospital", dayType: "domingo", arriveBy: "10:00" });
@@ -194,7 +312,7 @@ test("rankHealth y planTransport exponen la confianza del viaje", () => {
 
   assert.equal(planTransport(data, { origin: "cerceda", destination: "fjd", arriveBy: "09:00" }).travelConfidence, "verificado");
   assert.equal(planTransport(data, { origin: "guadarrama", destination: "fjd", arriveBy: "10:00" }).travelConfidence, "parcial");
-  assert.equal(planTransport(data, { origin: "guadarrama", destination: "plaza-castilla", arriveBy: "10:00" }).travelConfidence, "estimado");
+  assert.equal(planTransport(data, { origin: "guadarrama", destination: "plaza-castilla", arriveBy: "10:00" }).travelConfidence, "parcial");
 
   for (const row of rows) {
     const plan = planTransport(data, { origin: "cerceda", destination: row.hospital });

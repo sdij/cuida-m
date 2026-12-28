@@ -171,6 +171,34 @@
       "route": "724 El Boalo → Plaza de Castilla"
     },
     {
+      "id": "el-boalo-colmenar-724",
+      "origin": "el-boalo",
+      "destinations": [
+        "colmenar"
+      ],
+      "outbound": [
+        {
+          "table": "724H2",
+          "line": "724",
+          "matrix": {
+            "depCol": 3,
+            "arrCol": 1
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "724H1",
+          "line": "724",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 3
+          }
+        }
+      ],
+      "route": "724 El Boalo → Colmenar Viejo"
+    },
+    {
       "id": "mataelpino-plaza-724",
       "origin": "mataelpino",
       "destinations": [
@@ -198,6 +226,34 @@
         }
       ],
       "route": "724 Mataelpino → Plaza de Castilla"
+    },
+    {
+      "id": "mataelpino-colmenar-724",
+      "origin": "mataelpino",
+      "destinations": [
+        "colmenar"
+      ],
+      "outbound": [
+        {
+          "table": "724H2",
+          "line": "724",
+          "matrix": {
+            "depCol": 5,
+            "arrCol": 1
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "724H1",
+          "line": "724",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 5
+          }
+        }
+      ],
+      "route": "724 Mataelpino → Colmenar Viejo"
     },
     {
       "id": "manzanares-plaza-724",
@@ -229,7 +285,7 @@
       "route": "724 Manzanares el Real → Plaza de Castilla"
     },
     {
-      "id": "manzanares-colmenar-728",
+      "id": "manzanares-colmenar-728-724",
       "origin": "manzanares-el-real",
       "destinations": [
         "colmenar"
@@ -242,6 +298,14 @@
             "depCol": 2,
             "arrCol": 0
           }
+        },
+        {
+          "table": "724H2",
+          "line": "724",
+          "matrix": {
+            "depCol": 2,
+            "arrCol": 1
+          }
         }
       ],
       "return": [
@@ -252,9 +316,17 @@
             "depCol": 0,
             "arrCol": 2
           }
+        },
+        {
+          "table": "724H1",
+          "line": "724",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 2
+          }
         }
       ],
-      "route": "728 Manzanares el Real → Colmenar Viejo"
+      "route": "728/724 Manzanares el Real → Colmenar Viejo"
     },
     {
       "id": "soto-plaza-725-726",
@@ -671,6 +743,34 @@
       "route": "720 Collado Villalba → Colmenar Viejo"
     },
     {
+      "id": "collado-hospital-urbano-l3-l4",
+      "origin": "collado-villalba",
+      "destinations": [
+        "hospital",
+        "villalba"
+      ],
+      "zeroWalkDestinations": [
+        "hospital",
+        "villalba"
+      ],
+      "rideMin": 30,
+      "outbound": [
+        {
+          "table": "L3H1",
+          "line": "L3",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 1
+          }
+        },
+        {
+          "table": "L4H1",
+          "line": "L4"
+        }
+      ],
+      "route": "L3/L4 urbanas Collado Villalba → Hospital General de Villalba"
+    },
+    {
       "id": "alpedrete-moncloa-681",
       "origin": "alpedrete",
       "destinations": [
@@ -754,6 +854,34 @@
       "route": "685 Alpedrete → Hospital Puerta de Hierro"
     },
     {
+      "id": "alpedrete-collado-685",
+      "origin": "alpedrete",
+      "destinations": [
+        "collado"
+      ],
+      "outbound": [
+        {
+          "table": "685H2",
+          "line": "685",
+          "matrix": {
+            "depCol": 4,
+            "arrCol": 3
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "685H1",
+          "line": "685",
+          "matrix": {
+            "depCol": 3,
+            "arrCol": 4
+          }
+        }
+      ],
+      "route": "685 Alpedrete → Collado Villalba"
+    },
+    {
       "id": "guadarrama-moncloa-682",
       "origin": "guadarrama",
       "destinations": [
@@ -835,6 +963,34 @@
         }
       ],
       "route": "685 Guadarrama → Hospital Puerta de Hierro"
+    },
+    {
+      "id": "guadarrama-collado-685",
+      "origin": "guadarrama",
+      "destinations": [
+        "collado"
+      ],
+      "outbound": [
+        {
+          "table": "685H2",
+          "line": "685",
+          "matrix": {
+            "depCol": 5,
+            "arrCol": 3
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "685H1",
+          "line": "685",
+          "matrix": {
+            "depCol": 3,
+            "arrCol": 5
+          }
+        }
+      ],
+      "route": "685 Guadarrama → Collado Villalba"
     },
     {
       "id": "el-boalo-lapaz-ramon",
@@ -1346,6 +1502,34 @@
       "url": "https://www.crtm.es/datos_lineas/horarios/8224H2.pdf",
       "sha256": "b66ee9839a44c37dbbcf55d5b4b285e033347698cedfaaf5dfd3292bc725a442",
       "size": 406309
+    },
+    {
+      "id": "93047H1",
+      "label": "L3 Collado Villalba (Estación FF.CC.) → Hospital General de Villalba (salidas)",
+      "url": "https://www.crtm.es/datos_lineas/horarios/93047H1.pdf",
+      "sha256": "c790b5d43453141558e4bfd3393cf1526d0054b37d40afffc917081e37a060b3",
+      "size": 195337
+    },
+    {
+      "id": "93047H2",
+      "label": "L3 Collado Villalba → Hospital General de Villalba (paso por el hospital)",
+      "url": "https://www.crtm.es/datos_lineas/horarios/93047H2.pdf",
+      "sha256": "7083fd94986dc86e374218cc902aebe9b7aba491807b00f896e1e47b6d72f5bf",
+      "size": 193604
+    },
+    {
+      "id": "94047H1",
+      "label": "L4 Collado Villalba (Estación FF.CC.) → Hospital General de Villalba (salidas)",
+      "url": "https://www.crtm.es/datos_lineas/horarios/94047H1.pdf",
+      "sha256": "524f9595ef233b37fcd9be4037a504783dc7db86aa0e335114f82015c7557e2d",
+      "size": 218750
+    },
+    {
+      "id": "94047H2",
+      "label": "L4 Collado Villalba → Hospital General de Villalba (paso por el hospital)",
+      "url": "https://www.crtm.es/datos_lineas/horarios/94047H2.pdf",
+      "sha256": "da34e4b6d99b05240687a07f91744bcbca913c5a27ecf4c00be2c259f35d5967",
+      "size": 215757
     }
   ],
   "schedules": {
@@ -2038,6 +2222,15 @@
         },
         "sabado": "6:45 8:15 9:45 10:15 11:15 12:45 13:15 14:15 15:15 16:45 18:15 19:45 20:15 21:15 22:45 23:45x",
         "domingo": "6:45 8:15 9:45 10:15 11:15 12:45 13:15 14:15 15:15 16:45 18:15 19:45 20:15 21:15 22:45 23:45x"
+      },
+      "L4H1": {
+        "laborable": {
+          "oct-jun": "8:45 9:45 10:45 11:45 12:45 13:45 14:50 15:50 16:50 17:50 18:50 19:50 20:50 21:50",
+          "jul-sep": "8:45 9:45 10:45 11:45 12:45 13:45 14:50 15:50 16:50 17:50 18:50 19:50 20:50 21:50",
+          "agosto": "8:45 9:45 10:45 11:45 12:45 13:45 14:50 15:50 16:50 17:50 18:50 19:50 20:50 21:50"
+        },
+        "sabado": "8:45 9:45 10:45 11:45 12:45 13:45 14:50 15:50 16:50 17:50 18:55 20:00 21:00 21:55",
+        "domingo": ""
       }
     },
     "matrixLines": {
@@ -2088,6 +2281,10 @@
       "728H2": {
         "laborable": "7:05,6:40,6:25;8:15,7:50,7:35;9:35,9:10,8:55",
         "finde": ""
+      },
+      "L3H1": {
+        "laborable": "7:05,7:30;8:00e,8:30;9:10,9:35;10:05,10:25;11:00,11:25;12:00,12:25;13:00,13:25;13:55,14:20;15:10,15:35;16:10,16:35;17:10,17:35;18:10,18:35;19:10,19:35;20:10,20:35;21:10,21:35;22:10,22:35",
+        "finde": ""
       }
     }
   },
@@ -2122,7 +2319,7 @@
     },
     "collado-villalba": {
       "moncloa": "687 · 673",
-      "hospital": "673 · 680",
+      "hospital": "L3 · L4",
       "plaza-castilla": "876",
       "colmenar": "720",
       "escorial": "660"
@@ -2237,9 +2434,9 @@
         "dest": "plaza-castilla"
       },
       "villalba": {
-        "min": 12,
+        "min": 25,
         "transfers": 0,
-        "route": "673/680 dentro de Collado Villalba al Hospital",
+        "route": "L3/L4 urbanas Collado Villalba → Hospital General de Villalba",
         "dest": "hospital"
       },
       "escorial": {
@@ -2382,6 +2579,13 @@
   },
   "onwardTravel": {
     "moncloa": {
+      "plaza-castilla": {
+        "min": 25,
+        "transfers": 1,
+        "gap": 15,
+        "uncertainty": 1,
+        "route": "Metro L6/L9 a Plaza de Castilla"
+      },
       "clinico": {
         "min": 12,
         "transfers": 0,
@@ -2461,6 +2665,13 @@
       }
     },
     "plaza": {
+      "moncloa": {
+        "min": 25,
+        "transfers": 1,
+        "gap": 15,
+        "uncertainty": 1,
+        "route": "Metro L9/L6 a Moncloa"
+      },
       "la-paz": {
         "min": -6,
         "transfers": 0,

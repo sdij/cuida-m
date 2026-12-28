@@ -56,11 +56,15 @@ const customById = {
   "8672H2": "cercedaMoncloa672", "8672H1": "moncloaCerceda672",
   "8672AH2": "cercedaMoncloa672A", "8672AH1": "moncloaCerceda672A",
   "8720H1": "colmenarCollado720", "8720H2": "colladoColmenar720",
+  "93047H1": "matrixLines.L3H1", "93047H2": "matrixLines.L3H1",
+  "94047H1": "lines.L4H1", "94047H2": "lines.L4H1",
 };
 const pdfStatus = (t.pdfSources ?? []).map((src) => {
   const key = String(src.id).slice(1);
   const custom = customById[src.id];
-  const where = custom && t.schedules?.[custom] ? `schedules.${custom}`
+  const customPath = custom ? custom.split(".") : [];
+  const customTable = customPath.length ? customPath.reduce((obj, k) => obj?.[k], t.schedules) : null;
+  const where = customTable ? `schedules.${custom}`
     : t.schedules?.lines?.[key] ? `schedules.lines.${key}`
       : t.schedules?.matrixLines?.[key] ? `schedules.matrixLines.${key}` : null;
   return { id: src.id, label: src.label, extracted: Boolean(where), where };

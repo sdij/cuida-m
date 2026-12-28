@@ -11,7 +11,7 @@ const errors = [];
 const read = async (n) => JSON.parse(await readFile(path.join(dir, n), "utf8"));
 
 // Cobertura esperada configurable (config/coverage.json); sin archivo, valores por defecto.
-const EXPECTED = { origins: 10, corridors: 28, lineTables: 22, matrixTables: 12, pdfSources: 18, cases: 8, hospitals: 12 };
+const EXPECTED = { origins: 10, corridors: 34, lineTables: 27, matrixTables: 13, pdfSources: 22, cases: 8, hospitals: 12 };
 try {
   const coverage = JSON.parse(await readFile(path.join(root, "config/coverage.json"), "utf8"));
   for (const key of ["origins", "corridors", "lineTables", "matrixTables", "pdfSources"])
