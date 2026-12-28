@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, DEFAULT_CONTROLS, buildShareParams, applyShareParams, buildShareText } from "../src/share.mjs";
+import { SHARE_FIELDS, SHARE_TABS, DEFAULT_TRANSPORT_CONTROLS, DEFAULT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab } from "../src/share.mjs";
 
 const selectEl = (values) => ({ options: values.map((v) => ({ value: v })), value: "" });
 const inputEl = (type, max) => ({ type, value: "", ...(max === undefined ? {} : { max }) });
@@ -121,4 +121,42 @@ test("buildShareText incluye fecha y días de ida/vuelta cuando el cálculo los 
   const text = buildShareText(result, { arriveBy: "09:00", durationMin: 45, marginMin: 10 }, "https://example.test/app/");
   assert.match(text, /Fecha: 2026-05-04 · ida domingo\/festivo · vuelta laborable/);
   assert.match(text, /Festivo en la ida: Cerceda/);
+});
+
+test("readShareTab solo acepta pestañas conocidas y respeta el fallback", () => {
+  assert.deepEqual(SHARE_TABS, ["transporte", "salud", "cuidados"]);
+  assert.equal(readShareTab(new URLSearchParams("tab=salud")), "salud");
+  assert.equal(readShareTab(new URLSearchParams("tab=cuidados")), "cuidados");
+  assert.equal(readShareTab(new URLSearchParams("tab=otra")), null);
+  assert.equal(readShareTab(new URLSearchParams(""), "transporte"), "transporte");
+  assert.equal(readShareTab(new URLSearchParams("tab=otra"), "transporte"), "transporte");
+});
+
+test("buildHealthShareText resume los hospitales ordenados y la fecha de cada uno", () => {
+  const rows = [
+    { hospitalName: "Hospital de Fuenlabrada", score: 42.5, meanWaitDays: 30, patients: 1200,
+      oneWayMin: 55, transfers: 1, verdict: "llegas-y-vuelves", date: "2026-05-15",
+      dayType: "laborable", returnDayType: "domingo", dayInfo: { holidayName: null },
+      returnDayInfo: { holidayName: "Fuenlabrada" } },
+    { hospitalName: "Hospital La Paz", score: 60, meanWaitDays: 45, patients: 900,
+      oneWayMin: 70, transfers: 0, verdict: "ida-verificada", date: "2026-05-15",
+      dayType: "laborable", returnDayType: "laborable", dayInfo: { holidayName: null },
+      returnDayInfo: { holidayName: null } },
+  ];
+  const inputs = { originName: "Cerceda", caseName: "Traumatología", preferenceLabel: "Equilibrio espera + viaje", date: "2026-05-15" };
+  const text = buildHealthShareText(rows, inputs, "https://example.test/app/");
+  assert.match(text, /^Hospitales para Traumatología desde Cerceda \(preferencia: Equilibrio espera \+ viaje\)\./);
+  assert.match(text, /Fecha: 2026-05-15\./);
+  assert.match(text, /1\. Hospital de Fuenlabrada: 42\.5 puntos .*ida laborable, vuelta domingo\/festivo \(Fuenlabrada\)/);
+  assert.match(text, /2\. Hospital La Paz: 60 puntos .*ida laborable, vuelta laborable/);
+  assert.match(text, /https:\/\/example\.test\/app\/$/m);
+});
+
+test("buildHealthShareText sin filas avisa y conserva la instantánea de la consulta", () => {
+  const inputs = { originName: "Cerceda", caseName: "Traumatología", preferenceLabel: "Priorizar viaje corto", date: "2027-01-10" };
+  const text = buildHealthShareText([], inputs, "https://example.test/app/");
+  assert.match(text, /Priorizar viaje corto/);
+  assert.match(text, /Fecha: 2027-01-10/);
+  assert.match(text, /No hay esperas publicadas/);
+  assert.doesNotMatch(text, /^\d+\. /m);
 });

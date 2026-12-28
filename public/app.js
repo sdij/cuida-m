@@ -1,5 +1,5 @@
 import { planTransport, rankHealth, carePlan } from "./src/calc.mjs";
-import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, buildShareParams, applyShareParams, buildShareText, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
+import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (value) => {
@@ -55,17 +55,33 @@ function controlValue(id) {
   return el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value;
 }
 
-function syncHashFromControls() {
-  const values = Object.fromEntries(SHARE_FIELDS.map(([, id]) => [id, controlValue(id)]));
-  history.replaceState(null, "", `#${buildShareParams(values).toString()}`);
+function selectedLabel(id) {
+  const el = $(id);
+  return el.selectedOptions?.[0]?.textContent ?? el.options?.[el.selectedIndex]?.textContent ?? el.value;
 }
 
-function applyControlsFromHash() {
-  const params = new URLSearchParams(location.hash.slice(1));
+function currentTab() {
+  return tabs.find((tab) => tab.classList.contains("active"))?.dataset.tab ?? "transporte";
+}
+
+function readHashParams() {
+  return new URLSearchParams(location.hash.slice(1));
+}
+
+function syncHashFromControls() {
+  const values = Object.fromEntries(SHARE_FIELDS.map(([, id]) => [id, controlValue(id)]));
+  const params = buildShareParams(values);
+  params.set("tab", currentTab());
+  history.replaceState(null, "", `#${params.toString()}`);
+}
+
+function applyControlsFromHash(params = readHashParams()) {
   if (![...params.keys()].length) return null;
   const applied = applyShareParams(params, (id) => $(id));
   return applied.length ? applied : null;
 }
+
+const shareUrl = () => `${location.origin}${location.pathname}`;
 
 async function copyToClipboard(text) {
   try {
@@ -76,16 +92,16 @@ async function copyToClipboard(text) {
   }
 }
 
-function bindShareButtons(r, inputs) {
-  const linkBtn = $("share-link");
-  const textBtn = $("share-text");
+function bindShareButtons(linkId, textId, textFor) {
+  const linkBtn = $(linkId);
+  const textBtn = $(textId);
   if (!linkBtn || !textBtn) return;
   linkBtn.addEventListener("click", async () => {
     const ok = await copyToClipboard(location.href);
     linkBtn.textContent = ok ? "Enlace copiado" : "No se pudo copiar";
   });
   textBtn.addEventListener("click", async () => {
-    const ok = await copyToClipboard(buildShareText(r, inputs, `${location.origin}${location.pathname}`));
+    const ok = await copyToClipboard(textFor());
     textBtn.textContent = ok ? "Texto copiado" : "No se pudo copiar";
   });
 }
@@ -230,7 +246,10 @@ function selectTab(selected, focus = false) {
   if (focus) selected.focus();
 }
 tabs.forEach((tab) => {
-  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("click", () => {
+    selectTab(tab);
+    if (location.hash) syncHashFromControls();
+  });
   tab.addEventListener("keydown", (event) => {
     const index = tabs.indexOf(tab);
     let next = null;
@@ -241,6 +260,7 @@ tabs.forEach((tab) => {
     if (next) {
       event.preventDefault();
       selectTab(next, true);
+      if (location.hash) syncHashFromControls();
     }
   });
 });
@@ -277,7 +297,7 @@ $("t-go").addEventListener("click", () => {
       ${(r.notices ?? []).map((n) => `<p class="note">${noticeMeta(n)}</p>`).join("")}
       <p class="share"><button type="button" id="share-link">Copiar enlace</button>
       <button type="button" id="share-text">Copiar resultado</button></p>`;
-    bindShareButtons(r, inputs);
+    bindShareButtons("share-link", "share-text", () => buildShareText(r, inputs, shareUrl()));
   } catch (e) {
     $("t-out").className = "out";
     $("t-out").innerHTML = `<p class="warn">${esc(e?.message ?? "No se pudo calcular el trayecto.")}</p>`;
@@ -286,10 +306,15 @@ $("t-go").addEventListener("click", () => {
 
 $("s-go").addEventListener("click", () => {
   try {
-    const date = $("s-date").value;
+    const inputs = {
+      originName: selectedLabel("s-origin"),
+      caseName: selectedLabel("s-case"),
+      preferenceLabel: selectedLabel("s-pref"),
+      date: $("s-date").value,
+    };
     const manual = $("s-manual").checked;
-    const calendar = date
-      ? { date, ...(manual ? { dayType: $("s-day").value } : {}) }
+    const calendar = inputs.date
+      ? { date: inputs.date, ...(manual ? { dayType: $("s-day").value } : {}) }
       : { dayType: $("s-day").value };
     const rows = rankHealth(requireData("transporte", "salud"), { origin: $("s-origin").value, healthCase: $("s-case").value,
       preference: $("s-pref").value, ...calendar });
@@ -301,8 +326,11 @@ $("s-go").addEventListener("click", () => {
           : "";
         return `<li><strong>${esc(r.hospitalName)}</strong> — puntuación ${esc(r.score)}
         (demora media ${esc(r.meanWaitDays)} días, ${esc(r.patients)} pacientes; viaje ≈${esc(r.oneWayMin)} min, ${esc(r.transfers)} transbordo(s)${r.status === "verificado-poco-razonable" ? "; poco razonable" : ""}${confidenceNote(r)}; ${verdictLabel(r.verdict, VERDICT_LABELS)}${dayNote})<br><span class="note">${esc(r.route)}</span></li>`;
-      }).join("")}</ol>`
+      }).join("")}</ol>
+      <p class="share"><button type="button" id="s-share-link">Copiar enlace</button>
+      <button type="button" id="s-share-text">Copiar resultado</button></p>`
       : `<p class="warn">No hay esperas publicadas para ese caso.</p>`;
+    if (rows.length) bindShareButtons("s-share-link", "s-share-text", () => buildHealthShareText(rows, inputs, shareUrl()));
   } catch (e) {
     $("s-out").innerHTML = `<p class="warn">${esc(e?.message ?? "No se pudo comparar los hospitales.")}</p>`;
   }
@@ -408,14 +436,19 @@ async function start() {
     $("freshness").classList.remove("warn");
     $("freshness").textContent = "Cargando fechas de los datos…";
     await load();
-    const applied = applyControlsFromHash();
+    const params = readHashParams();
+    const applied = applyControlsFromHash(params);
     syncDayControls("t");
     syncDayControls("s");
-    if (applied) {
-      const tab = TAB_FOR_PREFIX.find(([prefix]) => applied.some((id) => id.startsWith(prefix)));
-      if (tab) $(tab[1]).click();
-      for (const [prefix, id] of GO_FOR_PREFIX)
-        if (applied.some((field) => field.startsWith(prefix)) && !$(id).disabled) $(id).click();
+    if (applied || params.has("tab")) {
+      const requested = readShareTab(params);
+      const byPrefix = applied && TAB_FOR_PREFIX.find(([prefix]) => applied.some((id) => id.startsWith(prefix)));
+      if (requested) $(`tab-btn-${requested}`).click();
+      else if (byPrefix) $(byPrefix[1]).click();
+      if (applied) {
+        for (const [prefix, id] of GO_FOR_PREFIX)
+          if (applied.some((field) => field.startsWith(prefix)) && !$(id).disabled) $(id).click();
+      }
     }
   } catch (e) {
     const detail = e?.message ? ` (${esc(e.message)})` : "";

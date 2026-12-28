@@ -16,6 +16,7 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
+    "test:e2e": "playwright test",
     "validate": "node scripts/validate.mjs",
     "update:transporte": "node scripts/update.mjs transporte",
     "update:salud": "node scripts/update.mjs salud",
@@ -27,5 +28,8 @@
     "preview": "node server.mjs",
     "coverage": "node scripts/coverage.mjs",
     "extract:transporte": "node scripts/extract-transport.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }

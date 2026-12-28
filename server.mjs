@@ -12,6 +12,17 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; cha
   ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
   ".webmanifest": "application/manifest+json" };
+const DATA_FILES = {
+  "/data/manifest.json": "data/current/manifest.json",
+  "/data/transporte.json": "data/current/transporte.json",
+  "/data/salud.json": "data/current/salud.json",
+  "/data/cuidados.json": "data/current/cuidados.json",
+  "/data/current/manifest.json": "data/current/manifest.json",
+  "/data/current/transporte.json": "data/current/transporte.json",
+  "/data/current/salud.json": "data/current/salud.json",
+  "/data/current/cuidados.json": "data/current/cuidados.json",
+  "/data/current/datasets/cam-festivos.json": "data/current/datasets/cam-festivos.json",
+};
 
 async function serve(res, file, cache = "no-cache") {
   try {
@@ -38,15 +49,14 @@ const server = createServer(async (req, res) => {
       const m = JSON.parse(await readFile(path.join(root, "data/current/manifest.json"), "utf8"));
       res.writeHead(200, { "content-type": "application/json" });
       return res.end(JSON.stringify({ ok: true, version: m.version, status: m.status,
-        layers: Object.fromEntries(Object.entries(m.layers).map(([k, v]) => [k, { dataDate: v.dataDate, stale: !!v.stale }])) }));
+        layers: Object.fromEntries(Object.entries(m.layers).map(([k, v]) => [k, { dataDate: v.dataDate, stale: !!v.stale }])),
+        datasets: Object.fromEntries(Object.entries(m.datasets ?? {}).map(([k, v]) => [k, { dataDate: v.dataDate, stale: !!v.stale }])) }));
     } catch { res.writeHead(500); return res.end("sin datos"); }
   }
   if (p.startsWith("/data/")) {
-    const name = path.basename(p);
-    if (!["manifest.json", "transporte.json", "salud.json", "cuidados.json"].includes(name)) {
-      res.writeHead(404); return res.end("No encontrado");
-    }
-    return serve(res, path.join(root, "data/current", name));
+    const file = DATA_FILES[p];
+    if (!file) { res.writeHead(404); return res.end("No encontrado"); }
+    return serve(res, path.join(root, file));
   }
   if (p.startsWith("/src/")) {
     const name = path.basename(p);

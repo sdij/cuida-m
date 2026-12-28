@@ -160,7 +160,10 @@ de publicación y operación:
 ## Desarrollo local
 
 ```bash
+npm ci              # instala solo dependencias de desarrollo (Playwright)
+npx playwright install chromium
 npm test            # cálculo + pipeline + build estático
+npm run test:e2e    # navegador real: fecha/festivos, Salud, enlace y accesibilidad
 npm run build       # genera dist/ (validando datos antes)
 npm run validate    # esquema, rangos y cobertura de data/current
 npm run coverage    # informe de cobertura y horarios verificados/parciales/estimados
@@ -200,7 +203,11 @@ de salud/cuidados mal definidos; extracción de rejillas/frecuencias y
 cobertura de escenarios; build con rutas relativas, service worker
 versionado para subruta de Pages, iconos PNG precacheados, botón de reintento
 en fallo de carga (con carga independiente por capa y reintento), tema oscuro e impresión, y enlace compartible (Transporte,
-Salud y Cuidados) que se sincroniza al cambiar los controles.
+Salud y Cuidados) que se sincroniza al cambiar los controles e incluye la pestaña activa;
+compartir resultado en Salud, vista previa local con el dataset de festivos y notas de fecha
+asociadas con `aria-describedby`. Las pruebas E2E de Playwright cubren festivo local en
+origen y destino, año sin publicar con override manual, compartir/reabrir Salud, «Limpiar»
+y navegación por teclado; CI instala Chromium y las ejecuta.
 
 Cache y service worker: el build calcula un `buildId` (hash del shell, el
 manifest y los iconos; reproducible entre ejecuciones) y lo usa para versionar

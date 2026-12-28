@@ -2,6 +2,7 @@
 // testeables en Node. Los selects solo aceptan opciones existentes; hora y
 // números se validan por formato para no propagar basura al hash ni romper
 // el arranque con un enlace compartido (los <input> no tienen .options).
+export const SHARE_TABS = ["transporte", "salud", "cuidados"];
 export const SHARE_FIELDS = [
   ["o", "t-origin"], ["d", "t-dest"], ["day", "t-day"], ["season", "t-season"], ["t", "t-time"], ["dur", "t-dur"], ["m", "t-margin"],
   ["date", "t-date"], ["manual", "t-manual"],
@@ -61,6 +62,11 @@ export function shareWindowLabel(w) {
   return `${prefix}${w.from}–${w.to}`;
 }
 
+export function readShareTab(params, fallback = null) {
+  const tab = params.get("tab");
+  return SHARE_TABS.includes(tab) ? tab : fallback;
+}
+
 export function buildShareText(r, inputs, url) {
   const dayLine = r.date
     ? `Fecha: ${r.date} · ida ${DAY_TYPE_LABELS[r.dayType] ?? r.dayType} · vuelta ${DAY_TYPE_LABELS[r.returnDayType] ?? r.returnDayType}.`
@@ -76,6 +82,25 @@ export function buildShareText(r, inputs, url) {
     `Debo estar a las ${inputs.arriveBy} (cita de ${inputs.durationMin} min, margen ${inputs.marginMin} min).`,
     `Verificado con ¿Puedo llegar de verdad? ${url}`,
   ].join("\n");
+}
+
+export function buildHealthShareText(rows, inputs, url) {
+  const lines = [
+    `Hospitales para ${inputs.caseName} desde ${inputs.originName} (preferencia: ${inputs.preferenceLabel}).`,
+  ];
+  if (inputs.date) lines.push(`Fecha: ${inputs.date}.`);
+  if (!rows.length) {
+    lines.push("No hay esperas publicadas para ese caso.");
+  } else {
+    rows.forEach((r, index) => {
+      const dayLine = r.date
+        ? ` · ${r.date}: ida ${DAY_TYPE_LABELS[r.dayType] ?? r.dayType}${r.dayInfo?.holidayName ? ` (${r.dayInfo.holidayName})` : ""}, vuelta ${DAY_TYPE_LABELS[r.returnDayType] ?? r.returnDayType}${r.returnDayInfo?.holidayName ? ` (${r.returnDayInfo.holidayName})` : ""}`
+        : ` · ida ${DAY_TYPE_LABELS[r.dayType] ?? r.dayType}, vuelta ${DAY_TYPE_LABELS[r.returnDayType] ?? r.returnDayType}`;
+      lines.push(`${index + 1}. ${r.hospitalName}: ${r.score} puntos (demora media ${r.meanWaitDays} días, ${r.patients} pacientes; viaje ≈${r.oneWayMin} min, ${r.transfers} transbordo(s); ${VERDICT_LABELS[r.verdict] ?? r.verdict}${dayLine}).`);
+    });
+  }
+  lines.push(`Verificado con ¿Puedo llegar de verdad? ${url}`);
+  return lines.join("\n");
 }
 
 export function buildShareParams(values) {

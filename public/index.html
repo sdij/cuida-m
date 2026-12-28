@@ -29,13 +29,13 @@
   <section id="tab-transporte" role="tabpanel" aria-labelledby="tab-btn-transporte">
     <label class="field">Desde <select id="t-origin"></select></label>
     <label class="field">Destino <select id="t-dest"></select></label>
-    <label class="field half">Fecha (opcional) <input id="t-date" type="date"></label>
-    <label class="field half">Día manual <select id="t-day"><option value="laborable">Laborable</option>
+    <label class="field half">Fecha (opcional) <input id="t-date" type="date" aria-describedby="t-date-note"></label>
+    <label class="field half">Día manual <select id="t-day" aria-describedby="t-date-note"><option value="laborable">Laborable</option>
       <option value="sabado">Sábado</option><option value="domingo">Domingo / festivo</option></select></label>
     <label class="field half">Temporada (si no hay fecha) <select id="t-season"><option value="oct-jun">Octubre-junio</option>
       <option value="jul-sep">Julio-septiembre</option><option value="agosto">Agosto</option></select></label>
-    <label class="check"><input id="t-manual" type="checkbox"> Elegir el tipo de día manualmente</label>
-    <p class="note">Con fecha se usan los festivos oficiales de tu origen (ida) y del destino (vuelta), y la temporada se calcula sola. Marca «Elegir el tipo de día manualmente» si el año no está publicado o quieres forzarlo.</p>
+    <label class="check"><input id="t-manual" type="checkbox" aria-describedby="t-date-note"> Elegir el tipo de día manualmente</label>
+    <p class="note" id="t-date-note">Con fecha se usan los festivos oficiales de tu origen (ida) y del destino (vuelta), y la temporada se calcula sola. Marca «Elegir el tipo de día manualmente» si el año no está publicado o quieres forzarlo.</p>
     <label class="field half">Hora a la que debes estar <input id="t-time" type="time" value="10:00"></label>
     <label class="field half">Duración de la cita (min) <input id="t-dur" type="number" value="60" min="5" max="720" step="5" inputmode="numeric"></label>
     <label class="field">Margen (min) <input id="t-margin" type="number" value="15" min="0" max="240" step="5" inputmode="numeric"></label>
@@ -48,13 +48,13 @@
   <section id="tab-salud" role="tabpanel" aria-labelledby="tab-btn-salud" hidden>
     <label class="field">Desde <select id="s-origin"></select></label>
     <label class="field">Caso <select id="s-case"></select></label>
-    <label class="field half">Fecha (opcional) <input id="s-date" type="date"></label>
-    <label class="field half">Día manual <select id="s-day"><option value="laborable">Laborable</option>
+    <label class="field half">Fecha (opcional) <input id="s-date" type="date" aria-describedby="s-date-note"></label>
+    <label class="field half">Día manual <select id="s-day" aria-describedby="s-date-note"><option value="laborable">Laborable</option>
       <option value="sabado">Sábado</option><option value="domingo">Domingo / festivo</option></select></label>
-    <label class="check"><input id="s-manual" type="checkbox"> Elegir el tipo de día manualmente</label>
+    <label class="check"><input id="s-manual" type="checkbox" aria-describedby="s-date-note"> Elegir el tipo de día manualmente</label>
     <label class="field">Preferencia <select id="s-pref"><option value="equilibrio">Equilibrio espera + viaje</option>
       <option value="espera">Priorizar menor espera</option><option value="viaje">Priorizar viaje corto</option></select></label>
-    <p class="note">La fecha ajusta el viaje de ida (festivos del origen) y de vuelta (festivos del hospital). Si el año no está publicado, marca el tipo de día manual.</p>
+    <p class="note" id="s-date-note">La fecha ajusta el viaje de ida (festivos del origen) y de vuelta (festivos del hospital). Si el año no está publicado, marca el tipo de día manual.</p>
     <div class="actions">
       <button id="s-go" class="primary">Comparar hospitales</button>
       <button id="s-clear" type="button" class="clear">Limpiar</button>

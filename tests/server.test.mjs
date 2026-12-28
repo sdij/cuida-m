@@ -48,7 +48,15 @@ test("server devuelve 400 ante URL malformada o traversal y sigue atendiendo /he
   assert.equal(traversal.status, 400);
   const health = await request(port, "/healthz");
   assert.equal(health.status, 200);
-  assert.equal(JSON.parse(health.body).ok, true);
+  const healthJson = JSON.parse(health.body);
+  assert.equal(healthJson.ok, true);
+  assert.equal(healthJson.datasets["cam-festivos"].stale, false);
+  const dataset = await request(port, "/data/current/datasets/cam-festivos.json");
+  assert.equal(dataset.status, 200);
+  assert.equal(dataset.headers["content-type"], "application/json; charset=utf-8");
+  assert.ok(JSON.parse(dataset.body).years["2026"]);
+  const unknown = await request(port, "/data/current/datasets/desconocido.json");
+  assert.equal(unknown.status, 404);
   const icon = await request(port, "/icon-192.png");
   assert.equal(icon.status, 200);
   assert.equal(icon.headers["content-type"], "image/png");
