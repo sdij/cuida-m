@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:14:13.741Z",
+  "updatedAt": "2026-12-28T11:57:09.942Z",
   "sources": {
     "https://datos.comunidad.madrid/dataset/red_de_autobuses_interurbanos_horarios_topologia": {
       "sha256": "0336659ed917693d575dae39630c8dfc7d679ba05478f4c6673b930c9e84bdbe",
@@ -220,6 +220,20 @@
       "lastModified": "Thu, 05 Nov 2026 17:54:30 GMT",
       "size": 66164,
       "checkedAt": "2026-12-24T01:14:13.741Z"
+    },
+    "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/db6a3cb0-5504-4db8-9fe7-e42af1ae329b/download/festivos_locales.json": {
+      "sha256": "fe55cea4a6cf4b776ac7f5cdb8795d2779b709b9a2638d7ea2431b44ef4ab927",
+      "etag": "\"1768299038.88-74660-797251026\"",
+      "lastModified": "Tue, 13 Jan 2026 10:10:38 GMT",
+      "size": 74660,
+      "checkedAt": "2026-12-28T11:57:09.942Z"
+    },
+    "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/975f579d-92c2-42de-bfa9-aff5bd164586/download/festivos_regionales.json": {
+      "sha256": "7cbb4d53fdddc7f635a296e88cf55c0be37a9f6512f20fe5204871cb0577c1e8",
+      "etag": "\"1768299040.78-1397-666637716\"",
+      "lastModified": "Tue, 13 Jan 2026 10:10:40 GMT",
+      "size": 1397,
+      "checkedAt": "2026-12-28T11:57:09.942Z"
     }
   }
 }
