@@ -27,10 +27,20 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   `19:19` literal y un `15:45` duplicado (se conserva el primero y se
   deduplica el segundo); el esquema no distingue fin de semana de agosto, así
   que 653 usa la rejilla general de septiembre-julio para sábado/domingo.
-- PDF pendientes de revisión: 8224H1/H2 (línea 224, fuera del área de la
-  beta) usan reglas de frecuencia y días lectivos/no lectivos, difíciles de
-  mapear al esquema actual; 224H1/H2 (fuera de `pdfSources`) también tiene
-  reglas de frecuencia y lectivos pendientes de revisión humana.
+- PDF revisados sin promover (28-12-2026): 8224H1/H2 (línea 224, fuera del
+  área de la beta) se descargaron y extrajeron con `--strict`: SHA-256 y
+  tamaño canónicos correctos. No se promocionan porque el esquema
+  `schedules.lines` no representa sus variantes: 8224H1 tiene 19 reglas de
+  frecuencia y ninguna rejilla, con bloques L-J/V lectivos, L-V no lectivos y
+  temporadas sep-jul/jul-ago; 8224H2 mezcla 4 rejillas y reglas de frecuencia
+  de fin de semana, con servicios `c` (Carretera Vieja), `x` (solo desde La
+  Zarzuela) y refuerzos desde Plaza de España. Además la 224 no es un corredor
+  de los 10 orígenes de la beta (solo se cita como trayecto posterior estimado
+  al Hospital de Torrejón). Promocionarla exigiría ampliar el esquema
+  (frecuencias, lectivos y variantes) y un corredor que la use; hasta entonces
+  siguen como pendientes documentadas en `npm run coverage`. 224H1/H2 (fuera
+  de `pdfSources`) también tiene reglas de frecuencia y lectivos pendientes de
+  revisión humana.
 - Cartel 224 con doble reedición (revisado el 23-12-2026): el CDN de CRTM
   sirve de forma alternante el cartel del 2-ago (`8224H1` `dffa261a…`,
   270955 B; `8224H2` `b66ee983…`, 406309 B, «vigente desde el 03/08/26») y el
@@ -105,7 +115,14 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
 ## Festivos — Comunidad de Madrid, datos abiertos (mensual)
 
 - Portal: https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f
-  (consultado el 27-12-2026; `Last-Modified` de los recursos: 13-01-2026).
+  (consultado el 28-12-2026; `Last-Modified` de los recursos: 13-01-2026).
+- Estado a 28-12-2026: el portal solo publica `2026` (12 festivos regionales,
+  338 filas locales y 169 ámbitos); **2027 aún no está publicado**. La
+  comprobación automática mensual es el día 3 a las 06:00 UTC y, cuando
+  aparezca, descarga ambos JSON, normaliza, valida y promueve. Si solo uno de
+  los dos recursos anuncia 2027 o falta algún ámbito local usado por
+  transporte/salud, el candidato va a cuarentena y se conserva el dataset
+  bueno con una issue de revisión.
 - Recursos JSON:
   - Locales: `.../resource/db6a3cb0-5504-4db8-9fe7-e42af1ae329b/download/festivos_locales.json`.
   - Regionales: `.../resource/975f579d-92c2-42de-bfa9-aff5bd164586/download/festivos_regionales.json`.
@@ -119,7 +136,10 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   los municipios publicados, no solo los orígenes de la beta).
   `meta` guarda fuente, URLs, licencia, `dataDate`, `checkedOn`, `stale` y
   limitaciones; `years["2026"].regional` es una lista `{date, name}` y
-  `years["2026"].local["municipio:entidad"]` es `{name, dates}`.
+  `years["2026"].local["municipio:entidad"]` es `{name, dates}`. `years` admite
+  varios años: al promover uno nuevo se conservan los años ya verificados
+  aunque la fuente deje de servirlos, y cada año debe contener todos los
+  ámbitos `holidayScope` referenciados por `transporte.json` y `salud.json`.
 - En 2026 El Boalo agrupa tres entidades con festivos locales distintos:
   `023:00` El Boalo, `023:02` Cerceda y `023:03` Mataelpino. Cada origen,
   hospital e intercambiador de `transporte.json`/`salud.json` declara su
@@ -131,11 +151,19 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   tipo de día manual y no extrapola calendarios.
 - Extracción/actualización: `npm run extract:festivos -- --out /tmp/festivos.json`
   (o `node scripts/extract-dataset.mjs cam-festivos ...`) y
-  `npm run update:festivos` / `node scripts/update.mjs festivos`. El pipeline
-  descarga ambos recursos, normaliza, valida y promueve solo si cambia el
-  contenido normalizado; un fallo o candidato inválido conserva el último
-  dataset bueno y marca solo `manifest.datasets["cam-festivos"].stale`. Una
-  promoción posterior de una capa no limpia ese stale.
+  `npm run update:festivos -- --dry-run` / `node scripts/update.mjs festivos`.
+  El pipeline descarga ambos recursos, normaliza, valida y promueve solo si
+  cambia el contenido normalizado; un fallo o candidato inválido conserva el
+  último dataset bueno y marca solo `manifest.datasets["cam-festivos"].stale`.
+  Una promoción posterior de una capa no limpia ese stale.
+- Preparación de 2027 (sin tocar datos todavía): la transición está cubierta
+  por tests de año nuevo completo (conserva 2026), año parcial con ámbito de
+  la beta ausente y año con un solo recurso publicado. Cuando el portal lo
+  publique: ejecutar `npm run update:festivos -- --dry-run`, comprobar
+  `years["2027"]` (regionales, locales y ámbitos de la beta), lanzar el
+  workflow «Actualizar datos abiertos» con `festivos` o esperar la ejecución
+  mensual, y verificar en producción una fecha de 2027 sin aviso de modo
+  manual.
 - Limitación: un festivo local no garantiza por sí solo horario de domingo en
   el autobús interurbano; confirma en CRTM. Los avisos de 24 y 31 de diciembre,
   y de 25 de diciembre y 1 de enero, se mantienen como en el resto del motor.

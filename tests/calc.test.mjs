@@ -364,6 +364,27 @@ test("resolveDayType pide modo manual si el año no está publicado y respeta el
   assert.equal(forced.source, "manual");
 });
 
+test("con 2027 publicado usa festivos regionales y locales sin pedir modo manual", () => {
+  const festivos = structuredClone(data.festivos);
+  festivos.years["2027"] = {
+    regional: [{ date: "2027-01-01", name: "Año Nuevo" }],
+    local: { "023:02": { name: "Cerceda", dates: ["2027-05-03"] } },
+  };
+  const regional = resolveDayType({ date: "2027-01-01", holidayScope: "023:02", festivos });
+  assert.equal(regional.dayType, "domingo");
+  assert.equal(regional.source, "festivo-regional");
+  assert.equal(regional.calendarAvailable, true);
+  assert.equal(regional.needsManual, false);
+  const local = resolveDayType({ date: "2027-05-03", holidayScope: "023:02", festivos });
+  assert.equal(local.dayType, "domingo");
+  assert.equal(local.source, "festivo-local");
+  assert.equal(local.holidayName, "Cerceda");
+  const plan = planTransport({ ...data, festivos }, { origin: "cerceda", destination: "fjd", date: "2027-05-03", arriveBy: "09:00" });
+  assert.equal(plan.dayInfo.calendarAvailable, true);
+  assert.equal(plan.dayInfo.source, "festivo-local");
+  assert.ok(!plan.warnings.some((w) => /Calendario de festivos no disponible para 2027/.test(w)));
+});
+
 test("planTransport resuelve ida y vuelta con el ámbito de cada extremo", () => {
   const outboundLocal = planTransport(data, { origin: "cerceda", destination: "fjd", date: "2026-05-04", arriveBy: "09:00" });
   assert.equal(outboundLocal.dayType, "domingo");

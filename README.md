@@ -105,7 +105,7 @@ promueve, todas las promociones válidas comparten un único commit/push y un
 | Transporte | Diario | Detectar cambios en GTFS/PDF CRTM por hash y avisar con issue | Regenerar horarios: el GTFS de interurbanos es parcial (sin 720/724 completas) y los PDF exigen extracción; hace falta preparar un JSON candidato, validarlo y relanzar el workflow manual con `candidate_dir` |
 | Salud | Semanal | Detectar nuevo corte en las páginas oficiales y avisar | Extraer demora por hospital/caso: no hay API estable localizada para ese detalle; candidato asistido igual que Transporte |
 | Cuidados | Mensual | Detectar cambios en listas y guía y avisar; promover un candidato que solo cambie `waitingLists` y metadatos permitidos | Cuantías, copagos, plazos, derechos, corredores y centros: **cuarentena normativa**, nunca se autoaplican; revisión humana siempre |
-| Festivos | Mensual | Descargar los JSON oficiales, normalizar, validar y promover el calendario por entidad; avisar si falla o el candidato no valida | Si falta el año publicado o el dataset está `stale`, la UI pide tipo de día manual; no se extrapolan calendarios |
+| Festivos | Mensual | Descargar los JSON oficiales, normalizar, validar y promover el calendario por entidad; conserva años ya verificados y exige los ámbitos de la beta en cada año; avisar si falla o el candidato no valida | Si falta el año publicado o el dataset está `stale`, la UI pide tipo de día manual; no se extrapolan calendarios |
 
 Es decir: la app **nunca sirve datos viejos como si fueran nuevos**; o están
 actualizados y validados, o el banner dice la fecha y que hay actualización

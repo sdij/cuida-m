@@ -105,6 +105,12 @@ test("validate exige ámbitos de festivos válidos y dataset coherente", async (
     ["sin año", (d) => { d.years = {}; }, /years: sin años publicados/],
     ["festivo local con año incoherente", (d) => { d.years["2026"].local["023:02"].dates[0] = "2025-05-04"; }, /no coincide con el año/],
     ["festivo duplicado", (d) => { d.years["2026"].regional.push(structuredClone(d.years["2026"].regional[0])); }, /fecha duplicada/],
+    ["año nuevo sin ámbito de la beta", (d) => {
+      d.years["2027"] = {
+        regional: [{ date: "2027-01-01", name: "Año Nuevo" }],
+        local: { "023:00": { name: "El Boalo", dates: ["2027-05-15"] } },
+      };
+    }, /years\.2027\.local: falta ámbito 023:02/],
   ]);
   await assertRejected("manifest", [
     ["dataDate de dataset incoherente", (m) => { m.datasets["cam-festivos"].dataDate = "2026-01-14"; }, /dataDate no coincide con el dataset/],

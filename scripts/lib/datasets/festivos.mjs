@@ -5,7 +5,7 @@ const DEFAULT_RESOURCES = {
   regional: "https://datos.comunidad.madrid/dataset/f160eb6c-6715-471e-9bc0-38497aae950f/resource/975f579d-92c2-42de-bfa9-aff5bd164586/download/festivos_regionales.json",
 };
 const DEFAULT_LIMITATIONS = [
-  "El recurso oficial cubre el año en curso; si el año elegido no está publicado se pide seleccionar el tipo de día manualmente.",
+  "El recurso oficial puede publicar solo el año en curso; si el año elegido no está publicado se pide seleccionar el tipo de día manualmente.",
   "Un festivo local no implica necesariamente horario de domingo en el autobús interurbano; confirma en CRTM.",
   "No se extrapolan calendarios de años no publicados ni se inventan festivos locales.",
 ];
@@ -180,6 +180,29 @@ export function validateFestivos(dataset) {
         else if (prev && date < prev) errors.push(`${scopeLabel}.dates[${i}]: fechas desordenadas`);
         seen.add(date);
         prev = date;
+      }
+    }
+  }
+  return errors;
+}
+
+export function collectHolidayScopes(transporte, salud) {
+  const scopes = new Set();
+  const add = (value) => { if (isText(value)) scopes.add(value); };
+  for (const origin of Object.values(transporte?.origins ?? {})) add(origin?.holidayScope);
+  for (const interchange of Object.values(transporte?.interchanges ?? {})) add(interchange?.holidayScope);
+  for (const hospital of Object.values(salud?.hospitals ?? {})) add(hospital?.holidayScope);
+  return [...scopes].sort();
+}
+
+export function validateFestivosCoverage(dataset, scopes) {
+  const errors = [];
+  const required = [...new Set((scopes ?? []).filter(isText))].sort();
+  if (!required.length) return errors;
+  for (const [year, bucket] of Object.entries(dataset?.years ?? {})) {
+    for (const scope of required) {
+      if (!bucket?.local?.[scope]) {
+        errors.push(`years.${year}.local: falta ámbito ${scope} usado por transporte/salud`);
       }
     }
   }

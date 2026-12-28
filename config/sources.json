@@ -29,7 +29,7 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "Comunidad de Madrid, datos abiertos: festivos regionales y locales",
-      "notes": "Calendario anual de festivos regionales y locales por municipio y entidad. Se actualiza por dataset; si falta el año elegido la UI exige tipo de día manual."
+      "notes": "Calendario anual de festivos regionales y locales por municipio y entidad. Se actualiza por dataset, conserva años ya verificados y exige los ámbitos de la beta en cada año; si falta el año elegido la UI exige tipo de día manual."
     }
   ],
   "sources": [

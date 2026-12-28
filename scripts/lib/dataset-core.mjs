@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { markDatasetStale } from "./update-core.mjs";
-import { normalizeFestivos, validateFestivos } from "./datasets/festivos.mjs";
+import { collectHolidayScopes, normalizeFestivos, validateFestivos, validateFestivosCoverage } from "./datasets/festivos.mjs";
 
 async function readJson(file) {
   return JSON.parse(await readFile(file, "utf8"));
@@ -171,6 +171,7 @@ export async function runDatasetUpdate({
   const sourceDates = fetched.map((f) => headerDate(f.lastModified)).filter(Boolean).sort();
   const sourceDate = sourceDates.at(-1) ?? String(now).slice(0, 10);
   const checkedOn = checkedOnEs(now);
+  const currentDataset = await readJson(datasetPath);
   let candidate = null;
   let reason = null;
   try {
@@ -185,7 +186,15 @@ export async function runDatasetUpdate({
       license: source.license,
       licenseUrl: source.licenseUrl,
     });
-    const problems = validateFestivos(candidate);
+    const preservedYears = Object.keys(currentDataset?.years ?? {}).filter((year) => !candidate.years[year]);
+    for (const year of preservedYears) candidate.years[year] = currentDataset.years[year];
+    candidate.years = Object.fromEntries(Object.keys(candidate.years).sort().map((year) => [year, candidate.years[year]]));
+    const scopeDocs = await Promise.all([
+      readJson(path.join(currentDir, "transporte.json")).catch(() => null),
+      readJson(path.join(currentDir, "salud.json")).catch(() => null),
+    ]);
+    const scopes = collectHolidayScopes(scopeDocs[0], scopeDocs[1]);
+    const problems = [...validateFestivos(candidate), ...validateFestivosCoverage(candidate, scopes)];
     if (problems.length) reason = `Candidato rechazado por validación: ${problems.slice(0, 5).join("; ")}`;
   } catch (error) {
     reason = `Candidato rechazado: ${error?.message ?? error}`;
@@ -206,7 +215,6 @@ export async function runDatasetUpdate({
     return finish();
   }
 
-  const currentDataset = await readJson(datasetPath);
   if (sameDatasetData(candidate, currentDataset)) {
     report.outcome = "no-change";
     if (!dryRun) {

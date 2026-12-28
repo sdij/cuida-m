@@ -3,7 +3,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateFestivos } from "./lib/datasets/festivos.mjs";
+import { collectHolidayScopes, validateFestivos, validateFestivosCoverage } from "./lib/datasets/festivos.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, "data/current");
@@ -117,6 +117,9 @@ if (ds) {
     if (md.dataDate !== ds.meta?.dataDate) errors.push("manifest.datasets.cam-festivos.dataDate no coincide con el dataset");
     if (md.stale !== ds.meta?.stale) errors.push("manifest.datasets.cam-festivos.stale no coincide con el dataset");
     if (md.source !== ds.meta?.source) errors.push("manifest.datasets.cam-festivos.source no coincide con el dataset");
+  }
+  for (const problem of validateFestivosCoverage(ds, collectHolidayScopes(t, s))) {
+    errors.push(`datasets.cam-festivos: ${problem}`);
   }
 }
 const knownScopes = new Set(Object.values(ds?.years ?? {}).flatMap((bucket) => Object.keys(bucket?.local ?? {})));

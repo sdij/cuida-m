@@ -35,16 +35,22 @@ async function datasetUrls() {
   return { local: ds.url, regional: ds.also[0] };
 }
 
-function rawFromCurrent(ds) {
+function rawFromCurrent(ds, years = ["2026"], { skipLocalScope = null } = {}) {
   const bucket = ds.years["2026"];
-  const local = Object.entries(bucket.local).flatMap(([key, scope]) => {
-    const [municipio_codigo, entidad_codigo] = key.split(":");
-    return scope.dates.map((fecha_festivo) => ({
-      municipio_codigo, entidad_codigo, municipio_nombre: scope.name, entidad_nombre: scope.name,
-      año: "2026", fecha_festivo,
+  const local = [];
+  const regional = [];
+  for (const year of years) {
+    const shifted = (date) => `${year}${date.slice(4)}`;
+    local.push(...Object.entries(bucket.local).flatMap(([key, scope]) => {
+      if (year === "2027" && key === skipLocalScope) return [];
+      const [municipio_codigo, entidad_codigo] = key.split(":");
+      return scope.dates.map((fecha_festivo) => ({
+        municipio_codigo, entidad_codigo, municipio_nombre: scope.name, entidad_nombre: scope.name,
+        año: year, fecha_festivo: shifted(fecha_festivo),
+      }));
     }));
-  });
-  const regional = bucket.regional.map((h) => ({ festividad: h.name, año: "2026", fecha_festivo: h.date }));
+    regional.push(...bucket.regional.map((h) => ({ festividad: h.name, año: year, fecha_festivo: shifted(h.date) })));
+  }
   return { local: { data: local }, regional: { data: regional } };
 }
 
@@ -187,6 +193,89 @@ test("candidato inválido queda en cuarentena, no avanza estado y conserva el da
     assert.equal(manifest.status, "stale");
     const state = JSON.parse(await readFile(path.join(dir, "data/state.json"), "utf8"));
     assert.equal(state.updatedAt, baseline.updatedAt);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("publicación de 2027 promueve el año nuevo y conserva 2026 aunque la fuente solo traiga 2027", async () => {
+  const dir = await makeRoot();
+  try {
+    const datasetPath = path.join(dir, "data/current/datasets/cam-festivos.json");
+    const current = JSON.parse(await readFile(datasetPath, "utf8"));
+    const raw2026 = rawFromCurrent(current);
+    await writeFile(path.join(dir, "data/state.json"), JSON.stringify(await baselineState(raw2026), null, 2));
+    const raw2027 = rawFromCurrent(current, ["2027"]);
+
+    const report = await runDatasetUpdate({
+      root: dir, fetchImpl: fakeFetch(raw2027, { lastModified: "Mon, 04 Jan 2027 08:00:00 GMT" }), now: "2027-01-04T10:00:00.000Z",
+    });
+    assert.equal(report.outcome, "promoted");
+    assert.equal(report.changes.length, 2);
+    const updated = JSON.parse(await readFile(datasetPath, "utf8"));
+    assert.deepEqual(Object.keys(updated.years), ["2026", "2027"]);
+    assert.deepEqual(updated.years["2026"], current.years["2026"]);
+    assert.equal(updated.years["2027"].regional.length, current.years["2026"].regional.length);
+    assert.deepEqual(Object.keys(updated.years["2027"].local), Object.keys(current.years["2026"].local));
+    assert.equal(updated.meta.dataDate, "2027-01-04");
+    assert.equal(updated.meta.checkedOn, "4 de enero de 2027");
+    const manifest = await readManifest(dir);
+    assert.equal(manifest.datasets["cam-festivos"].dataDate, "2027-01-04");
+    assert.equal(manifest.datasets["cam-festivos"].stale, false);
+    assert.equal(manifest.status, "ok");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("un 2027 parcial sin un ámbito local de la beta queda en cuarentena y no sustituye 2026", async () => {
+  const dir = await makeRoot();
+  try {
+    const datasetPath = path.join(dir, "data/current/datasets/cam-festivos.json");
+    const beforeDataset = await readFile(datasetPath, "utf8");
+    const current = JSON.parse(beforeDataset);
+    const raw2026 = rawFromCurrent(current);
+    const baseline = await baselineState(raw2026);
+    await writeFile(path.join(dir, "data/state.json"), JSON.stringify(baseline, null, 2));
+    const raw2027 = rawFromCurrent(current, ["2027"], { skipLocalScope: "023:02" });
+
+    const report = await runDatasetUpdate({
+      root: dir, fetchImpl: fakeFetch(raw2027, { lastModified: "Mon, 04 Jan 2027 08:00:00 GMT" }), now: "2027-01-04T10:00:00.000Z",
+    });
+    assert.equal(report.outcome, "quarantine");
+    assert.equal(report.quarantined, true);
+    assert.match(report.reason, /falta ámbito 023:02/);
+    assert.equal(await readFile(datasetPath, "utf8"), beforeDataset);
+    const manifest = await readManifest(dir);
+    assert.equal(manifest.datasets["cam-festivos"].stale, true);
+    assert.equal(manifest.status, "stale");
+    const state = JSON.parse(await readFile(path.join(dir, "data/state.json"), "utf8"));
+    assert.equal(state.updatedAt, baseline.updatedAt);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("un 2027 con solo uno de los dos recursos oficiales queda en cuarentena", async () => {
+  const dir = await makeRoot();
+  try {
+    const datasetPath = path.join(dir, "data/current/datasets/cam-festivos.json");
+    const beforeDataset = await readFile(datasetPath, "utf8");
+    const current = JSON.parse(beforeDataset);
+    const raw2026 = rawFromCurrent(current);
+    await writeFile(path.join(dir, "data/state.json"), JSON.stringify(await baselineState(raw2026), null, 2));
+    const rawPartial = rawFromCurrent(current, ["2026"]);
+    const local2027 = rawFromCurrent(current, ["2027"]).local.data;
+    rawPartial.local.data.push(...local2027);
+
+    const report = await runDatasetUpdate({
+      root: dir, fetchImpl: fakeFetch(rawPartial, { lastModified: "Mon, 04 Jan 2027 08:00:00 GMT" }), now: "2027-01-04T10:00:00.000Z",
+    });
+    assert.equal(report.outcome, "quarantine");
+    assert.equal(report.quarantined, true);
+    assert.match(report.reason, /years\.2027\.regional/);
+    assert.equal(await readFile(datasetPath, "utf8"), beforeDataset);
+    assert.equal((await readManifest(dir)).datasets["cam-festivos"].stale, true);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
