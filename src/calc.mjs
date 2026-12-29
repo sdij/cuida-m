@@ -162,7 +162,8 @@ function entryDepartures(t, corridor, entry, { direction, destination, dayType, 
   if (entry.matrix) {
     const days = t.schedules?.matrixLines?.[entry.table];
     if (!isObj(days)) return [];
-    const raw = days[dayType === "laborable" ? "laborable" : "finde"] ?? "";
+    const dayKey = dayType === "laborable" ? `laborable:${season}` : dayType;
+    const raw = days[dayKey] ?? days[dayType === "laborable" ? "laborable" : "finde"] ?? "";
     const { depCol, arrCol } = entry.matrix;
     const adjust = direction === "out" ? (corridor.arrivalAdjust?.[destination === gatewayDest ? gatewayDest : destination] ?? 0) : 0;
     const offset = direction === "return" ? (corridor.returnOffset?.[destination] ?? 0) : 0;

@@ -89,7 +89,10 @@ test("returnOffset en tablas de líneas solo desplaza la salida, no la llegada",
   assert.equal(r.firstReturn.arr, "10:20");
 });
 test("sin corredor verificado devuelve estimación con motivo y franja", () => {
-  const r = planTransport(data, { origin: "mataelpino", destination: "hospital", arriveBy: "10:00" });
+  const sinCorredor = structuredClone(data);
+  sinCorredor.transporte.corridors = sinCorredor.transporte.corridors.filter(
+    (c) => !(c.origin === "mataelpino" && c.destinations.includes("hospital")));
+  const r = planTransport(sinCorredor, { origin: "mataelpino", destination: "hospital", arriveBy: "10:00" });
   assert.equal(r.verdict, "por-verificar");
   assert.equal(r.exact, false);
   assert.equal(r.recommended.line, null);
@@ -155,6 +158,50 @@ test("corredores 720 intermedios usan pasos aproximados y cotas conservadoras", 
   assert.equal(tarde.firstReturn.line, "720");
   assert.equal(tarde.firstReturn.dep, "0:00");
   assert.equal(tarde.firstReturn.arr, "0:10");
+});
+test("corredores combinados de Mataelpino a Hospital y Collado con 672 + 670/720", () => {
+  const hospital = planTransport(data, { origin: "mataelpino", destination: "hospital", arriveBy: "10:00" });
+  assert.equal(hospital.verdict, "llegas-y-vuelves");
+  assert.equal(hospital.scheduleConfidence, "verificado");
+  assert.equal(hospital.recommended.line, "672 + 670/720");
+  assert.equal(hospital.recommended.dep, "8:17");
+  assert.equal(hospital.recommended.arr, "8:45");
+  assert.equal(hospital.firstReturn.line, "670/720 + 672");
+  assert.equal(hospital.firstReturn.dep, "13:00");
+  assert.equal(hospital.firstReturn.arr, "14:05");
+
+  const collado = planTransport(data, { origin: "mataelpino", destination: "collado", arriveBy: "10:00" });
+  assert.equal(collado.verdict, "llegas-y-vuelves");
+  assert.equal(collado.scheduleConfidence, "verificado");
+  assert.equal(collado.recommended.line, "672 + 720");
+  assert.equal(collado.recommended.dep, "8:17");
+  assert.equal(collado.recommended.arr, "9:15");
+  assert.equal(collado.firstReturn.line, "720 + 672");
+  assert.equal(collado.firstReturn.dep, "12:30");
+  assert.equal(collado.firstReturn.arr, "14:05");
+
+  const hospitalSabado = planTransport(data, { origin: "mataelpino", destination: "hospital", dayType: "sabado", arriveBy: "10:00" });
+  assert.equal(hospitalSabado.recommended.dep, "8:08");
+  assert.equal(hospitalSabado.recommended.arr, "8:46");
+
+  const hospitalDomingo = planTransport(data, { origin: "mataelpino", destination: "hospital", dayType: "domingo", arriveBy: "10:00" });
+  assert.equal(hospitalDomingo.verdict, "llegas-y-vuelves");
+  assert.equal(hospitalDomingo.scheduleConfidence, "verificado");
+  assert.equal(hospitalDomingo.recommended.dep, "7:37");
+  assert.equal(hospitalDomingo.recommended.arr, "9:30");
+  assert.equal(hospitalDomingo.firstReturn.dep, "13:45");
+  assert.equal(hospitalDomingo.firstReturn.arr, "15:25");
+
+  const colladoDomingo = planTransport(data, { origin: "mataelpino", destination: "collado", dayType: "domingo", arriveBy: "10:00" });
+  assert.equal(colladoDomingo.verdict, "llegas-y-vuelves");
+  assert.equal(colladoDomingo.recommended.dep, "7:37");
+  assert.equal(colladoDomingo.recommended.arr, "9:40");
+  assert.equal(colladoDomingo.firstReturn.dep, "13:15");
+  assert.equal(colladoDomingo.firstReturn.arr, "15:25");
+
+  const julio = planTransport(data, { origin: "mataelpino", destination: "hospital", season: "jul-sep", arriveBy: "10:00" });
+  assert.equal(julio.recommended.dep, "8:12");
+  assert.equal(julio.recommended.arr, "8:41");
 });
 test("Manzanares el Real → Colmenar usa 728 en laborable y 724 en fin de semana", () => {
   const laborable = planTransport(data, { origin: "manzanares-el-real", destination: "colmenar", arriveBy: "10:00" });
@@ -357,6 +404,8 @@ test("rankHealth y planTransport exponen la confianza del viaje", () => {
 
   const unknownData = structuredClone(data);
   delete unknownData.transporte.gatewayTravel.mataelpino;
+  unknownData.transporte.corridors = unknownData.transporte.corridors.filter(
+    (c) => !(c.origin === "mataelpino" && c.destinations.includes("hospital")));
   const unknown = rankHealth(unknownData, { origin: "mataelpino", healthCase: "traumatologia" });
   assert.ok(unknown.some((r) => r.travelConfidence === "por-verificar" && r.status === "por-verificar"));
 

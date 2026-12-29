@@ -92,8 +92,9 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   (salida anterior en H1, llegada posterior en H2). Se añaden 10 corredores
   (Cerceda, El Boalo, Manzanares y Soto a Collado y Hospital; Moralzarzal a
   Colmenar y Hospital) y se completan 3 existentes (Soto → Colmenar,
-  Moralzarzal → Collado y Collado → Hospital). Quedan 10 huecos, todos de
-  Mataelpino. Como el primer H2 de fin de semana sale de Collado a las 10:05,
+  Moralzarzal → Collado y Collado → Hospital). En ese momento quedaban 10
+  huecos, todos de Mataelpino (cerrados después con el lote combinado de
+  Mataelpino). Como el primer H2 de fin de semana sale de Collado a las 10:05,
   los escenarios con llegada a las 10:00 pueden pasar a `no-llegas`
   verificado en vez de `por-verificar`. Las filas H2 que cruzan medianoche se
   normalizan en el motor sumando 1440 minutos a la llegada cuando queda antes
@@ -117,11 +118,40 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   urbana. El simulador `ctmulti.metromadrid.es` solo calcula Metro, EMT y
   Cercanías; el interruptor interurbano solo enlaza a la web de CRTM. El PDF
   especial de Navidad VCM702 solo da primeros y últimos servicios.
-- La 672 (Moncloa–Cerceda) y la 876 (Collado) no llegan a la estación de
-  autobuses ni al hospital, así que no cubren `mataelpino/cerceda → collado`
-  (estación) ni `→ hospital`. Los corredores intermedios de la 720 ya están
-  cubiertos con los pasos archivados; solo quedan pendientes los trayectos
-  desde Mataelpino a Collado y Hospital, que no tienen corredor 720.
+- Lote combinado de Mataelpino (29-12-2026): se añaden 4 tablas matriciales
+  (`mataelpinoHospital`, `hospitalMataelpino`, `mataelpinoCollado`,
+  `colladoMataelpino`) y 2 corredores (`mataelpino-hospital-672-670-720` y
+  `mataelpino-collado-672-720`) que cierran los 10 huecos restantes. La 672
+  no llega a la estación de Collado ni al hospital y la 876 termina en Collado
+  Los Valles, no en la estación, así que se enlaza con 670/720 en paradas
+  compartidas.
+  Las salidas de la 672 son las oficiales de `cercedaMoncloa672` y
+  `moncloaCerceda672` (PDF 8672H2/H1); los pasos por Mataelpino, estación de
+  Moralzarzal, Los Linarejos y El Roble se estiman con medianas del GTFS
+  oficial por variante de día: en H2, `+7.6/+14.5/+17.4/+21.1` min en
+  laborable y domingo y `+8.3/+15.7/+18.8/+22.8` en sábado; en H1,
+  `+54.23/+47.05/+44.03/+40.15` min desde Moncloa hasta Mataelpino, estación,
+  Los Linarejos y El Roble. La variante 1 de H1 en el GTFS es anómala
+  (114.5 min de recorrido total frente a 75 min del PDF y 62.6 min de las
+  variantes 2/3), así que se usan los offsets coherentes de H1 2/3. Las
+  salidas se redondean a la baja y las llegadas al alza, y se exigen 5 min de
+  transbordo en la parada compartida.
+  La 670 solo usa viajes `e` (estación de Moralzarzal) con 11 min estación →
+  hospital y 10 min hospital → estación según el GTFS oficial; el diagrama PDF
+  redondea a 25 min y el corredor antiguo `moralzarzal-hospital-670-720`
+  conserva su `rideMin: 22` sin cambios. La 720 aporta la alternativa de
+  domingo: a Collado, 672 H2 → El Roble + 720H1 (`col4 → col5`) y vuelta
+  720H2 (`col0 → col1`) + 672 H1; a Hospital, 672 H2 → Los Linarejos + 720H1
+  con cotas conservadoras (`col3` Cerceda como salida mínima y `col4`
+  Moralzarzal como llegada máxima) y vuelta 720H2 (`col1` como salida mínima
+  del hospital y `col2` Cerceda como llegada máxima a Los Linarejos) + 672 H1.
+  El motor matricial admite ahora claves `laborable:<temporada>`, `sabado` y
+  `domingo`, con fallback a `laborable`/`finde`; la validación acepta esas
+  claves. No se encadenan viajes 672 del día siguiente para no asumir otro
+  tipo de día: las filas combinadas que cruzarían medianoche se omiten.
+  Resultado de `npm run coverage`: 46 corredores, 19 tablas matriciales y 245
+  escenarios (195 verificados, 50 parciales, 0 estimados); 224
+  `llegas-y-vuelves`, 14 `no-llegas`, 7 `ida-verificada` y 0 huecos.
 - Cobertura del motor: `npm run coverage` resume corredores, tablas, fuentes
   PDF, escenarios verificados/parciales/estimados y PDFs pendientes; los
   recuentos esperados viven en `config/coverage.json`. Devuelve código 1 si

@@ -11,7 +11,7 @@ const errors = [];
 const read = async (n) => JSON.parse(await readFile(path.join(dir, n), "utf8"));
 
 // Cobertura esperada configurable (config/coverage.json); sin archivo, valores por defecto.
-const EXPECTED = { origins: 10, corridors: 44, lineTables: 27, matrixTables: 15, pdfSources: 22, cases: 8, hospitals: 12 };
+const EXPECTED = { origins: 10, corridors: 46, lineTables: 27, matrixTables: 19, pdfSources: 22, cases: 8, hospitals: 12 };
 try {
   const coverage = JSON.parse(await readFile(path.join(root, "config/coverage.json"), "utf8"));
   for (const key of ["origins", "corridors", "lineTables", "matrixTables", "pdfSources"])
@@ -220,9 +220,15 @@ if (t) {
   }
   if (!isObj(t.schedules?.matrixLines) || Object.keys(t.schedules.matrixLines).length === 0) errors.push("transporte.schedules.matrixLines: falta");
   else if (Object.keys(t.schedules.matrixLines).length !== EXPECTED.matrixTables) errors.push(`transporte.schedules.matrixLines: deben ser ${EXPECTED.matrixTables} tablas`);
+  const matrixDays = ["laborable", "finde", "laborable:oct-jun", "laborable:jul-sep", "laborable:agosto", "sabado", "domingo"];
   for (const [line, days] of Object.entries(t.schedules?.matrixLines ?? {})) {
     if (!isObj(days)) { errors.push(`transporte.schedules.matrixLines.${line}: estructura inválida`); continue; }
-    for (const day of ["laborable", "finde"]) {
+    if (!Object.keys(days).some((key) => key === "laborable" || key.startsWith("laborable:")))
+      errors.push(`transporte.schedules.matrixLines.${line}: falta horario laborable`);
+    if (!Object.keys(days).some((key) => key === "finde" || key === "sabado"))
+      errors.push(`transporte.schedules.matrixLines.${line}: falta horario de fin de semana`);
+    for (const day of Object.keys(days)) {
+      if (!matrixDays.includes(day)) { errors.push(`transporte.schedules.matrixLines.${line}.${day}: día inválido`); continue; }
       if (typeof days[day] !== "string") { errors.push(`transporte.schedules.matrixLines.${line}.${day}: debe ser texto`); continue; }
       for (const row of days[day].split(";").filter(Boolean)) {
         for (const token of row.split(",")) {
