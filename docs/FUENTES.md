@@ -30,9 +30,12 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   `19:19` literal y un `15:45` duplicado (se conserva el primero y se
   deduplica el segundo); el esquema no distingue fin de semana de agosto, así
   que 653 usa la rejilla general de septiembre-julio para sábado/domingo.
-- PDF revisados sin promover (28-12-2026): 8224H1/H2 (línea 224, fuera del
-  área de la beta) se descargaron y extrajeron con `--strict`: SHA-256 y
-  tamaño canónicos correctos. No se promocionan porque el esquema
+- PDF revisados sin promover (28-12-2026; revalidados 29-12-2026): 8224H1/H2
+  (línea 224, fuera del área de la beta) se descargaron y extrajeron con
+  `--strict`: SHA-256 y tamaño canónicos correctos. El 29-12-2026 el CDN
+  volvió a servir los hashes canónicos (`dffa261a…`/270955 B y
+  `b66ee983…`/406309 B) y el texto extraído coincide con el revisado. No se
+  promocionan porque el esquema
   `schedules.lines` no representa sus variantes: 8224H1 tiene 19 reglas de
   frecuencia y ninguna rejilla, con bloques L-J/V lectivos, L-V no lectivos y
   temporadas sep-jul/jul-ago; 8224H2 mezcla 4 rejillas y reglas de frecuencia

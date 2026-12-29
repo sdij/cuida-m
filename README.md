@@ -55,6 +55,10 @@ workflow de despliegue.
   `npm run extract:transporte` genera un candidato en `/tmp` con avisos,
   rejillas normalizadas y revisión humana obligatoria, sin tocar
   `data/current`; `--strict` falla si el tamaño o SHA-256 no coinciden.
+- Estado de cobertura (29-12-2026): 46 corredores, 27 tablas de líneas, 19
+  matriciales y 22 PDF (2 pendientes: `8224H1`/`8224H2`, línea 224 fuera del
+  área de la beta y sin corredor que la use); 245 escenarios (195 verificados,
+  50 parciales, 0 estimados) y 0 huecos.
 
 ### Workflows
 
