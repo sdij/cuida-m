@@ -37,6 +37,16 @@ test("Cerceda → Fundación Jiménez Díaz sin vuelta tras la cita devuelve sin
   assert.equal(r.firstReturn.available, false);
   assert.equal(r.firstReturn.dep, null);
 });
+test("Hospital de Torrejón usa la frecuencia verificada de la 224", () => {
+  const guadarrama = planTransport(data, { origin: "guadarrama", destination: "torrejon", arriveBy: "10:00" });
+  assert.equal(guadarrama.criticalGapMin, 20);
+  assert.match(guadarrama.route, /224 al Hospital de Torrejón \(cada 6-20 min laborable; 20 min fin de semana; ≈45 min\)/);
+  const colmenar = planTransport(data, { origin: "colmenar-viejo", destination: "torrejon", arriveBy: "10:00" });
+  assert.equal(colmenar.criticalGapMin, 20);
+  const cerceda = planTransport(data, { origin: "cerceda", destination: "torrejon", arriveBy: "10:00" });
+  assert.match(cerceda.route, /224 al Hospital de Torrejón \(cada 6-20 min laborable; 20 min fin de semana; ≈45 min\)/);
+  assert.match(data.transporte.cercedaHospitalTravel.torrejon.route, /224 Avenida de América → Hospital de Torrejón \(cada 6-20 min laborable; 15-20 min fin de semana/);
+});
 test("Salud traumatología desde Cerceda: Villalba primero", () => {
   const rows = rankHealth(data, { origin: "cerceda", healthCase: "traumatologia" });
   assert.equal(rows[0].hospital, "villalba");

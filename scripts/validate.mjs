@@ -11,10 +11,10 @@ const errors = [];
 const read = async (n) => JSON.parse(await readFile(path.join(dir, n), "utf8"));
 
 // Cobertura esperada configurable (config/coverage.json); sin archivo, valores por defecto.
-const EXPECTED = { origins: 10, corridors: 46, lineTables: 27, matrixTables: 19, pdfSources: 22, cases: 8, hospitals: 12 };
+const EXPECTED = { origins: 10, corridors: 46, lineTables: 27, matrixTables: 19, frequencyTables: 2, pdfSources: 22, cases: 8, hospitals: 12 };
 try {
   const coverage = JSON.parse(await readFile(path.join(root, "config/coverage.json"), "utf8"));
-  for (const key of ["origins", "corridors", "lineTables", "matrixTables", "pdfSources"])
+  for (const key of ["origins", "corridors", "lineTables", "matrixTables", "frequencyTables", "pdfSources"])
     if (Number.isInteger(coverage?.transporte?.[key])) EXPECTED[key] = coverage.transporte[key];
   if (Number.isInteger(coverage?.salud?.cases)) EXPECTED.cases = coverage.salud.cases;
   if (Number.isInteger(coverage?.salud?.hospitals)) EXPECTED.hospitals = coverage.salud.hospitals;
@@ -39,7 +39,7 @@ const isDate = (v) => {
 };
 const isUrl = (v) => isText(v) && /^https?:\/\//.test(v);
 const clockMinutes = (token) => {
-  const m = /^(\d{1,2}):(\d{2})[a-z]?$/.exec(String(token).trim());
+  const m = /^(\d{1,2}):(\d{2})[a-z]*$/.exec(String(token).trim());
   if (!m) return null;
   const h = Number(m[1]);
   const min = Number(m[2]);
@@ -68,6 +68,98 @@ const checkNotice = (label, notice) => {
   if (!isUrl(notice.url)) errors.push(`${label}: URL inválida`);
   if (!isDate(notice.dataDate)) errors.push(`${label}.dataDate inválida`);
   if (!isDate(notice.validFrom)) errors.push(`${label}.validFrom inválida`);
+};
+const FREQUENCY_DAY_TYPES = new Set(["laborable", "sabado", "domingo"]);
+const FREQUENCY_PERIODS = new Set(["sep-jul", "jul-ago"]);
+const FREQUENCY_LECTIVE = new Set(["lectivo", "no-lectivo"]);
+const FREQUENCY_WEEKDAYS = new Set(["lunes-jueves", "lunes-viernes", "viernes"]);
+const isFrequencyDayKey = (key) => {
+  if (typeof key !== "string") return false;
+  const parts = key.split(":");
+  if (parts.length < 2 || parts.length > 5 || !FREQUENCY_DAY_TYPES.has(parts[0])) return false;
+  const rest = parts.slice(1);
+  if (new Set(rest).size !== rest.length) return false;
+  if (rest.filter((p) => FREQUENCY_PERIODS.has(p)).length !== 1) return false;
+  if (rest.filter((p) => FREQUENCY_LECTIVE.has(p)).length > 1) return false;
+  if (rest.filter((p) => FREQUENCY_WEEKDAYS.has(p)).length > 1) return false;
+  return rest.every((p) => FREQUENCY_PERIODS.has(p) || FREQUENCY_LECTIVE.has(p) || FREQUENCY_WEEKDAYS.has(p));
+};
+const isFrequencyToken = (token) => {
+  if (typeof token !== "string" || !/^\d{1,2}:\d{2}(?:c|x|cx)?$/.test(token.trim())) return false;
+  return clockMinutes(token) !== null;
+};
+const checkFrequencyTokenList = (label, value) => {
+  if (!Array.isArray(value) || value.length === 0) { errors.push(`${label}: lista de horas inválida`); return; }
+  for (const token of value) if (!isFrequencyToken(token)) errors.push(`${label}: hora inválida ${token}`);
+};
+const checkFrequencyDay = (label, day) => {
+  if (!isObj(day)) { errors.push(`${label}: estructura inválida`); return; }
+  const hasRules = Array.isArray(day.rules) && day.rules.length > 0;
+  const hasExact = Array.isArray(day.exact) && day.exact.length > 0;
+  if (!hasRules && !hasExact) errors.push(`${label}: falta rules o exact`);
+  if (day.rules !== undefined) {
+    if (!Array.isArray(day.rules)) errors.push(`${label}.rules: debe ser lista`);
+    else for (const [i, rule] of day.rules.entries()) {
+      const rlabel = `${label}.rules[${i}]`;
+      if (!isObj(rule) || !isText(rule.from) || !isText(rule.to)) { errors.push(`${rlabel}: regla de frecuencia inválida`); continue; }
+      const from = clockMinutes(rule.from);
+      const to = clockMinutes(rule.to);
+      if (from === null || to === null || from > to) errors.push(`${rlabel}: franja de frecuencia inválida`);
+      if (!isInt(rule.everyMin, 1, 120)) errors.push(`${rlabel}: frecuencia inválida`);
+      if (rule.everyMaxMin !== undefined && (!isInt(rule.everyMaxMin, 1, 240) || (isInt(rule.everyMin, 1, 120) && rule.everyMaxMin < rule.everyMin)))
+        errors.push(`${rlabel}: frecuencia máxima inválida`);
+    }
+  }
+  if (day.exact !== undefined) checkFrequencyTokenList(`${label}.exact`, day.exact);
+  if (day.extras !== undefined) {
+    if (!Array.isArray(day.extras)) errors.push(`${label}.extras: debe ser lista`);
+    else for (const [i, extra] of day.extras.entries()) {
+      const elabel = `${label}.extras[${i}]`;
+      if (!isObj(extra) || !isText(extra.label) || !isText(extra.days)) errors.push(`${elabel}: estructura inválida`);
+      checkFrequencyTokenList(`${elabel}.times`, extra?.times);
+    }
+  }
+};
+const checkFrequencyTables = (t, pdfIds) => {
+  const tables = t.schedules?.frequencyLines;
+  if (!isObj(tables) || Object.keys(tables).length === 0) { errors.push("transporte.schedules.frequencyLines: falta"); return; }
+  if (Object.keys(tables).length !== EXPECTED.frequencyTables)
+    errors.push(`transporte.schedules.frequencyLines: deben ser ${EXPECTED.frequencyTables} tablas`);
+  for (const [key, table] of Object.entries(tables)) {
+    const label = `transporte.schedules.frequencyLines.${key}`;
+    if (!isObj(table)) { errors.push(`${label}: estructura inválida`); continue; }
+    if (!isText(table.label)) errors.push(`${label}.label: falta`);
+    if (!isText(table.direction)) errors.push(`${label}.direction: falta`);
+    if (!isText(table.sourceId)) errors.push(`${label}.sourceId: falta`);
+    else if (!pdfIds.has(table.sourceId)) errors.push(`${label}.sourceId: fuente PDF desconocida ${table.sourceId}`);
+    if (!isInt(table.maxHeadwayMin, 1, 240)) errors.push(`${label}.maxHeadwayMin: fuera de rango`);
+    if (table.periods !== undefined) {
+      if (!isObj(table.periods) || !Object.keys(table.periods).length) errors.push(`${label}.periods: estructura inválida`);
+      else for (const [period, text] of Object.entries(table.periods))
+        if (!FREQUENCY_PERIODS.has(period) || !isText(text)) errors.push(`${label}.periods.${period}: inválido`);
+    }
+    if (table.notes !== undefined) {
+      if (!isObj(table.notes)) errors.push(`${label}.notes: debe ser objeto`);
+      else for (const [noteKey, text] of Object.entries(table.notes))
+        if (!isText(text)) errors.push(`${label}.notes.${noteKey}: debe ser texto`);
+    }
+    if (!isObj(table.days) || !Object.keys(table.days).length) { errors.push(`${label}.days: falta`); continue; }
+    for (const [dayKey, day] of Object.entries(table.days)) {
+      const dlabel = `${label}.${dayKey}`;
+      if (!isFrequencyDayKey(dayKey)) { errors.push(`${dlabel}: día de frecuencia inválido`); continue; }
+      checkFrequencyDay(dlabel, day);
+    }
+  }
+};
+const checkFrequencyRefs = (label, value, t) => {
+  if (value === undefined) return;
+  if (!isObj(value)) { errors.push(`${label}: debe ser objeto`); return; }
+  for (const dir of ["outbound", "return"]) {
+    const key = value[dir];
+    if (key === undefined) continue;
+    if (!isText(key)) errors.push(`${label}.${dir}: tabla inválida`);
+    else if (!t.schedules?.frequencyLines?.[key]) errors.push(`${label}.${dir}: tabla de frecuencia inexistente ${key}`);
+  }
 };
 const checkScheduleTable = (label, table, requiredKeys = []) => {
   if (!isObj(table)) { errors.push(`${label}: falta`); return; }
@@ -218,6 +310,7 @@ if (t) {
       checkClockList(`transporte.schedules.lines.${line}.laborable.${season}`, days.laborable?.[season]);
     for (const day of ["sabado", "domingo"]) checkClockList(`transporte.schedules.lines.${line}.${day}`, days[day]);
   }
+  checkFrequencyTables(t, pdfIds);
   if (!isObj(t.schedules?.matrixLines) || Object.keys(t.schedules.matrixLines).length === 0) errors.push("transporte.schedules.matrixLines: falta");
   else if (Object.keys(t.schedules.matrixLines).length !== EXPECTED.matrixTables) errors.push(`transporte.schedules.matrixLines: deben ser ${EXPECTED.matrixTables} tablas`);
   const matrixDays = ["laborable", "finde", "laborable:oct-jun", "laborable:jul-sep", "laborable:agosto", "sabado", "domingo"];
@@ -254,6 +347,7 @@ if (t) {
     for (const [hospital, v] of Object.entries(entries)) {
       if (!isObj(v) || !isNum(v.min, -60, 600) || !isInt(v.transfers, 0, 10) || !isNum(v.gap, 0) || !isNum(v.uncertainty, 0) || !isText(v.route))
         errors.push(`transporte.onwardTravel.${gw}.${hospital}: estructura inválida`);
+      checkFrequencyRefs(`transporte.onwardTravel.${gw}.${hospital}.frequencyTables`, v?.frequencyTables, t);
     }
   }
   if (!isObj(t.cercedaHospitalTravel)) errors.push("transporte.cercedaHospitalTravel: falta");

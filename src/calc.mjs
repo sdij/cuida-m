@@ -80,6 +80,10 @@ const clockList = (raw) => typeof raw === "string"
   ? raw.split(/[\s,;]+/).filter(Boolean).map(safeParse).filter((v) => v !== null).sort((a, b) => a - b)
   : [];
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const frequencyHeadway = (t, key) => {
+  const value = t.schedules?.frequencyLines?.[key]?.maxHeadwayMin;
+  return Number.isFinite(value) && value > 0 ? value : 0;
+};
 
 function travelTemplate(t, origin, hospital) {
   if (origin === "cerceda" && t.cercedaHospitalTravel[hospital]) {
@@ -95,9 +99,15 @@ function travelTemplate(t, origin, hospital) {
   if (directKey && g[directKey]) options.push({ ...g[directKey], gap: 45, uncertainty: 0.5 });
   for (const gw of ["moncloa", "plaza"]) {
     const leg = g[gw]; const onward = t.onwardTravel[gw]?.[hospital];
-    if (leg && onward) options.push({ min: leg.min + onward.min,
-      transfers: leg.transfers + onward.transfers + (leg.transfers > 0 && onward.transfers > 0 ? -1 : 0),
-      route: `${leg.route} + ${onward.route}`, gap: onward.gap, uncertainty: onward.uncertainty + 0.5 });
+    if (leg && onward) {
+      const frequencyGap = Math.max(
+        frequencyHeadway(t, onward.frequencyTables?.outbound),
+        frequencyHeadway(t, onward.frequencyTables?.return),
+      );
+      options.push({ min: leg.min + onward.min,
+        transfers: leg.transfers + onward.transfers + (leg.transfers > 0 && onward.transfers > 0 ? -1 : 0),
+        route: `${leg.route} + ${onward.route}`, gap: Math.max(onward.gap, frequencyGap), uncertainty: onward.uncertainty + 0.5 });
+    }
   }
   options.sort((a, b) => a.min - b.min);
   const hasRoute = options.length > 0;

@@ -70,6 +70,32 @@ test("validate rechaza corredores y gateways mal definidos", async () => {
   ]);
 });
 
+test("validate exige tablas de frecuencia bien definidas y referenciadas", async () => {
+  await assertRejected("transporte", [
+    ["sin frequencyLines", (t) => { delete t.schedules.frequencyLines; }, /schedules\.frequencyLines: falta/],
+    ["tablas de frecuencia de menos", (t) => { delete t.schedules.frequencyLines["224H2"]; }, /frequencyLines: deben ser 2 tablas/],
+    ["sourceId desconocido", (t) => { t.schedules.frequencyLines["224H1"].sourceId = "0000H1"; }, /sourceId: fuente PDF desconocida/],
+    ["día de frecuencia inválido", (t) => {
+      t.schedules.frequencyLines["224H1"].days["lunes"] = { rules: [{ from: "6:30", to: "8:50", everyMin: 10 }] };
+    }, /día de frecuencia inválido/],
+    ["regla de frecuencia sin intervalo", (t) => {
+      t.schedules.frequencyLines["224H1"].days["laborable:sep-jul:lectivo:lunes-jueves"].rules[0].everyMin = 0;
+    }, /frecuencia inválida/],
+    ["regla de frecuencia invertida", (t) => {
+      t.schedules.frequencyLines["224H1"].days["sabado:sep-jul"].rules[0].to = "6:00";
+    }, /franja de frecuencia inválida/],
+    ["hora de frecuencia inválida", (t) => {
+      t.schedules.frequencyLines["224H2"].days["laborable:jul-ago:lunes-viernes"].exact[0] = "25:99x";
+    }, /hora inválida 25:99x/],
+    ["extra de frecuencia inválido", (t) => {
+      t.schedules.frequencyLines["224H2"].days["laborable:jul-ago:lunes-viernes"].extras[0].times[0] = "7.15";
+    }, /hora inválida 7\.15/],
+    ["referencia de frecuencia inexistente", (t) => {
+      t.onwardTravel.moncloa.torrejon.frequencyTables.outbound = "noExiste";
+    }, /frequencyTables\.outbound: tabla de frecuencia inexistente noExiste/],
+  ]);
+});
+
 test("validate rechaza datos de salud mal definidos", async () => {
   await assertRejected("salud", [
     ["demora fuera de rango", (s) => { s.waits[0].meanWaitDays = -5; }, /demora fuera de rango/],

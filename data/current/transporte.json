@@ -2737,6 +2737,659 @@
         "sabado": "10:05,11:25;13:15,15:25;16:25,17:55;19:35,20:25",
         "domingo": "10:05,10:55;13:15,15:25;16:25,18:55;19:35,21:55"
       }
+    },
+    "frequencyLines": {
+      "224H1": {
+        "sourceId": "8224H1",
+        "label": "224 Avenida de América → Torrejón de Ardoz",
+        "direction": "Avenida de América → Hospital de Torrejón de Ardoz",
+        "maxHeadwayMin": 20,
+        "periods": {
+          "sep-jul": "vigente de 1 de septiembre a 15 de julio",
+          "jul-ago": "vigente de 16 de julio a 31 de agosto"
+        },
+        "notes": {
+          "x": "Sólo hasta La Zarzuela (calle Hermanos Pinzón); no llega al Hospital de Torrejón.",
+          "busVao": "Calzada bus-VAO en pruebas desde el 3 de agosto; sólo en los días laborables indicados."
+        },
+        "days": {
+          "laborable:sep-jul:lectivo:lunes-jueves": {
+            "rules": [
+              {
+                "from": "6:30",
+                "to": "8:50",
+                "everyMin": 6,
+                "everyMaxMin": 10
+              },
+              {
+                "from": "9:00",
+                "to": "12:30",
+                "everyMin": 15
+              },
+              {
+                "from": "12:40",
+                "to": "21:00",
+                "everyMin": 10
+              },
+              {
+                "from": "21:15",
+                "to": "23:00",
+                "everyMin": 15,
+                "everyMaxMin": 20
+              }
+            ],
+            "exact": [
+              "23:30x",
+              "24:00x"
+            ]
+          },
+          "laborable:sep-jul:lectivo:viernes": {
+            "rules": [
+              {
+                "from": "6:30",
+                "to": "8:50",
+                "everyMin": 6,
+                "everyMaxMin": 10
+              },
+              {
+                "from": "9:00",
+                "to": "12:30",
+                "everyMin": 15
+              },
+              {
+                "from": "12:40",
+                "to": "21:00",
+                "everyMin": 10
+              },
+              {
+                "from": "21:15",
+                "to": "23:00",
+                "everyMin": 15,
+                "everyMaxMin": 20
+              }
+            ],
+            "exact": [
+              "23:20x",
+              "23:40x",
+              "24:00x"
+            ]
+          },
+          "laborable:sep-jul:no-lectivo:lunes-viernes": {
+            "rules": [
+              {
+                "from": "6:30",
+                "to": "9:00",
+                "everyMin": 10
+              },
+              {
+                "from": "9:15",
+                "to": "13:00",
+                "everyMin": 15
+              },
+              {
+                "from": "13:00",
+                "to": "20:50",
+                "everyMin": 10
+              },
+              {
+                "from": "21:00",
+                "to": "22:00",
+                "everyMin": 15
+              }
+            ],
+            "exact": [
+              "22:20",
+              "22:40",
+              "23:00",
+              "23:30x",
+              "24:00x"
+            ]
+          },
+          "laborable:jul-ago:lunes-viernes": {
+            "rules": [
+              {
+                "from": "6:30",
+                "to": "9:00",
+                "everyMin": 10
+              },
+              {
+                "from": "9:00",
+                "to": "14:00",
+                "everyMin": 15,
+                "everyMaxMin": 20
+              },
+              {
+                "from": "14:00",
+                "to": "22:00",
+                "everyMin": 12,
+                "everyMaxMin": 15
+              }
+            ],
+            "exact": [
+              "22:20",
+              "22:40",
+              "23:00",
+              "23:30",
+              "24:00"
+            ],
+            "extras": [
+              {
+                "label": "Bus-VAO (lunes a viernes laborables)",
+                "days": "lunes-viernes",
+                "times": [
+                  "7:00",
+                  "7:30",
+                  "8:00",
+                  "8:30",
+                  "9:00"
+                ]
+              },
+              {
+                "label": "Bus-VAO (viernes laborables)",
+                "days": "viernes",
+                "times": [
+                  "15:00",
+                  "15:36",
+                  "16:12",
+                  "16:48"
+                ]
+              }
+            ]
+          },
+          "sabado:sep-jul": {
+            "rules": [
+              {
+                "from": "7:00",
+                "to": "24:00",
+                "everyMin": 15
+              }
+            ],
+            "exact": [
+              "6:40"
+            ]
+          },
+          "sabado:jul-ago": {
+            "rules": [
+              {
+                "from": "6:40",
+                "to": "24:00",
+                "everyMin": 20
+              }
+            ]
+          },
+          "domingo:sep-jul": {
+            "rules": [
+              {
+                "from": "7:00",
+                "to": "24:00",
+                "everyMin": 20
+              }
+            ],
+            "exact": [
+              "6:30"
+            ]
+          },
+          "domingo:jul-ago": {
+            "rules": [
+              {
+                "from": "6:40",
+                "to": "23:00",
+                "everyMin": 20
+              }
+            ],
+            "exact": [
+              "23:30",
+              "24:00"
+            ]
+          }
+        }
+      },
+      "224H2": {
+        "sourceId": "8224H2",
+        "label": "224 Torrejón de Ardoz → Avenida de América",
+        "direction": "Hospital de Torrejón de Ardoz → Avenida de América",
+        "maxHeadwayMin": 20,
+        "periods": {
+          "sep-jul": "vigente de 1 de septiembre a 15 de julio",
+          "jul-ago": "vigente de 16 de julio a 31 de agosto"
+        },
+        "notes": {
+          "c": "Por Carretera Vieja.",
+          "x": "Sólo desde La Zarzuela (calle Hermanos Pinzón); no sale del Hospital de Torrejón.",
+          "plazaEspana": "Refuerzos sólo desde Terminal Plaza de España (Torrejón de Ardoz); no salen del Hospital.",
+          "busVao": "Servicios por el bus-VAO en días laborables de verano (16 de julio a 31 de agosto)."
+        },
+        "days": {
+          "laborable:sep-jul:lectivo:lunes-jueves": {
+            "exact": [
+              "5:30x",
+              "5:40x",
+              "5:50x",
+              "6:05x",
+              "6:15",
+              "6:25cx",
+              "6:35x",
+              "6:45x",
+              "6:55cx",
+              "7:05",
+              "7:15",
+              "7:25c",
+              "7:35",
+              "7:45",
+              "7:55c",
+              "8:05",
+              "8:15",
+              "8:25",
+              "8:35",
+              "8:45c",
+              "8:55",
+              "9:05",
+              "9:15",
+              "9:30",
+              "9:45c",
+              "10:00",
+              "10:15",
+              "10:30",
+              "10:45c",
+              "11:00",
+              "11:15",
+              "11:30",
+              "11:45c",
+              "12:00",
+              "12:15",
+              "12:30",
+              "12:45c",
+              "13:00",
+              "13:15",
+              "13:30",
+              "13:45c",
+              "14:00",
+              "14:15",
+              "14:30",
+              "14:45c",
+              "15:00",
+              "15:15",
+              "15:30",
+              "15:45c",
+              "16:00",
+              "16:15",
+              "16:30",
+              "16:45c",
+              "17:00",
+              "17:15",
+              "17:30",
+              "17:45c",
+              "18:00",
+              "18:15",
+              "18:30",
+              "18:45c",
+              "19:00",
+              "19:15",
+              "19:30",
+              "19:45c",
+              "20:00",
+              "20:15",
+              "20:30",
+              "20:45c",
+              "21:00",
+              "21:20",
+              "21:40",
+              "22:00",
+              "22:30",
+              "23:00"
+            ],
+            "extras": [
+              {
+                "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
+                "days": "lunes-viernes",
+                "times": [
+                  "15:30c",
+                  "17:45c",
+                  "18:15c"
+                ]
+              }
+            ]
+          },
+          "laborable:sep-jul:lectivo:viernes": {
+            "exact": [
+              "5:30x",
+              "5:40x",
+              "5:50x",
+              "6:05x",
+              "6:15",
+              "6:25cx",
+              "6:35x",
+              "6:45x",
+              "6:55cx",
+              "7:05",
+              "7:15",
+              "7:25c",
+              "7:35",
+              "7:45",
+              "7:55c",
+              "8:05",
+              "8:15",
+              "8:25",
+              "8:35",
+              "8:45c",
+              "8:55",
+              "9:05",
+              "9:15",
+              "9:25",
+              "9:35",
+              "9:45c",
+              "10:00",
+              "10:15",
+              "10:30",
+              "10:45c",
+              "11:00",
+              "11:15",
+              "11:30",
+              "11:45c",
+              "12:00",
+              "12:15",
+              "12:30",
+              "12:45c",
+              "13:00",
+              "13:15",
+              "13:30",
+              "13:45c",
+              "14:00",
+              "14:15",
+              "14:30",
+              "14:45c",
+              "15:00",
+              "15:15",
+              "15:30",
+              "15:45c",
+              "16:00",
+              "16:15",
+              "16:30",
+              "16:45c",
+              "17:00",
+              "17:15",
+              "17:30",
+              "17:45c",
+              "18:00",
+              "18:15",
+              "18:30",
+              "18:45c",
+              "19:00",
+              "19:15",
+              "19:30",
+              "19:45c",
+              "20:00",
+              "20:15",
+              "20:30",
+              "20:45c",
+              "21:00",
+              "21:20",
+              "21:40",
+              "22:00",
+              "22:30",
+              "23:00"
+            ],
+            "extras": [
+              {
+                "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
+                "days": "lunes-viernes",
+                "times": [
+                  "15:30c",
+                  "17:45c",
+                  "18:15c"
+                ]
+              }
+            ]
+          },
+          "laborable:sep-jul:no-lectivo:lunes-viernes": {
+            "exact": [
+              "5:30x",
+              "5:40x",
+              "5:50x",
+              "6:05x",
+              "6:20",
+              "6:35x",
+              "6:45c",
+              "6:55",
+              "7:05c",
+              "7:15",
+              "7:25c",
+              "7:35",
+              "7:45c",
+              "7:55",
+              "8:05c",
+              "8:15",
+              "8:25c",
+              "8:35",
+              "8:45c",
+              "8:55",
+              "9:05cx",
+              "9:15",
+              "9:25",
+              "9:35",
+              "9:45c",
+              "10:00",
+              "10:15",
+              "10:30",
+              "10:45c",
+              "11:00",
+              "11:15",
+              "11:30",
+              "11:45c",
+              "12:00",
+              "12:15",
+              "12:30",
+              "12:45c",
+              "13:00",
+              "13:15",
+              "13:30",
+              "13:45c",
+              "14:00",
+              "14:15",
+              "14:30",
+              "14:45c",
+              "15:00",
+              "15:15",
+              "15:30",
+              "15:45c",
+              "16:00",
+              "16:15",
+              "16:30",
+              "16:45c",
+              "17:00",
+              "17:15",
+              "17:30",
+              "17:45c",
+              "18:00",
+              "18:15",
+              "18:30",
+              "18:45c",
+              "19:00",
+              "19:15",
+              "19:30",
+              "19:45c",
+              "20:00",
+              "20:15",
+              "20:30",
+              "20:45c",
+              "21:00",
+              "21:20",
+              "21:40",
+              "22:00",
+              "22:30",
+              "23:00"
+            ],
+            "extras": [
+              {
+                "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
+                "days": "lunes-viernes",
+                "times": [
+                  "15:30c",
+                  "17:45c",
+                  "18:15c"
+                ]
+              }
+            ]
+          },
+          "laborable:jul-ago:lunes-viernes": {
+            "exact": [
+              "5:30x",
+              "5:40x",
+              "5:50x",
+              "6:05x",
+              "6:15",
+              "6:25x",
+              "6:35x",
+              "6:45cx",
+              "6:55x",
+              "7:05cx",
+              "7:15",
+              "7:25c",
+              "7:35",
+              "7:45c",
+              "7:55",
+              "8:05",
+              "8:15c",
+              "8:25",
+              "8:35",
+              "8:45c",
+              "8:55",
+              "9:05",
+              "9:15",
+              "9:30",
+              "9:45c",
+              "10:00",
+              "10:15",
+              "10:30",
+              "10:45c",
+              "11:05",
+              "11:25",
+              "11:45c",
+              "12:00",
+              "12:20",
+              "12:40c",
+              "13:00",
+              "13:15",
+              "13:30",
+              "13:45c",
+              "14:00",
+              "14:15",
+              "14:30",
+              "14:45c",
+              "15:00",
+              "15:15c",
+              "15:30",
+              "15:45c",
+              "16:00",
+              "16:15",
+              "16:30",
+              "16:45c",
+              "17:00",
+              "17:15",
+              "17:30c",
+              "17:45c",
+              "18:00",
+              "18:15",
+              "18:30",
+              "18:45c",
+              "19:00",
+              "19:15",
+              "19:30",
+              "19:45c",
+              "20:00",
+              "20:15",
+              "20:30",
+              "20:45c",
+              "21:00",
+              "21:20",
+              "21:40",
+              "22:00",
+              "22:30",
+              "23:00"
+            ],
+            "extras": [
+              {
+                "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
+                "days": "lunes-viernes",
+                "times": [
+                  "18:15c"
+                ]
+              },
+              {
+                "label": "Bus-VAO (lunes a viernes laborables)",
+                "days": "lunes-viernes",
+                "times": [
+                  "7:15",
+                  "7:55",
+                  "8:25",
+                  "8:55"
+                ]
+              }
+            ]
+          },
+          "sabado:sep-jul": {
+            "rules": [
+              {
+                "from": "6:00",
+                "to": "21:00",
+                "everyMin": 15
+              }
+            ],
+            "exact": [
+              "5:40",
+              "21:20",
+              "21:40",
+              "22:00",
+              "23:00",
+              "23:15",
+              "23:30"
+            ]
+          },
+          "sabado:jul-ago": {
+            "rules": [
+              {
+                "from": "5:40",
+                "to": "22:00",
+                "everyMin": 20
+              }
+            ],
+            "exact": [
+              "23:00",
+              "23:30",
+              "24:00"
+            ]
+          },
+          "domingo:sep-jul": {
+            "rules": [
+              {
+                "from": "5:40",
+                "to": "22:00",
+                "everyMin": 20
+              }
+            ],
+            "exact": [
+              "22:30",
+              "23:00",
+              "23:30"
+            ]
+          },
+          "domingo:jul-ago": {
+            "rules": [
+              {
+                "from": "5:40",
+                "to": "22:00",
+                "everyMin": 20
+              }
+            ],
+            "exact": [
+              "22:30",
+              "23:00",
+              "23:30",
+              "24:00"
+            ]
+          }
+        }
+      }
     }
   },
   "originLines": {
@@ -3077,7 +3730,11 @@
         "transfers": 2,
         "gap": 15,
         "uncertainty": 1,
-        "route": "Metro L6 a Avenida de América + 224 al Hospital de Torrejón"
+        "route": "Metro L6 a Avenida de América + 224 al Hospital de Torrejón (cada 6-20 min laborable; 20 min fin de semana; ≈45 min)",
+        "frequencyTables": {
+          "outbound": "224H1",
+          "return": "224H2"
+        }
       },
       "escorial": {
         "min": 62,
@@ -3177,7 +3834,11 @@
         "transfers": 2,
         "gap": 15,
         "uncertainty": 1,
-        "route": "Metro L9 a Avenida de América + 224 al Hospital de Torrejón"
+        "route": "Metro L9 a Avenida de América + 224 al Hospital de Torrejón (cada 6-20 min laborable; 20 min fin de semana; ≈45 min)",
+        "frequencyTables": {
+          "outbound": "224H1",
+          "return": "224H2"
+        }
       },
       "rey-juan-carlos": {
         "min": 98,
@@ -3403,7 +4064,7 @@
     },
     "torrejon": {
       "status": "verificado-poco-razonable",
-      "route": "672/672A Cerceda → Moncloa + Metro L6 Moncloa → Avenida de América (7 estaciones, ≈14 min) + 224 Avenida de América → Hospital de Torrejón (cada 10-15 min, ≈35-45 min)",
+      "route": "672/672A Cerceda → Moncloa + Metro L6 Moncloa → Avenida de América (7 estaciones, ≈14 min) + 224 Avenida de América → Hospital de Torrejón (cada 6-20 min laborable; 15-20 min fin de semana; ≈35-45 min)",
       "arrivalStop": "Mateo Inurria-Hospital de Torrejón",
       "walkMin": 3,
       "oneWayMin": 128,

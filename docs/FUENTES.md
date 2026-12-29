@@ -30,23 +30,22 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   `19:19` literal y un `15:45` duplicado (se conserva el primero y se
   deduplica el segundo); el esquema no distingue fin de semana de agosto, así
   que 653 usa la rejilla general de septiembre-julio para sábado/domingo.
-- PDF revisados sin promover (28-12-2026; revalidados 29-12-2026): 8224H1/H2
-  (línea 224, fuera del área de la beta) se descargaron y extrajeron con
-  `--strict`: SHA-256 y tamaño canónicos correctos. El 29-12-2026 el CDN
-  volvió a servir los hashes canónicos (`dffa261a…`/270955 B y
-  `b66ee983…`/406309 B) y el texto extraído coincide con el revisado. No se
-  promocionan porque el esquema
-  `schedules.lines` no representa sus variantes: 8224H1 tiene 19 reglas de
-  frecuencia y ninguna rejilla, con bloques L-J/V lectivos, L-V no lectivos y
-  temporadas sep-jul/jul-ago; 8224H2 mezcla 4 rejillas y reglas de frecuencia
-  de fin de semana, con servicios `c` (Carretera Vieja), `x` (solo desde La
-  Zarzuela) y refuerzos desde Plaza de España. Además la 224 no es un corredor
-  de los 10 orígenes de la beta (solo se cita como trayecto posterior estimado
-  al Hospital de Torrejón). Promocionarla exigiría ampliar el esquema
-  (frecuencias, lectivos y variantes) y un corredor que la use; hasta entonces
-  siguen como pendientes documentadas en `npm run coverage`. 224H1/H2 (fuera
-  de `pdfSources`) también tiene reglas de frecuencia y lectivos pendientes de
-  revisión humana.
+- Lote 224 (29-12-2026): se promocionan `8224H1`/`8224H2` en
+  `schedules.frequencyLines` (`224H1`/`224H2`), tras revalidar con `--strict`
+  sus hashes y tamaños canónicos (`dffa261a…`/270955 B y
+  `b66ee983…`/406309 B) y comprobar que el texto extraído coincide con el
+  revisado. El esquema nuevo admite reglas de frecuencia por día/temporada,
+  listas de horas exactas, extras y sufijos `c` (por Carretera Vieja), `x`
+  (sólo hasta/desde La Zarzuela; no llega al Hospital) y `cx`, con temporadas
+  `sep-jul` (1 sep–15 jul) y `jul-ago` (16 jul–31 ago). `224H1` guarda las
+  reglas L-J/V lectivos, L-V no lectivos y verano, con extras de bus-VAO;
+  `224H2` guarda las 4 rejillas laborables, los refuerzos desde Plaza de
+  España y los horarios de fin de semana (reglas + horas exactas). Ambos
+  declaran `maxHeadwayMin: 20`, que se usa como cota conservadora del enlace
+  al Hospital de Torrejón (`onwardTravel.moncloa/plaza.torrejon` referencian
+  `224H1`/`224H2`). La 224 no es un corredor de los 10 orígenes de la beta:
+  sigue siendo un tramo posterior estimado, pero su frecuencia ya está
+  verificada y documentada.
 - Cartel 224 con doble reedición (revisado el 23-12-2026): el CDN de CRTM
   sirve de forma alternante el cartel del 2-ago (`8224H1` `dffa261a…`,
   270955 B; `8224H2` `b66ee983…`, 406309 B, «vigente desde el 03/08/26») y el
@@ -153,9 +152,10 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   `domingo`, con fallback a `laborable`/`finde`; la validación acepta esas
   claves. No se encadenan viajes 672 del día siguiente para no asumir otro
   tipo de día: las filas combinadas que cruzarían medianoche se omiten.
-  Resultado de `npm run coverage`: 46 corredores, 19 tablas matriciales y 245
-  escenarios (195 verificados, 50 parciales, 0 estimados); 224
-  `llegas-y-vuelves`, 14 `no-llegas`, 7 `ida-verificada` y 0 huecos.
+  Resultado de `npm run coverage`: 46 corredores, 19 tablas matriciales,
+  2 tablas de frecuencia y 245 escenarios (195 verificados, 50 parciales,
+  0 estimados); 224 `llegas-y-vuelves`, 14 `no-llegas`, 7 `ida-verificada`
+  y 0 huecos.
 - Ajuste de la 670 (29-12-2026): el GTFS oficial da 10-11 min en los viajes
   `e` estación ↔ hospital y 15 min en los trayectos con Polideportivo; el
   diagrama PDF redondea 25 min. Se fija `rideMin: 15` en
@@ -292,6 +292,12 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   ajustar solo la salida de la vuelta y `zeroWalkDestinations`). Añadir un
   corredor es solo datos: el motor y la validación lo recogen sin tocar
   código.
+- `transporte.json > schedules.frequencyLines`: tablas de frecuencia con
+  `sourceId` (debe existir en `pdfSources`), `maxHeadwayMin`, `periods`,
+  `notes` y `days`; cada día admite `rules` (`from`/`to`/`everyMin`/
+  `everyMaxMin`), `exact` (horas con sufijos `c`/`x`/`cx`) y `extras`. Las
+  entradas de `onwardTravel` pueden declarar `frequencyTables.outbound/return`
+  para elevar el `gap` al `maxHeadwayMin` de las tablas referenciadas.
 - `transporte.json > directHospitalGateways`: hospital → clave de
   `gatewayTravel` con la opción directa estimada cuando no hay expedición
   verificada.
@@ -308,8 +314,8 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   los de corredor verificado dentro de cada grupo. Se validan y no pueden
   duplicar centros de `centers`.
 - `config/coverage.json`: cuántos orígenes, corredores, tablas de líneas,
-  tablas matriciales, fuentes PDF, casos y hospitales debe tener cada capa; lo
-  verifica `scripts/validate.mjs`.
+  tablas matriciales, tablas de frecuencia, fuentes PDF, casos y hospitales
+  debe tener cada capa; lo verifica `scripts/validate.mjs`.
 
 No forman parte de las fuentes oficiales: se editan a mano y quedan cubiertos
 por la validación. En Cuidados no están entre las rutas promocionables, así

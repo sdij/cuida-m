@@ -48,17 +48,17 @@ workflow de despliegue.
   domingo/festivo. La fecha también determina la temporada de autobús. El
   calendario vive en `data/current/datasets/cam-festivos.json` y puede quedar
   `stale` de forma independiente a las capas.
-- La cobertura esperada (orígenes, corredores, tablas de líneas y
-  matriciales, fuentes PDF, casos y hospitales) se declara en
+- La cobertura esperada (orígenes, corredores, tablas de líneas, matriciales y
+  de frecuencia, fuentes PDF, casos y hospitales) se declara en
   `config/coverage.json`; la aplica `scripts/validate.mjs` y se resume con
   `npm run coverage`. La extracción de horarios desde PDF CRTM es asistida:
   `npm run extract:transporte` genera un candidato en `/tmp` con avisos,
   rejillas normalizadas y revisión humana obligatoria, sin tocar
   `data/current`; `--strict` falla si el tamaño o SHA-256 no coinciden.
 - Estado de cobertura (29-12-2026): 46 corredores, 27 tablas de líneas, 19
-  matriciales y 22 PDF (2 pendientes: `8224H1`/`8224H2`, línea 224 fuera del
-  área de la beta y sin corredor que la use); 245 escenarios (195 verificados,
-  50 parciales, 0 estimados) y 0 huecos.
+  matriciales, 2 tablas de frecuencia (`8224H1`/`8224H2`, línea 224) y 22 PDF
+  (ninguno pendiente); 245 escenarios (195 verificados, 50 parciales,
+  0 estimados) y 0 huecos.
 
 ### Workflows
 

@@ -20,6 +20,7 @@ const counts = {
   corridors: (t.corridors ?? []).length,
   lineTables: Object.keys(t.schedules?.lines ?? {}).length,
   matrixTables: Object.keys(t.schedules?.matrixLines ?? {}).length,
+  frequencyTables: Object.keys(t.schedules?.frequencyLines ?? {}).length,
   pdfSources: (t.pdfSources ?? []).length,
 };
 const expected = {
@@ -27,6 +28,7 @@ const expected = {
   corridors: config.transporte?.corridors,
   lineTables: config.transporte?.lineTables,
   matrixTables: config.transporte?.matrixTables,
+  frequencyTables: config.transporte?.frequencyTables,
   pdfSources: config.transporte?.pdfSources,
 };
 const countDiffs = Object.keys(expected)
@@ -58,6 +60,7 @@ const customById = {
   "8720H1": "colmenarCollado720", "8720H2": "colladoColmenar720",
   "93047H1": "matrixLines.L3H1", "93047H2": "matrixLines.L3H1",
   "94047H1": "lines.L4H1", "94047H2": "lines.L4H1",
+  "8224H1": "frequencyLines.224H1", "8224H2": "frequencyLines.224H2",
 };
 const pdfStatus = (t.pdfSources ?? []).map((src) => {
   const key = String(src.id).slice(1);
@@ -80,6 +83,7 @@ if (json) {
   console.log(`- Corredores de transporte: ${counts.corridors}`);
   console.log(`- Tablas de líneas: ${counts.lineTables}`);
   console.log(`- Tablas matriciales: ${counts.matrixTables}`);
+  console.log(`- Tablas de frecuencia: ${counts.frequencyTables}`);
   console.log(`- Fuentes PDF: ${counts.pdfSources}`);
   console.log(`- Casos de salud: ${Object.keys(salud.cases ?? {}).length}`);
   console.log(`- Hospitales: ${Object.keys(salud.hospitals ?? {}).length}`);
