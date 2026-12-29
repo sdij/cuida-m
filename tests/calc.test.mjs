@@ -148,6 +148,27 @@ test("corredores 720 intermedios usan pasos aproximados y cotas conservadoras", 
   assert.equal(moralHospital.recommended.dep, "10:35");
   assert.equal(moralHospital.recommended.arr, "10:45");
 
+  const moralHospitalLaborable = planTransport(data, { origin: "moralzarzal", destination: "hospital", arriveBy: "9:15" });
+  assert.equal(moralHospitalLaborable.recommended.line, "670");
+  assert.equal(moralHospitalLaborable.recommended.dep, "8:40");
+  assert.equal(moralHospitalLaborable.recommended.arr, "8:55");
+  assert.equal(moralHospitalLaborable.firstReturn.line, "670");
+  assert.equal(moralHospitalLaborable.firstReturn.dep, "11:00");
+  assert.equal(moralHospitalLaborable.firstReturn.arr, "11:15");
+
+  const moralHospitalTarde = planTransport(data, { origin: "moralzarzal", destination: "hospital", arriveBy: "10:00" });
+  assert.equal(moralHospitalTarde.recommended.line, "670");
+  assert.equal(moralHospitalTarde.recommended.dep, "9:25");
+  assert.equal(moralHospitalTarde.recommended.arr, "9:40");
+
+  const moralCollado = planTransport(data, { origin: "moralzarzal", destination: "collado", arriveBy: "10:00" });
+  assert.equal(moralCollado.recommended.line, "720");
+  assert.equal(moralCollado.recommended.dep, "8:45");
+  assert.equal(moralCollado.recommended.arr, "9:15");
+  assert.equal(moralCollado.firstReturn.line, "720");
+  assert.equal(moralCollado.firstReturn.dep, "12:30");
+  assert.equal(moralCollado.firstReturn.arr, "13:00");
+
   const sotoColmenar = planTransport(data, { origin: "soto-del-real", destination: "colmenar", dayType: "domingo", arriveBy: "12:00" });
   assert.equal(sotoColmenar.recommended.line, "720");
   assert.equal(sotoColmenar.recommended.dep, "11:05");

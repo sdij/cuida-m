@@ -138,8 +138,9 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   transbordo en la parada compartida.
   La 670 solo usa viajes `e` (estación de Moralzarzal) con 11 min estación →
   hospital y 10 min hospital → estación según el GTFS oficial; el diagrama PDF
-  redondea a 25 min y el corredor antiguo `moralzarzal-hospital-670-720`
-  conserva su `rideMin: 22` sin cambios. La 720 aporta la alternativa de
+  redondea a 25 min. El corredor `moralzarzal-hospital-670-720` usa
+  `rideMin: 15` como cota conservadora (10-11 min en viajes `e` y 15 min con
+  Polideportivo; ver ajuste posterior). La 720 aporta la alternativa de
   domingo: a Collado, 672 H2 → El Roble + 720H1 (`col4 → col5`) y vuelta
   720H2 (`col0 → col1`) + 672 H1; a Hospital, 672 H2 → Los Linarejos + 720H1
   con cotas conservadoras (`col3` Cerceda como salida mínima y `col4`
@@ -152,6 +153,16 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   Resultado de `npm run coverage`: 46 corredores, 19 tablas matriciales y 245
   escenarios (195 verificados, 50 parciales, 0 estimados); 224
   `llegas-y-vuelves`, 14 `no-llegas`, 7 `ida-verificada` y 0 huecos.
+- Ajuste de la 670 (29-12-2026): el GTFS oficial da 10-11 min en los viajes
+  `e` estación ↔ hospital y 15 min en los trayectos con Polideportivo; el
+  diagrama PDF redondea 25 min. Se fija `rideMin: 15` en
+  `moralzarzal-hospital-670-720` y `gatewayTravel.moralzarzal.villalba.min`
+  (antes 22). Los viajes `e` de la 670 siguen siendo los únicos usados en los
+  enlaces de Mataelpino. El corredor `moralzarzal-villalba-670` queda solo con
+  la 720 hacia la estación de Collado: la 670 termina en el Hospital y no en la
+  estación, así que no debe ofrecerse como ida ni vuelta desde la estación;
+  `originLines.moralzarzal.collado` queda en `720`. Se añaden pruebas de
+  670/720 para Moralzarzal.
 - Cobertura del motor: `npm run coverage` resume corredores, tablas, fuentes
   PDF, escenarios verificados/parciales/estimados y PDFs pendientes; los
   recuentos esperados viven en `config/coverage.json`. Devuelve código 1 si
