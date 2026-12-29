@@ -11,7 +11,7 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
 - Horarios PDF por línea: `https://www.crtm.es/datos_lineas/horarios/{id}.pdf`;
   22 PDF con SHA-256 y tamaño en `data/current/transporte.json > pdfSources`.
   Reediciones alternativas del mismo contenido se declaran en
-  `config/sources.json > crtm-pdfs.alternateSha256` (ver «PDF pendientes»).
+  `config/sources.json > crtm-pdfs.alternateSha256` (ver «Cartel 224 con doble reedición»).
   Los PDF históricos del operador para pasos intermedios de la 720 se declaran
   aparte en `data/current/transporte.json > archiveSources`; no forman parte
   de `pdfSources` ni del seguimiento diario de CRTM.
