@@ -169,9 +169,22 @@ function entryDepartures(t, corridor, entry, { direction, destination, dayType, 
     const out = [];
     for (const row of String(raw).split(";").filter(Boolean)) {
       const cols = row.split(",");
-      let dep = safeParse(cols[depCol]); const arrBase = safeParse(cols[arrCol]);
+      let dep = safeParse(cols[depCol]); let arrBase = safeParse(cols[arrCol]);
       if (dep === null || arrBase === null) continue;
+      if (depCol < arrCol) {
+        let prev = null; let add = 0;
+        for (let i = 0; i <= arrCol; i += 1) {
+          const raw = safeParse(cols[i]);
+          if (raw === null) continue;
+          let value = raw + add;
+          if (prev !== null && value < prev) { add += 1440; value += 1440; }
+          prev = value;
+          if (i === depCol) dep = value;
+          if (i === arrCol) arrBase = value;
+        }
+      }
       dep += offset;
+      if (arrBase < dep) arrBase += 1440;
       const arr = arrBase - adjust + (onward ? onward.min : 0);
       out.push({ line: entry.line, dep, arr, direct: entry.direct === true });
     }

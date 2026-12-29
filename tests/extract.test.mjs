@@ -66,7 +66,7 @@ test("el informe de cobertura coincide con config/coverage.json", () => {
   assert.equal(r.status, 0, r.stderr);
   const report = JSON.parse(r.stdout);
   assert.deepEqual(report.countDiffs, []);
-  assert.equal(report.counts.corridors, 34);
+  assert.equal(report.counts.corridors, 44);
   assert.deepEqual(report.pendingPdfs.map((s) => s.id).sort(), ["8224H1", "8224H2"]);
   assert.ok(report.scenarios > 0);
 });

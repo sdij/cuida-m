@@ -1,7 +1,7 @@
 # Fuentes oficiales y licencias
 
 Configuración máquina en `config/sources.json`. URLs verificadas el
-23-12-2026 contra la beta exportada y los portales oficiales.
+23-12-2026 y el 29-12-2026 contra la beta exportada y los portales oficiales.
 
 ## Transporte — CRTM (diario)
 
@@ -12,6 +12,9 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   22 PDF con SHA-256 y tamaño en `data/current/transporte.json > pdfSources`.
   Reediciones alternativas del mismo contenido se declaran en
   `config/sources.json > crtm-pdfs.alternateSha256` (ver «PDF pendientes»).
+  Los PDF históricos del operador para pasos intermedios de la 720 se declaran
+  aparte en `data/current/transporte.json > archiveSources`; no forman parte
+  de `pdfSources` ni del seguimiento diario de CRTM.
 - Limitación conocida: el GTFS es parcial (sin viajes completos 720/724 y con
   mezcla de tipos de día en la 672). Por eso el pipeline detecta cambios pero
   no regenera horarios sin extracción y validación de cobertura.
@@ -58,8 +61,8 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   estimado `onwardTravel.plaza.moncloa` (25 min, Metro L9/L6) para calcular
   Moncloa como trayecto parcial: la salida es verificada y la llegada al
   intercambiador es estimada. La 720 solo publica horas de salida en sus dos
-  cabeceras (Colmenar y Collado), sin horas de paso por Cerceda, El Boalo,
-  Manzanares o Soto, así que esos corredores intermedios siguen pendientes.
+  cabeceras (Colmenar y Collado); sus pasos intermedios se añadieron después
+  con los PDF archivados (ver «Lote 720 con pasos archivados»).
 - Lote 685 y enlace Moncloa → Plaza (28-12-2026): se añaden corredores
   verificados Alpedrete → Collado y Guadarrama → Collado con la matriz 685
   (columnas de Collado Villalba). Para Alpedrete, Guadarrama y Moralzarzal se
@@ -75,14 +78,50 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   hospital. El corredor solo publica la ida: los PDF dan pasos por el hospital,
   no salidas verificadas del hospital hacia la estación. L3 y L4 no tienen
   servicio en domingo/festivo.
-- Límite de la 720 (28-12-2026): el GTFS interurbano no incluye viajes completos
-  de 720/724/728; los PDF 8720H1/H2 (y las imágenes de madridbuses/interbus)
-  solo traen salidas de cabecera; la API CRTM
-  `GetLinesTimePlanning.php?codLine=8__720___` devuelve vacío y
-  `GetStopsTimes.php` es tiempo real. La 672 (Moncloa–Cerceda) y la 876
-  (Collado) no llegan a la estación de autobuses ni al hospital, así que no
-  cubren `mataelpino/cerceda → collado` (estación) ni `→ hospital`. Siguen
-  pendientes los corredores intermedios de la 720.
+- Lote 720 con pasos archivados (29-12-2026): se añaden las tablas matriciales
+  `720H1` y `720H2` con los horarios de paso de los PDF históricos oficiales
+  del operador archivados en Wayback Machine (`archiveSources`): aviso del
+  12-01-2023 (19 salidas laborables por sentido, con paradas intermedias) y
+  horario del 01-04-2022 (19 laborables y 5 de fin de semana por sentido). Las
+  salidas de cabecera laborables y de fin de semana coinciden con los PDF
+  actuales 8720H1/H2. Columnas: H1 Colmenar → Soto → Manzanares → Cerceda →
+  Moralzarzal → Collado; H2 Collado → Moralzarzal → Cerceda → Manzanares →
+  Soto → Colmenar. Las horas de paso son aproximadas: el PDF no publica la
+  parada del Hospital, así que la llegada se acota por el paso posterior
+  (Moralzarzal en H1, Cerceda en H2) y El Boalo se acota por Manzanares
+  (salida anterior en H1, llegada posterior en H2). Se añaden 10 corredores
+  (Cerceda, El Boalo, Manzanares y Soto a Collado y Hospital; Moralzarzal a
+  Colmenar y Hospital) y se completan 3 existentes (Soto → Colmenar,
+  Moralzarzal → Collado y Collado → Hospital). Quedan 10 huecos, todos de
+  Mataelpino. Como el primer H2 de fin de semana sale de Collado a las 10:05,
+  los escenarios con llegada a las 10:00 pueden pasar a `no-llegas`
+  verificado en vez de `por-verificar`. Las filas H2 que cruzan medianoche se
+  normalizan en el motor sumando 1440 minutos a la llegada cuando queda antes
+  que la salida.
+- Límite de la 720 (28-12-2026): el GTFS interurbano completo de CRTM
+  (`https://www.arcgis.com/sharing/rest/content/items/885399f83408473c8d815e40c5e702b7/data`,
+  zip de 74 MB / 311 MB descomprimido, `feed_version` 20261205) declara las
+  rutas 720/724/728 en `routes.txt` pero no tiene ningún viaje suyo en
+  `trips.txt`; el GTFS de datos.comunidad.madrid tampoco incluye viajes
+  completos. Los PDF 8720H1/H2 y las imágenes de madridbuses/interbus solo
+  traen salidas de cabecera. `GetLinesTimePlanning.php?codLine=8__720___`
+  devuelve vacío y `GetLinesInformation.php`/`GetStops.php` no traen horarios;
+  `GetStopsTimes.php` solo da predicciones en tiempo real (como máximo unas 3
+  por línea, con segundos en paradas intermedias). `M8_Tramos` de ArcGIS solo
+  tiene longitud y velocidad, sin horas.
+- Otras vías descartadas (28-12-2026): la web del operador
+  (madrid.interbus.es) no publica datos de paso; hjcolmenarejo.com está caído
+  (sus PDF se consultan en Wayback Machine) y horariosmad.es no resuelve. Navega por Madrid (EMT) no sirve:
+  `maas/travelplan` responde código 83 (`travelMode=0` no implementado), su
+  frontend solo implementa caminar y `busemtmad/travelplan` es solo EMT
+  urbana. El simulador `ctmulti.metromadrid.es` solo calcula Metro, EMT y
+  Cercanías; el interruptor interurbano solo enlaza a la web de CRTM. El PDF
+  especial de Navidad VCM702 solo da primeros y últimos servicios.
+- La 672 (Moncloa–Cerceda) y la 876 (Collado) no llegan a la estación de
+  autobuses ni al hospital, así que no cubren `mataelpino/cerceda → collado`
+  (estación) ni `→ hospital`. Los corredores intermedios de la 720 ya están
+  cubiertos con los pasos archivados; solo quedan pendientes los trayectos
+  desde Mataelpino a Collado y Hospital, que no tienen corredor 720.
 - Cobertura del motor: `npm run coverage` resume corredores, tablas, fuentes
   PDF, escenarios verificados/parciales/estimados y PDFs pendientes; los
   recuentos esperados viven en `config/coverage.json`. Devuelve código 1 si

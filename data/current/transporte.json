@@ -387,6 +387,14 @@
             "depCol": 1,
             "arrCol": 0
           }
+        },
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 4,
+            "arrCol": 5
+          }
         }
       ],
       "return": [
@@ -397,9 +405,17 @@
             "depCol": 0,
             "arrCol": 1
           }
+        },
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 4
+          }
         }
       ],
-      "route": "728 Soto del Real → Colmenar Viejo"
+      "route": "728/720 Soto del Real → Colmenar Viejo (720 con paso aproximado)"
     },
     {
       "id": "colmenar-plaza",
@@ -597,13 +613,7 @@
       "id": "moralzarzal-villalba-670",
       "origin": "moralzarzal",
       "destinations": [
-        "hospital",
-        "villalba",
         "collado"
-      ],
-      "zeroWalkDestinations": [
-        "hospital",
-        "villalba"
       ],
       "returnDestinations": [
         "collado"
@@ -613,15 +623,31 @@
         {
           "table": "670H2",
           "line": "670"
+        },
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 4,
+            "arrCol": 5
+          }
         }
       ],
       "return": [
         {
           "table": "670H1",
           "line": "670"
+        },
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 1
+          }
         }
       ],
-      "route": "670 Moralzarzal → Hospital General de Villalba / Collado"
+      "route": "670/720 Moralzarzal → Collado Villalba (720 con paso aproximado)"
     },
     {
       "id": "collado-moncloa-673-687",
@@ -766,9 +792,17 @@
         {
           "table": "L4H1",
           "line": "L4"
+        },
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 2
+          }
         }
       ],
-      "route": "L3/L4 urbanas Collado Villalba → Hospital General de Villalba"
+      "route": "L3/L4 urbanas y 720 Collado Villalba → Hospital General de Villalba (720 con paso aproximado)"
     },
     {
       "id": "alpedrete-moncloa-681",
@@ -1155,6 +1189,332 @@
           }
         }
       ]
+    },
+    {
+      "id": "cerceda-collado-720",
+      "origin": "cerceda",
+      "destinations": [
+        "collado"
+      ],
+      "zeroWalkDestinations": [
+        "collado"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 3,
+            "arrCol": 5
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 2
+          }
+        }
+      ],
+      "route": "720 Cerceda → Collado Villalba (paso aproximado)"
+    },
+    {
+      "id": "cerceda-hospital-720",
+      "origin": "cerceda",
+      "destinations": [
+        "hospital",
+        "villalba"
+      ],
+      "zeroWalkDestinations": [
+        "hospital",
+        "villalba"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 3,
+            "arrCol": 4
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 2
+          }
+        }
+      ],
+      "route": "720 Cerceda → Hospital General de Villalba (paso aproximado; llegada acotada por Moralzarzal)"
+    },
+    {
+      "id": "el-boalo-collado-720",
+      "origin": "el-boalo",
+      "destinations": [
+        "collado"
+      ],
+      "zeroWalkDestinations": [
+        "collado"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 2,
+            "arrCol": 5
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 3
+          }
+        }
+      ],
+      "route": "720 El Boalo → Collado Villalba (paso aproximado; salida acotada por Manzanares el Real)"
+    },
+    {
+      "id": "el-boalo-hospital-720",
+      "origin": "el-boalo",
+      "destinations": [
+        "hospital",
+        "villalba"
+      ],
+      "zeroWalkDestinations": [
+        "hospital",
+        "villalba"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 2,
+            "arrCol": 4
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 3
+          }
+        }
+      ],
+      "route": "720 El Boalo → Hospital General de Villalba (paso aproximado; cotas por Manzanares/Moralzarzal/Cerceda)"
+    },
+    {
+      "id": "manzanares-collado-720",
+      "origin": "manzanares-el-real",
+      "destinations": [
+        "collado"
+      ],
+      "zeroWalkDestinations": [
+        "collado"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 2,
+            "arrCol": 5
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 3
+          }
+        }
+      ],
+      "route": "720 Manzanares el Real → Collado Villalba (paso aproximado)"
+    },
+    {
+      "id": "manzanares-hospital-720",
+      "origin": "manzanares-el-real",
+      "destinations": [
+        "hospital",
+        "villalba"
+      ],
+      "zeroWalkDestinations": [
+        "hospital",
+        "villalba"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 2,
+            "arrCol": 4
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 3
+          }
+        }
+      ],
+      "route": "720 Manzanares el Real → Hospital General de Villalba (paso aproximado; llegada acotada por Moralzarzal)"
+    },
+    {
+      "id": "soto-collado-720",
+      "origin": "soto-del-real",
+      "destinations": [
+        "collado"
+      ],
+      "zeroWalkDestinations": [
+        "collado"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 5
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 4
+          }
+        }
+      ],
+      "route": "720 Soto del Real → Collado Villalba (paso aproximado)"
+    },
+    {
+      "id": "soto-hospital-720",
+      "origin": "soto-del-real",
+      "destinations": [
+        "hospital",
+        "villalba"
+      ],
+      "zeroWalkDestinations": [
+        "hospital",
+        "villalba"
+      ],
+      "outbound": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 4
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 4
+          }
+        }
+      ],
+      "route": "720 Soto del Real → Hospital General de Villalba (paso aproximado; llegada acotada por Moralzarzal)"
+    },
+    {
+      "id": "moralzarzal-colmenar-720",
+      "origin": "moralzarzal",
+      "destinations": [
+        "colmenar"
+      ],
+      "outbound": [
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 5
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 0,
+            "arrCol": 4
+          }
+        }
+      ],
+      "route": "720 Moralzarzal → Colmenar Viejo (paso aproximado)"
+    },
+    {
+      "id": "moralzarzal-hospital-670-720",
+      "origin": "moralzarzal",
+      "destinations": [
+        "hospital",
+        "villalba"
+      ],
+      "zeroWalkDestinations": [
+        "hospital",
+        "villalba"
+      ],
+      "rideMin": 22,
+      "outbound": [
+        {
+          "table": "670H2",
+          "line": "670"
+        },
+        {
+          "table": "720H2",
+          "line": "720",
+          "matrix": {
+            "depCol": 1,
+            "arrCol": 2
+          }
+        }
+      ],
+      "return": [
+        {
+          "table": "670H1",
+          "line": "670"
+        },
+        {
+          "table": "720H1",
+          "line": "720",
+          "matrix": {
+            "depCol": 3,
+            "arrCol": 4
+          }
+        }
+      ],
+      "route": "670/720 Moralzarzal → Hospital General de Villalba (720 con paso aproximado)"
     }
   ],
   "origins": {
@@ -2285,6 +2645,14 @@
       "L3H1": {
         "laborable": "7:05,7:30;8:00e,8:30;9:10,9:35;10:05,10:25;11:00,11:25;12:00,12:25;13:00,13:25;13:55,14:20;15:10,15:35;16:10,16:35;17:10,17:35;18:10,18:35;19:10,19:35;20:10,20:35;21:10,21:35;22:10,22:35",
         "finde": ""
+      },
+      "720H1": {
+        "laborable": "5:10,-,5:20,5:30,5:40,6:10;6:00,6:20,6:30,6:40,6:50,7:15;7:05,7:35,7:45,7:55,-,-;7:45,8:15,8:25,8:35,8:45,9:15;8:40,9:10,9:20,9:30,-,-;8:50,9:20,9:30,9:40,9:50,10:20;10:30,11:00,11:10,11:20,-,-;10:55,11:25,11:35,11:45,11:55,12:25;12:00,12:30,12:40,12:50,13:00,13:30;12:30,13:00,13:10,13:20,-,-;14:10,14:40,14:50,15:00,15:10,15:40;14:30,15:00,15:10,15:20,-,-;15:35,16:05,16:15,16:25,16:35,17:05;16:20,16:50,17:00,17:10,-,-;17:20,17:50,18:00,18:10,18:20,18:50;18:25,18:55,19:05,19:15,-,-;18:45,19:15,19:25,19:35,19:45,20:15;20:30,21:00,21:10,21:20,21:30,22:00;21:55,22:25,22:35,22:45,22:55,23:25",
+        "finde": "8:30,9:00,9:10,9:20,9:30,9:40;11:40,12:10,12:20,12:30,12:40,12:50;14:50,15:20,15:30,15:40,15:50,16:00;18:00,18:30,18:40,18:50,19:00,19:10;21:10,21:40,21:50,22:00,22:10,22:20"
+      },
+      "720H2": {
+        "laborable": "6:10,6:40,6:50,7:00,7:10,7:20;-,-,7:50,8:00,8:10,8:20;7:15,7:45,7:50,8:00,8:10,8:20;-,-,9:30,9:40,9:50,10:00;9:20,9:50,10:00,10:10,10:20,10:30;10:25,10:55,11:05,11:15,11:25,11:35;-,-,11:30,11:40,11:50,12:00;12:30,13:00,13:10,13:20,13:30,13:40;-,-,13:30,13:40,13:50,14:00;14:00,14:30,14:40,14:50,15:00,15:10;-,-,15:30,15:40,15:50,16:00;15:45,16:15,16:25,16:35,16:45,16:55;-,-,17:25,17:35,17:45,17:55;17:10,17:40,17:50,18:00,18:10,18:20;-,-,19:25,19:35,19:45,19:55;18:55,19:25,19:35,19:45,19:55,20:05;20:20,20:50,21:00,21:10,21:20,21:30;22:05,22:35,22:45,22:55,23:05,23:15;23:30,0:00,0:10,0:20,0:30,0:40",
+        "finde": "10:05,10:35,10:45,10:55,11:05,11:15;13:15,13:45,13:55,14:05,14:15,14:25;16:25,16:55,17:05,17:15,17:25,17:35;19:35,20:05,20:15,20:25,20:35,20:45;22:45,23:15,23:25,23:35,23:45,23:55"
       }
     }
   },
@@ -2968,5 +3336,27 @@
       "forTenText": "Sal de Cerceda a las 7:18-7:30 y llegas ≈9:30-9:50; la segura es la de las 6:48.",
       "uncertaintyDays": 1
     }
-  }
+  },
+  "archiveSources": [
+    {
+      "id": "L720-2023-01-12",
+      "label": "720 horarios de paso aproximado (laborables, aviso 12-01-2023)",
+      "url": "https://web.archive.org/web/20230327144122id_/http://hjcolmenarejo.com/images/avisos/L720_NUEVOS_HORARIOS_CERCEDA_120123.pdf",
+      "originalUrl": "http://hjcolmenarejo.com/images/avisos/L720_NUEVOS_HORARIOS_CERCEDA_120123.pdf",
+      "sha256": "ff96a150f3cfb502dee5fb28a8feb997803b7330d48d20725920421e2bf5ec84",
+      "size": 1028686,
+      "validFrom": "2023-01-17",
+      "checkedOn": "29 de diciembre de 2026"
+    },
+    {
+      "id": "L720-2022-04-01",
+      "label": "720 horarios de paso aproximado (laborables y fin de semana, 01-04-2022)",
+      "url": "https://web.archive.org/web/20250116124315id_/http://www.hjcolmenarejo.com/images/horarios/2022/L720_2022-04-01.pdf",
+      "originalUrl": "http://www.hjcolmenarejo.com/images/horarios/2022/L720_2022-04-01.pdf",
+      "sha256": "5da914f83dcaffce1650a44abfa00f9e4b8cffb86f2978446cdffd593a20790a",
+      "size": 605294,
+      "validFrom": "2022-04-01",
+      "checkedOn": "29 de diciembre de 2026"
+    }
+  ]
 }
