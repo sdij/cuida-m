@@ -261,6 +261,8 @@ function selectTab(selected, focus = false) {
     tab.tabIndex = active ? 0 : -1;
     $(`tab-${tab.dataset.tab}`).hidden = !active;
   }
+  const label = $("app-current-label");
+  if (label) label.textContent = selected.textContent.trim();
   if (focus) selected.focus();
 }
 tabs.forEach((tab) => {
@@ -284,22 +286,56 @@ tabs.forEach((tab) => {
 });
 selectTab(tabs[0]);
 
-function goToTab(tabName) {
-  const tab = tabs.find((item) => item.dataset.tab === tabName);
-  if (!tab) return;
-  selectTab(tab);
-  if (location.hash) syncHashFromControls();
-  const panel = $(`tab-${tabName}`);
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
-  panel.querySelector("select, input, button")?.focus({ preventScroll: true });
+const landingView = $("landing-view");
+const appView = $("app-view");
+
+function moveFreshness(slotId) {
+  const slot = $(slotId);
+  const freshness = $("freshness");
+  if (slot && freshness && freshness.parentElement !== slot) slot.appendChild(freshness);
 }
+
+function openApp(tabName = currentTab(), { focus = true } = {}) {
+  const tab = tabs.find((item) => item.dataset.tab === tabName) ?? tabs[0];
+  if (!tab) return;
+  if (landingView) landingView.hidden = true;
+  if (appView) appView.hidden = false;
+  moveFreshness("app-freshness-slot");
+  selectTab(tab);
+  if (focus) {
+    appView?.querySelector(".app-toolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    tab.focus({ preventScroll: true });
+  } else {
+    appView?.scrollIntoView({ block: "start" });
+  }
+}
+
+function showLanding({ clearHash = true, focus = true } = {}) {
+  if (appView) appView.hidden = true;
+  if (landingView) landingView.hidden = false;
+  moveFreshness("landing-freshness-slot");
+  if (clearHash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: "auto" });
+  if (focus) $("landing-title")?.focus({ preventScroll: true });
+}
+
 document.querySelectorAll("[data-goto-tab]").forEach((link) => {
   link.addEventListener("click", (event) => {
     const tabName = link.dataset.gotoTab;
     if (!tabs.some((tab) => tab.dataset.tab === tabName)) return;
     event.preventDefault();
-    goToTab(tabName);
+    openApp(tabName);
+    if (location.hash) syncHashFromControls();
   });
+});
+document.querySelectorAll("[data-open-tab]").forEach((card) => {
+  card.addEventListener("click", () => openApp(card.dataset.openTab));
+});
+$("back-home")?.addEventListener("click", () => showLanding());
+$("header-cta")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (appView && !appView.hidden) showLanding({ clearHash: true, focus: false });
+  $("opciones")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 $("t-go").addEventListener("click", () => {
@@ -499,8 +535,8 @@ async function start() {
     if (applied || params.has("tab")) {
       const requested = readShareTab(params);
       const byPrefix = applied && TAB_FOR_PREFIX.find(([prefix]) => applied.some((id) => id.startsWith(prefix)));
-      if (requested) $(`tab-btn-${requested}`).click();
-      else if (byPrefix) $(byPrefix[1]).click();
+      const targetTab = requested ?? (byPrefix ? byPrefix[1].replace("tab-btn-", "") : "transporte");
+      openApp(targetTab, { focus: false });
       if (applied) {
         for (const [prefix, id] of GO_FOR_PREFIX)
           if (applied.some((field) => field.startsWith(prefix)) && !$(id).disabled) $(id).click();

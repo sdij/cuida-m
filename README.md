@@ -14,6 +14,12 @@ El símbolo de corazón y latido, las variantes de logo y el icono PWA viven en
 la CSP sin recursos externos y las rutas relativas; el identificador técnico
 `puedo-llegar-` del service worker y la URL del repositorio no cambian.
 
+Al abrir la raíz se muestra el landing de CuidaM con las tres opciones
+(**Transporte**, **Salud** y **Cuidados**); al elegir una se abre la
+herramienta correspondiente y se puede volver al inicio o cambiar de pestaña.
+Los enlaces compartidos con hash (`#tab=…`) siguen abriendo directamente la
+herramienta y restaurando sus controles.
+
 **Elección de Sergio:** despliegue estático con GitHub Actions y GitHub Pages.
 No hay servidor Node en producción: Actions construye `dist/` y Pages sirve
 HTML, JS y JSON. El repositorio está en

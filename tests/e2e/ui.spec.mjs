@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-async function openApp(page, path = "/") {
+async function openLanding(page, path = "/") {
   await page.addInitScript(() => {
     window.__copied = [];
     Object.defineProperty(Navigator.prototype, "clipboard", {
@@ -12,6 +12,16 @@ async function openApp(page, path = "/") {
   });
   await page.goto(path);
   await expect(page.locator("#freshness")).toContainText("Datos:");
+}
+
+async function openApp(page, path = "/", tab = "transporte") {
+  await openLanding(page, path);
+  if (path.includes("#")) {
+    await expect(page.locator("#app-view")).toBeVisible();
+    return;
+  }
+  await page.click(`[data-open-tab="${tab}"]`);
+  await expect(page.locator("#app-view")).toBeVisible();
 }
 
 test("transporte usa el festivo local del origen en la ida", async ({ page }) => {
@@ -131,28 +141,47 @@ test("Torrejón muestra frecuencia, variantes y conexión de la 224", async ({ p
   await expect(detail.locator('a[href="https://www.crtm.es/datos_lineas/horarios/8224H1.pdf"]')).toBeVisible();
 });
 
-test("la cabecera CuidaM muestra los pilares y navega a las capas existentes", async ({ page }) => {
-  await openApp(page);
+test("el landing CuidaM presenta las tres opciones y abre cada herramienta", async ({ page }) => {
+  await openLanding(page);
   await expect(page).toHaveTitle(/CuidaM/);
   await expect(page.locator(".brand-img--light")).toBeVisible();
+  await expect(page.locator("#landing-view")).toBeVisible();
+  await expect(page.locator("#app-view")).toBeHidden();
   await expect(page.locator("h1")).toHaveText("Muévete y cuídate sin barreras en Madrid");
   await expect(page.locator(".pillars li")).toHaveCount(4);
   await expect(page.locator(".pillars")).toContainText("Transporte Adaptado");
   await expect(page.locator(".pillars")).toContainText("Citas Médicas");
   await expect(page.locator(".pillars")).toContainText("Cuidado a Domicilio");
   await expect(page.locator(".pillars")).toContainText("Red Madrid");
+  await expect(page.locator("[data-open-tab]")).toHaveCount(3);
+  await expect(page.locator('[data-open-tab="transporte"]')).toContainText("¿Puedo llegar y volver?");
+  await expect(page.locator('[data-open-tab="salud"]')).toContainText("Compara la espera");
+  await expect(page.locator('[data-open-tab="cuidados"]')).toContainText("Organiza los cuidados");
+  await expect(page.locator("#freshness")).toBeVisible();
 
-  await page.click('.header-nav [data-goto-tab="salud"]');
+  await page.click('[data-open-tab="salud"]');
+  await expect(page.locator("#landing-view")).toBeHidden();
+  await expect(page.locator("#app-view")).toBeVisible();
   await expect(page.locator("#tab-btn-salud")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#tab-salud")).toBeVisible();
-  await page.click(".header-cta");
-  await expect(page.locator("#tab-btn-transporte")).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("#tab-transporte")).toBeVisible();
+  await expect(page.locator("#app-current-label")).toHaveText("Salud");
+
+  await page.click("#header-cta");
+  await expect(page.locator("#landing-view")).toBeVisible();
+  await expect(page.locator("#app-view")).toBeHidden();
+  await expect(page.locator("#opciones")).toBeInViewport();
+
+  await page.click('.header-nav [data-goto-tab="cuidados"]');
+  await expect(page.locator("#tab-btn-cuidados")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#tab-cuidados")).toBeVisible();
+  await expect(page.locator("#app-current-label")).toHaveText("Cuidados");
+  await page.click("#back-home");
+  await expect(page.locator("#landing-view")).toBeVisible();
 });
 
 test("el logo CuidaM tiene fallback limpio si no cargan las imágenes", async ({ page }) => {
   await page.route("**/brand/*.svg", (route) => route.abort());
-  await openApp(page);
+  await openLanding(page);
   await expect(page.locator(".brand")).toHaveClass(/brand--fallback/);
   await expect(page.locator(".brand-fallback")).toBeVisible();
   await expect(page.locator(".brand-fallback")).toHaveText("CuidaM");
@@ -160,10 +189,15 @@ test("el logo CuidaM tiene fallback limpio si no cargan las imágenes", async ({
 
 test("la interfaz no desborda horizontalmente en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await openApp(page);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  await openLanding(page);
+  let overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   await expect(page.locator(".brand-img--light")).toBeVisible();
+  await expect(page.locator("[data-open-tab]")).toHaveCount(3);
+  await page.click('[data-open-tab="cuidados"]');
+  await expect(page.locator("#app-view")).toBeVisible();
+  overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
   await expect(page.locator("#tab-btn-cuidados")).toBeVisible();
 });
 

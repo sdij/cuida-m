@@ -34,6 +34,11 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(html, /Movilidad · Salud · Cuidados · Madrid/);
   assert.match(html, /brand\/logo-horizontal\.svg/);
   assert.match(html, /brand\/logo-dark\.svg/);
+  assert.match(html, /id="landing-view"/);
+  assert.match(html, /data-open-tab="transporte"/);
+  assert.match(html, /data-open-tab="salud"/);
+  assert.match(html, /data-open-tab="cuidados"/);
+  assert.match(html, /id="back-home"/);
   assert.match(html, /id="t-dur"[^>]*max="720"/);
   const manifest = JSON.parse(await readFile(path.join(out, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.short_name, "CuidaM");
