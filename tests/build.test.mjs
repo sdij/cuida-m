@@ -10,7 +10,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   const out = await mkdtemp(path.join(tmpdir(), "dist-"));
   const r = spawnSync(process.execPath, ["scripts/build.mjs", "--out", out], { cwd: root, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
-  for (const f of ["index.html","panel/index.html","landing.js","app.js","brand-logo.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","images/hero-transporte.jpg","images/hero-salud.jpg","images/hero-cuidados.jpg","fonts/nunito-latin.woff2","fonts/nunito-latin-ext.woff2","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
+  for (const f of ["index.html","panel/index.html","landing.js","app.js","brand-logo.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","fonts/nunito-latin.woff2","fonts/nunito-latin-ext.woff2","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
     await access(path.join(out, f));
   const html = await readFile(path.join(out, "index.html"), "utf8");
   const panelHtml = await readFile(path.join(out, "panel/index.html"), "utf8");
@@ -48,9 +48,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(html, /<brand-logo variant="dark"/);
   assert.match(html, /brand\/logo-horizontal\.svg/);
   assert.match(html, /brand\/logo-dark\.svg/);
-  assert.match(html, /images\/hero-transporte\.jpg/);
-  assert.match(html, /images\/hero-salud\.jpg/);
-  assert.match(html, /images\/hero-cuidados\.jpg/);
+  assert.doesNotMatch(html, /images\/hero-/);
   for (const navLabel of ["Cómo funciona", "Servicios", "Tarifas", "Para cuidadores", "Contacto"]) {
     assert.ok(html.includes(navLabel), `falta el enlace ${navLabel}`);
   }
@@ -83,7 +81,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.ok(sw.includes(`"app.js?v=${info.buildId}"`), "el precache debe usar las URL versionadas reales");
   assert.ok(sw.includes(`"landing.js?v=${info.buildId}"`), "el precache debe incluir landing.js versionado");
   assert.ok(sw.includes('"panel/index.html"'), "el precache debe incluir panel/index.html");
-  assert.ok(sw.includes('"images/hero-transporte.jpg"') && sw.includes('"images/hero-salud.jpg"') && sw.includes('"images/hero-cuidados.jpg"'), "el precache debe incluir las imágenes hero");
+  assert.doesNotMatch(sw, /images\/hero-/);
   assert.ok(sw.includes('"fonts/nunito-latin.woff2"'), "el precache debe incluir las fuentes Nunito");
   assert.ok(sw.includes('"icon-192.png"') && sw.includes('"icon-maskable-512.png"'), "el precache debe incluir los iconos PNG");
   assert.ok(sw.includes('"brand/logo-horizontal.svg"') && sw.includes('"brand/logo-dark.svg"'), "el precache debe incluir los logos de marca");

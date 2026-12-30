@@ -150,7 +150,7 @@ test("Torrejón muestra frecuencia, variantes y conexión de la 224", async ({ p
   await expect(detail.locator('a[href="https://www.crtm.es/datos_lineas/horarios/8224H1.pdf"]')).toBeVisible();
 });
 
-test("el landing CuidaM muestra identidad, mosaico hero, pilares y abre /panel/ sin botón Acceso", async ({ page }) => {
+test("el landing CuidaM muestra identidad, mosaico hero con iconos y abre /panel/ sin botón Acceso", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await openLanding(page);
@@ -170,16 +170,15 @@ test("el landing CuidaM muestra identidad, mosaico hero, pilares y abre /panel/ 
   await expect(page.locator(".hero-tile--transporte")).toContainText("Transporte");
   await expect(page.locator(".hero-tile--salud")).toContainText("Salud");
   await expect(page.locator(".hero-tile--cuidados")).toContainText("Cuidados");
-  await expect(page.locator(".pillars-bar .pillar-item")).toHaveCount(4);
-  await expect(page.locator(".pillars-bar")).toContainText("Transporte");
-  await expect(page.locator(".pillars-bar")).toContainText("Salud");
-  await expect(page.locator(".pillars-bar")).toContainText("Cuidados");
-  await expect(page.locator(".pillars-bar")).toContainText("Red Madrid");
-
-  const loadedImages = await page.locator(".hero-mosaic img").evaluateAll(
-    (imgs) => imgs.map((img) => img.complete && img.naturalWidth > 0),
-  );
-  expect(loadedImages).toEqual([true, true, true]);
+  await expect(page.locator(".hero-tile--transporte")).toHaveAttribute("href", "panel/#tab=transporte");
+  await expect(page.locator(".hero-tile--salud")).toHaveAttribute("href", "panel/#tab=salud");
+  await expect(page.locator(".hero-tile--cuidados")).toHaveAttribute("href", "panel/#tab=cuidados");
+  await expect(page.locator(".hero-mosaic .hero-tile svg")).toHaveCount(3);
+  await expect(page.locator(".hero-mosaic img")).toHaveCount(0);
+  await expect(page.locator(".pillars-bar")).toHaveCount(0);
+  await expect(page.locator(".option-card")).toHaveCount(0);
+  await expect(page.locator('#header-nav a[href="#servicios"]')).toHaveCount(1);
+  await expect(page.locator("#servicios.hero-mosaic")).toHaveCount(1);
 
   const fontLoaded = await page.evaluate(async () => {
     await document.fonts.ready;

@@ -57,7 +57,7 @@
         <div id="freshness" class="banner freshness-inline" role="status">Cargando fechas de los datos…</div>
       </div>
 
-      <div class="landing-hero__visual" aria-label="Escenas de CuidaM en la Sierra Noroeste de Madrid: transporte público, salud y cuidados">
+      <div class="landing-hero__visual" aria-label="Accesos a Transporte, Salud y Cuidados de CuidaM">
         <svg class="hero-waves" viewBox="0 0 640 520" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
           <path d="M128 84C212 14 374 -6 488 46C600 98 634 228 602 344C570 460 444 514 304 504C164 494 42 426 18 312C-6 198 44 154 128 84Z" fill="#00B4D8" fill-opacity="0.16"/>
           <path d="M58 398C136 334 242 356 322 406C404 456 516 474 592 396C620 368 636 440 618 492C584 532 104 536 40 492C18 466 26 424 58 398Z" fill="#FF5666" fill-opacity="0.18"/>
@@ -65,76 +65,44 @@
           <path d="M18 326C136 278 260 356 382 328C478 306 544 252 640 278" stroke="#FF5666" stroke-width="3.5" stroke-opacity="0.42" stroke-linecap="round" stroke-dasharray="10 10"/>
         </svg>
 
-        <div class="hero-mosaic">
+        <div id="servicios" class="hero-mosaic">
           <a class="hero-tile hero-tile--transporte" href="panel/#tab=transporte">
-            <img src="images/hero-transporte.jpg" width="960" height="720" alt="Pareja mayor caminando junto a un autobús interurbano verde y blanco en una parada de la Sierra Noroeste de Madrid" decoding="async">
-            <span class="hero-tile__overlay">
+            <span class="hero-tile__icon hero-tile__icon--cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2M16 18v2M7 7h4M13 7h4"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>
+            </span>
+            <span class="hero-tile__body">
               <span class="hero-tile__badge hero-tile__badge--cyan">Transporte</span>
               <strong>Ida y vuelta al hospital</strong>
-              <span>Horarios CRTM y festivos reales</span>
+              <span class="hero-tile__desc">Horarios CRTM y festivos reales</span>
+              <span class="hero-tile__cta">Calcular mi trayecto <span class="hero-tile__cta-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
 
           <a class="hero-tile hero-tile--salud" href="panel/#tab=salud">
-            <img src="images/hero-salud.jpg" width="840" height="630" alt="Médica conversando con un paciente mayor y su hija en un hospital público luminoso" decoding="async">
-            <span class="hero-tile__overlay">
+            <span class="hero-tile__icon hero-tile__icon--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.5S4.5 16 4.5 9.5A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 6.5-7.5 11-7.5 11Z"/><path d="M12 11v4M10 13h4"/></svg>
+            </span>
+            <span class="hero-tile__body">
               <span class="hero-tile__badge hero-tile__badge--coral">Salud</span>
               <strong>Compara la espera</strong>
-              <span>Demoras oficiales SERMAS</span>
+              <span class="hero-tile__desc">Demoras oficiales SERMAS</span>
+              <span class="hero-tile__cta">Comparar hospitales <span class="hero-tile__cta-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
 
           <a class="hero-tile hero-tile--cuidados" href="panel/#tab=cuidados">
-            <img src="images/hero-cuidados.jpg" width="840" height="630" alt="Familiar organizando la semana con una mujer mayor en casa junto a una ventana luminosa de Madrid" decoding="async">
-            <span class="hero-tile__overlay">
+            <span class="hero-tile__icon hero-tile__icon--mixed" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+            </span>
+            <span class="hero-tile__body">
               <span class="hero-tile__badge hero-tile__badge--cyan">Cuidados</span>
               <strong>Apoyo y dependencia</strong>
-              <span>Trámites y centros cercanos</span>
+              <span class="hero-tile__desc">Trámites y centros cercanos</span>
+              <span class="hero-tile__cta">Qué hacer esta semana <span class="hero-tile__cta-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="pillars-bar" aria-label="Pilares de CuidaM">
-    <div class="pillars-bar__inner">
-      <a class="pillar-item" href="panel/#tab=transporte">
-        <span class="pillar-icon pillar-icon--cyan" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3M8 7h8"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
-        </span>
-        <span class="pillar-text">
-          <strong>Transporte</strong>
-          <span>Ida y vuelta accesible</span>
-        </span>
-      </a>
-      <a class="pillar-item" href="panel/#tab=salud">
-        <span class="pillar-icon pillar-icon--coral" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.5S4.5 16 4.5 9.5A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 6.5-7.5 11-7.5 11Z"/><path d="M12 11v4M10 13h4"/></svg>
-        </span>
-        <span class="pillar-text">
-          <strong>Salud</strong>
-          <span>Espera y citas médicas</span>
-        </span>
-      </a>
-      <a class="pillar-item" href="panel/#tab=cuidados">
-        <span class="pillar-icon pillar-icon--cyan" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
-        </span>
-        <span class="pillar-text">
-          <strong>Cuidados</strong>
-          <span>Apoyo a domicilio y guías</span>
-        </span>
-      </a>
-      <a class="pillar-item" href="#servicios">
-        <span class="pillar-icon pillar-icon--coral" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        </span>
-        <span class="pillar-text">
-          <strong>Red Madrid</strong>
-          <span>Sierra Noroeste y hospitales</span>
-        </span>
-      </a>
     </div>
   </section>
 
@@ -162,45 +130,6 @@
           <p>Envía el enlace o el resumen por WhatsApp a familiares o cuidadores, o guárdalo para llevarlo a mano el día de la consulta.</p>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <section id="servicios" class="landing-section landing-section--tint" aria-labelledby="services-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="eyebrow">Servicios</p>
-        <h2 id="services-title">¿Qué necesitas resolver hoy?</h2>
-        <p class="section-intro">Accede directamente a cada herramienta dentro del panel de CuidaM.</p>
-      </div>
-      <div class="option-grid">
-        <a class="option-card option-card--transporte" href="panel/#tab=transporte">
-          <span class="option-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2M16 18v2M7 7h4M13 7h4"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>
-          </span>
-          <span class="option-kicker">Transporte</span>
-          <span class="option-title">¿Puedo llegar y volver?</span>
-          <span class="option-desc">Comprueba si llegas a tu cita en transporte público y si puedes volver el mismo día, con margen y alternativas.</span>
-          <span class="option-cta">Calcular mi trayecto <span class="option-cta-arrow" aria-hidden="true">→</span></span>
-        </a>
-        <a class="option-card option-card--salud" href="panel/#tab=salud">
-          <span class="option-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.5S4.5 16 4.5 9.5A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 6.5-7.5 11-7.5 11Z"/><path d="M12 11v4M10 13h4"/></svg>
-          </span>
-          <span class="option-kicker">Salud</span>
-          <span class="option-title">Compara la espera</span>
-          <span class="option-desc">Consulta la demora media publicada para tu especialidad y elige hospital según espera y tiempo de viaje.</span>
-          <span class="option-cta">Comparar hospitales <span class="option-cta-arrow" aria-hidden="true">→</span></span>
-        </a>
-        <a class="option-card option-card--cuidados" href="panel/#tab=cuidados">
-          <span class="option-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
-          </span>
-          <span class="option-kicker">Cuidados</span>
-          <span class="option-title">Organiza los cuidados</span>
-          <span class="option-desc">Mira los pasos de dependencia, listas oficiales y centros cercanos según tu situación y municipio.</span>
-          <span class="option-cta">Qué hacer esta semana <span class="option-cta-arrow" aria-hidden="true">→</span></span>
-        </a>
-      </div>
     </div>
   </section>
 

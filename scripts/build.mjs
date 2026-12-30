@@ -33,7 +33,7 @@ const cacheVersion = String(manifest.version).replace(/[^a-zA-Z0-9._-]/g, "-");
 const shellFiles = ["index.html", "panel/index.html", "landing.js", "app.js", "brand-logo.js", "styles.css", "sw.js", "src/calc.mjs", "src/share.mjs",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg",
-  "images/hero-transporte.jpg", "images/hero-salud.jpg", "images/hero-cuidados.jpg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
+  "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
 const hash = createHash("sha256");
 for (const f of shellFiles) { hash.update(f); hash.update(await readFile(path.join(out, f))); }
 const buildId = hash.digest("hex").slice(0, 8);
@@ -66,7 +66,7 @@ await rewrite("app.js", [
 ]);
 
 const swPath = path.join(out, "sw.js");
-const shellPaths = ["index.html", "panel/index.html", `landing.js${V}`, `app.js${V}`, `brand-logo.js${V}`, `styles.css${V}`, `src/calc.mjs${V}`, `src/share.mjs${V}`, `manifest.webmanifest${V}`, "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg", "images/hero-transporte.jpg", "images/hero-salud.jpg", "images/hero-cuidados.jpg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
+const shellPaths = ["index.html", "panel/index.html", `landing.js${V}`, `app.js${V}`, `brand-logo.js${V}`, `styles.css${V}`, `src/calc.mjs${V}`, `src/share.mjs${V}`, `manifest.webmanifest${V}`, "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
 let sw = await readFile(swPath, "utf8");
 sw = sw.replaceAll("__BUILD_VERSION__", `${cacheVersion}-${buildId}`);
 sw = sw.replace(/const SHELL_PATHS = \[[^\]]*\];/, `const SHELL_PATHS = ${JSON.stringify(shellPaths)};`);
