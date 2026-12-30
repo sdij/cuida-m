@@ -37,12 +37,19 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(css, /--color-navy:\s*#112233/i);
   assert.match(css, /--color-white:\s*#FFFFFF/i);
   assert.match(css, /--color-bg:\s*#FFFFFF/i);
+  assert.match(css, /\.brand-img\{[^}]*height:3\.5rem/);
+  assert.doesNotMatch(css, /\.pricing-grid|\.pricing-card|\.check-list|\.back-home|\.freshness-inline/);
   assert.match(css, /fonts\/nunito-latin\.woff2/);
   assert.match(css, /fonts\/nunito-latin-ext\.woff2/);
   assert.match(html, /Muévete y cuídate sin barreras en Madrid/);
   assert.match(html, /La app que une transporte accesible, salud y cuidados a domicilio para ti y los tuyos\./);
   assert.match(html, /Descubre CuidaM/);
-  assert.match(html, /Abrir panel/);
+  assert.doesNotMatch(html, /Abrir panel/);
+  assert.doesNotMatch(html, /id="freshness"/);
+  assert.doesNotMatch(html, /id="sources"/);
+  assert.match(html, /Uso gratuito y transparente/);
+  assert.match(html, /Sin registro ni almacenamiento de datos personales\./);
+  assert.doesNotMatch(html, /siempre en la beta|Acceso ciudadano|Servicios externos|pricing-card|check-list/);
   assert.doesNotMatch(html, /id="header-access"/);
   assert.match(html, /<brand-logo variant="horizontal"/);
   assert.match(html, /<brand-logo variant="dark"/);
@@ -53,7 +60,10 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
     assert.ok(html.includes(navLabel), `falta el enlace ${navLabel}`);
   }
   assert.match(panelHtml, /id="app-view"/);
-  assert.match(panelHtml, /id="back-home"/);
+  assert.doesNotMatch(panelHtml, /id="back-home"/);
+  assert.match(panelHtml, /← Inicio/);
+  assert.match(panelHtml, /id="freshness"/);
+  assert.match(panelHtml, /id="sources"/);
   assert.match(panelHtml, /id="t-dur"[^>]*max="720"/);
   const manifest = JSON.parse(await readFile(path.join(out, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.short_name, "CuidaM");

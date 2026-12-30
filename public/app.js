@@ -288,21 +288,12 @@ tabs.forEach((tab) => {
 });
 selectTab(tabs[0]);
 
-const landingView = $("landing-view");
 const appView = $("app-view");
-
-function moveFreshness(slotId) {
-  const slot = $(slotId);
-  const freshness = $("freshness");
-  if (slot && freshness && freshness.parentElement !== slot) slot.appendChild(freshness);
-}
 
 function openApp(tabName = currentTab(), { focus = true } = {}) {
   const tab = tabs.find((item) => item.dataset.tab === tabName) ?? tabs[0];
   if (!tab) return;
-  if (landingView) landingView.hidden = true;
   if (appView) appView.hidden = false;
-  moveFreshness("app-freshness-slot");
   selectTab(tab);
   if (focus) {
     appView?.querySelector(".app-toolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -310,19 +301,6 @@ function openApp(tabName = currentTab(), { focus = true } = {}) {
   } else {
     appView?.scrollIntoView({ block: "start" });
   }
-}
-
-function showLanding({ clearHash = true, focus = true } = {}) {
-  if (!landingView) {
-    location.href = BASE || "./";
-    return;
-  }
-  if (appView) appView.hidden = true;
-  if (landingView) landingView.hidden = false;
-  moveFreshness("landing-freshness-slot");
-  if (clearHash) history.replaceState(null, "", location.pathname + location.search);
-  window.scrollTo({ top: 0, behavior: "auto" });
-  if (focus) $("landing-title")?.focus({ preventScroll: true });
 }
 
 document.querySelectorAll("[data-goto-tab]").forEach((link) => {
@@ -336,12 +314,6 @@ document.querySelectorAll("[data-goto-tab]").forEach((link) => {
 });
 document.querySelectorAll("[data-open-tab]").forEach((card) => {
   card.addEventListener("click", () => openApp(card.dataset.openTab));
-});
-$("back-home")?.addEventListener("click", () => showLanding());
-$("header-cta")?.addEventListener("click", (event) => {
-  event.preventDefault();
-  if (appView && !appView.hidden) showLanding({ clearHash: true, focus: false });
-  $("opciones")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 $("t-go").addEventListener("click", () => {

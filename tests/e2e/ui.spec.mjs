@@ -11,7 +11,7 @@ async function openLanding(page, path = "/") {
     });
   });
   await page.goto(path);
-  await expect(page.locator("#freshness")).toContainText(/Datos|No se pudieron cargar/);
+  await expect(page.locator("#landing-title")).toBeVisible();
 }
 
 async function openApp(page, path = "/panel/", tab = "transporte") {
@@ -163,6 +163,17 @@ test("el landing CuidaM muestra identidad, mosaico hero con iconos y abre /panel
     "La app que une transporte accesible, salud y cuidados a domicilio para ti y los tuyos.",
   );
   await expect(page.locator("#hero-cta")).toHaveText("Descubre CuidaM");
+  await expect(page.locator('.hero-cta-row a[href="panel/"]')).toHaveCount(0);
+  await expect(page.locator(".hero-cta-row")).not.toContainText("Abrir panel");
+  await expect(page.locator("#freshness")).toHaveCount(0);
+  await expect(page.locator("#sources")).toHaveCount(0);
+  await expect(page.locator("#pricing-title")).toHaveText("Uso gratuito y transparente");
+  await expect(page.locator("#tarifas .section-intro")).toContainText(
+    "Sin registro ni almacenamiento de datos personales.",
+  );
+  await expect(page.locator("#tarifas .pricing-card")).toHaveCount(0);
+  await expect(page.locator("#tarifas")).not.toContainText("Acceso ciudadano");
+  await expect(page.locator("#tarifas")).not.toContainText("Servicios externos");
   for (const label of ["Cómo funciona", "Servicios", "Tarifas", "Para cuidadores", "Contacto"]) {
     await expect(page.locator("#header-nav")).toContainText(label);
   }
@@ -186,10 +197,13 @@ test("el landing CuidaM muestra identidad, mosaico hero con iconos y abre /panel
   });
   expect(fontLoaded).toBe(true);
 
-  await page.click('.hero-cta-row a[href="panel/"]');
+  await page.click('.site-footer a[href="panel/"]');
   await expect(page).toHaveURL(/\/panel\/$/);
   await expect(page.locator("#app-view")).toBeVisible();
+  await expect(page.locator("#back-home")).toHaveCount(0);
+  await expect(page.locator('.header-actions a[href="../"]')).toContainText("← Inicio");
   await expect(page.locator("#freshness")).toContainText("Datos:");
+  await expect(page.locator("#sources")).toContainText("Fuentes:");
   expect(errors).toEqual([]);
 });
 
@@ -225,9 +239,10 @@ test("en móvil el menú hamburguesa se despliega, mantiene el logo y no desbord
   await page.keyboard.press("Escape");
   await expect(page.locator("#header-nav")).toBeHidden();
 
-  await page.click('.hero-cta-row a[href="panel/"]');
+  await page.click('.site-footer a[href="panel/"]');
   await expect(page).toHaveURL(/\/panel\/$/);
   await expect(page.locator("#app-view")).toBeVisible();
+  await expect(page.locator("#back-home")).toHaveCount(0);
   overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });

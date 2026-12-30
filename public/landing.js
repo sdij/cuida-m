@@ -1,7 +1,6 @@
 import "./brand-logo.js";
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Redirección compatible de enlaces compartidos heredados (#tab=..., #torig=..., etc.) hacia el panel.
 const LEGACY_HASH_KEYS = ["tab", "torig", "tdest", "tday", "tseason", "tdate", "tmanual", "ttime", "tdur", "tmargin", "sorig", "scase", "spref", "sdate", "sday", "smanual", "corig", "cphase", "cgrade", "cpref", "calone"];
@@ -53,41 +52,5 @@ function initMobileNav() {
   if (mq.addEventListener) mq.addEventListener("change", onChange);
 }
 initMobileNav();
-
-// Carga de frescura de datos desde manifest.json (sin bloquear la experiencia visual).
-const LAYER_LABELS = { transporte: "Transporte", salud: "Salud", cuidados: "Cuidados", "cam-festivos": "Festivos" };
-async function loadFreshness() {
-  const freshness = $("freshness");
-  const sources = $("sources");
-  if (!freshness) return;
-  try {
-    const res = await fetch("data/current/manifest.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const m = await res.json();
-    const L = m?.layers ?? {};
-    const D = m?.datasets ?? {};
-    const stale = [
-      ...Object.entries(L),
-      ...Object.entries(D),
-    ].filter(([, v]) => v?.stale).map(([k, v]) => `${LAYER_LABELS[k] ?? k}${v.staleReason ? ` (${v.staleReason})` : ""}`);
-
-    let html = `Datos actualizados: Transporte ${esc(L.transporte?.checkedOn ?? "sin fecha")} · Salud ${esc(L.salud?.cut ?? "sin fecha")} · Cuidados ${esc(L.cuidados?.cut ?? "sin fecha")} · Festivos ${esc(D["cam-festivos"]?.checkedOn ?? "sin fecha")}`;
-    if (stale.length) {
-      html += `<br><strong>Actualización pendiente:</strong> ${esc(stale.join("; "))}. Se muestra la última versión verificada.`;
-    }
-    freshness.innerHTML = html;
-    freshness.classList.toggle("warn", stale.length > 0);
-    if (sources) {
-      sources.textContent = `Fuentes: ${L.transporte?.source ?? "?"}; ${L.salud?.source ?? "?"}; ${L.cuidados?.source ?? "?"}; festivos: ${D["cam-festivos"]?.source ?? "?"}. Versión de datos ${m.version}.`;
-    }
-  } catch (e) {
-    const detail = e?.message ? ` (${esc(e.message)})` : "";
-    freshness.innerHTML = `No se pudieron cargar las fechas de los datos${detail}. <button type="button" id="retry-load">Reintentar</button>`;
-    freshness.classList.add("warn");
-    const retry = $("retry-load");
-    if (retry) retry.addEventListener("click", () => { retry.disabled = true; void loadFreshness(); });
-  }
-}
-void loadFreshness();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
