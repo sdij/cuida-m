@@ -1,9 +1,11 @@
 // Lógica pura y ejecutable del pipeline de actualización, sin depender de la CLI.
 import { createHash } from "node:crypto";
-import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { applyTransportCuration, readTransportCuration } from "./transport-curation.mjs";
 
 export const VALID_LAYERS = ["transporte", "salud", "cuidados"];
 const MANIFEST_META_KEYS = ["dataDate", "cut", "checkedOn", "source"];
@@ -160,6 +162,7 @@ export async function runUpdate({
     quarantined: false,
     normative: false,
     recovered,
+    curation: [],
     outcome: null,
   };
   const changedSourceIds = new Set();
@@ -251,55 +254,84 @@ export async function runUpdate({
     if (report.normative) {
       quarantineReason = "Candidato normativo en cuarentena: cuantías/copagos/plazos/derechos requieren revisión humana.";
     } else {
-      const validator = validatorPath ?? path.join(root, "scripts/validate.mjs");
-      const v = spawnSync(process.execPath, [validator, candidateDir], { encoding: "utf8" });
-      if (v.status !== 0) {
-        quarantineReason = `Candidato rechazado por validación: ${(v.stderr || v.stdout).slice(0, 500)}`;
-      } else {
-        const fileName = `${layer}.json`;
-        const candidateLayerPath = path.join(candidateDir, fileName);
-        const currentLayerPath = path.join(root, "data/current", fileName);
-        const candidateLayer = await readJson(candidateLayerPath);
-        const currentLayer = await readJson(currentLayerPath);
-        const policy = config.candidatePolicies?.[layer] ?? null;
-        if (policy) {
-          const disallowed = findDisallowedCandidateChanges(candidateLayer, currentLayer, policy);
-          if (disallowed.length) {
-            quarantineReason = `Candidato con cambios no promocionables en ${layer}: ${disallowed.join(", ")}. Requiere revisión humana.`;
+      let validationDir = candidateDir;
+      let tempCandidateDir = null;
+      try {
+        if (layer === "transporte") {
+          let curation = { lineTokenExclusions: [] };
+          try {
+            curation = await readTransportCuration(root);
+          } catch (e) {
+            quarantineReason = `Curaduría de transporte inválida: ${e.message}`;
+          }
+          if (!quarantineReason && curation.lineTokenExclusions.length) {
+            const raw = await readJson(path.join(candidateDir, `${layer}.json`)).catch(() => null);
+            if (raw) {
+              const { transporte: curated, applied } = applyTransportCuration(raw, curation);
+              if (applied.length) {
+                tempCandidateDir = await mkdtemp(path.join(tmpdir(), "puedo-candidato-"));
+                await cp(candidateDir, tempCandidateDir, { recursive: true });
+                await writeFile(path.join(tempCandidateDir, `${layer}.json`), JSON.stringify(curated, null, 2));
+                validationDir = tempCandidateDir;
+                report.curation = applied;
+              }
+            }
           }
         }
         if (!quarantineReason) {
-          promotionPrepared = true;
-          if (dryRun) {
-            report.wouldPromote = true;
+          const validator = validatorPath ?? path.join(root, "scripts/validate.mjs");
+          const v = spawnSync(process.execPath, [validator, validationDir], { encoding: "utf8" });
+          if (v.status !== 0) {
+            quarantineReason = `Candidato rechazado por validación: ${(v.stderr || v.stdout).slice(0, 500)}`;
           } else {
-            const backup = path.join(root, "data/versions", `backup-${now.slice(0, 10)}-${layer}`);
-            const tmp = path.join(root, "data/.current.tmp");
-            const fresh = path.join(root, "data/current.new");
-            const old = path.join(root, "data/current.old");
-            const nextManifest = buildPromotedManifest(currentManifest, layer, candidateLayer.meta, now);
-            await rm(backup, { recursive: true, force: true });
-            await mkdir(backup, { recursive: true });
-            await cp(currentDir, backup, { recursive: true });
-            await rm(tmp, { recursive: true, force: true });
-            await rm(fresh, { recursive: true, force: true });
-            await rm(old, { recursive: true, force: true });
-            await cp(currentDir, tmp, { recursive: true });
-            await cp(path.join(candidateDir, fileName), path.join(tmp, fileName));
-            await writeFile(path.join(tmp, "manifest.json"), JSON.stringify(nextManifest, null, 2));
-            await rename(currentDir, old);
-            try {
-              await rename(tmp, fresh);
-              await rename(fresh, currentDir);
-            } catch (error) {
-              if (!existsSync(currentDir) && existsSync(old)) await rename(old, currentDir);
-              throw error;
+            const fileName = `${layer}.json`;
+            const candidateLayerPath = path.join(validationDir, fileName);
+            const currentLayerPath = path.join(root, "data/current", fileName);
+            const candidateLayer = await readJson(candidateLayerPath);
+            const currentLayer = await readJson(currentLayerPath);
+            const policy = config.candidatePolicies?.[layer] ?? null;
+            if (policy) {
+              const disallowed = findDisallowedCandidateChanges(candidateLayer, currentLayer, policy);
+              if (disallowed.length) {
+                quarantineReason = `Candidato con cambios no promocionables en ${layer}: ${disallowed.join(", ")}. Requiere revisión humana.`;
+              }
             }
-            await rm(old, { recursive: true, force: true });
-            manifest = await readJson(manifestPath);
-            report.promoted = true;
+            if (!quarantineReason) {
+              promotionPrepared = true;
+              if (dryRun) {
+                report.wouldPromote = true;
+              } else {
+                const backup = path.join(root, "data/versions", `backup-${now.slice(0, 10)}-${layer}`);
+                const tmp = path.join(root, "data/.current.tmp");
+                const fresh = path.join(root, "data/current.new");
+                const old = path.join(root, "data/current.old");
+                const nextManifest = buildPromotedManifest(currentManifest, layer, candidateLayer.meta, now);
+                await rm(backup, { recursive: true, force: true });
+                await mkdir(backup, { recursive: true });
+                await cp(currentDir, backup, { recursive: true });
+                await rm(tmp, { recursive: true, force: true });
+                await rm(fresh, { recursive: true, force: true });
+                await rm(old, { recursive: true, force: true });
+                await cp(currentDir, tmp, { recursive: true });
+                await cp(path.join(validationDir, fileName), path.join(tmp, fileName));
+                await writeFile(path.join(tmp, "manifest.json"), JSON.stringify(nextManifest, null, 2));
+                await rename(currentDir, old);
+                try {
+                  await rename(tmp, fresh);
+                  await rename(fresh, currentDir);
+                } catch (error) {
+                  if (!existsSync(currentDir) && existsSync(old)) await rename(old, currentDir);
+                  throw error;
+                }
+                await rm(old, { recursive: true, force: true });
+                manifest = await readJson(manifestPath);
+                report.promoted = true;
+              }
+            }
           }
         }
+      } finally {
+        if (tempCandidateDir) await rm(tempCandidateDir, { recursive: true, force: true });
       }
     }
   }

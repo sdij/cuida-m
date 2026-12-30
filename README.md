@@ -222,8 +222,12 @@ SW (`BUILD_VERSION = <versiónDatos>-<buildId>`). En `dist/` queda
 Para promover un candidato extraído a mano en local:
 `node scripts/update.mjs transporte --candidate candidatos/transporte`
 (valida esquema/rangos, aplica la política de la capa y guarda copia previa).
-Usa `--dry-run` para comprobar sin escribir nada. En GitHub, lo mismo con el
-workflow manual «Actualizar datos abiertos» y el campo `candidate_dir`.
+En Transporte, las exclusiones manuales de tokens declaradas en
+`config/transport-curation.json` se aplican al candidato antes de validarlo y
+quedan registradas en `curation` del informe (por ejemplo, el `23:00x`
+condicional de `681H2`). Usa `--dry-run` para comprobar sin escribir nada. En
+GitHub, lo mismo con el workflow manual «Actualizar datos abiertos» y el campo
+`candidate_dir`.
 
 Para comprobar las tres capas en local y guardar un informe por capa:
 `node scripts/update.mjs todas --report-dir informes` (con `--candidate-root

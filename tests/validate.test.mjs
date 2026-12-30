@@ -96,6 +96,14 @@ test("validate exige tablas de frecuencia bien definidas y referenciadas", async
   ]);
 });
 
+test("validate rechaza tokens excluidos por curaduría en tablas de líneas", async () => {
+  await assertRejected("transporte", [
+    ["681H2 23:00x condicional", (t) => {
+      t.schedules.lines["681H2"].laborable["oct-jun"] += " 23:00x";
+    }, /681H2\.laborable\.oct-jun: token 23:00x excluido por curaduría/],
+  ]);
+});
+
 test("validate exige desglose de tiempos y extras usables desde el hospital", async () => {
   await assertRejected("transporte", [
     ["accessMin obligatorio con frecuencia", (t) => {

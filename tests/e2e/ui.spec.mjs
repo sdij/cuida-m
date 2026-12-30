@@ -123,7 +123,7 @@ test("Torrejón muestra frecuencia, variantes y conexión de la 224", async ({ p
   await expect(detail).toBeVisible();
   await expect(detail.locator("summary")).toContainText("Detalle de la 224");
   await detail.locator("summary").click();
-  await expect(detail).toContainText("Ida: 224 salida ≈8:52 (espera máx. 10 min) → hospital ≈9:37.");
+  await expect(detail).toContainText("Ida: 224 salida ≈9:00 (espera máx. 8 min) → hospital ≈9:45.");
   await expect(detail).toContainText("Vuelta: 224 salida 11:15 (espera 10 min) → Av. América ≈12:00 → intercambiador ≈12:14.");
   await expect(detail).toContainText("Frecuencia máxima: 20 min.");
   await expect(detail).toContainText("Sólo hasta La Zarzuela");

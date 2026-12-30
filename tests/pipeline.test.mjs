@@ -463,6 +463,26 @@ test("dos promociones el mismo día numeran la versión y al día siguiente rein
   assert.equal(manifest.version, "2026-12-23");
 });
 
+test("Transporte aplica la curaduría manual al candidato antes de validar y promover", async () => {
+  const rootDir = await makeRoot();
+  await writeFile(path.join(rootDir, "data/state.json"), JSON.stringify(await fullBaselineState("transporte", "v1"), null, 2));
+  const candidate = await makeCandidate("transporte", (t) => {
+    for (const season of ["oct-jun", "jul-sep", "agosto"])
+      t.schedules.lines["681H2"].laborable[season] += " 23:00x";
+  });
+  const report = await runUpdate({
+    root: rootDir, layer: "transporte", candidateDir: candidate,
+    fetchImpl: fakeFetch("v1"), validatorPath, now: "2026-12-22T00:00:00.000Z",
+  });
+  assert.equal(report.outcome, "promoted");
+  assert.equal(report.promoted, true);
+  assert.equal(report.curation.length, 3);
+  assert.ok(report.curation.every((c) => c.line === "681H2" && c.token === "23:00x"));
+  const transporte = JSON.parse(await readFile(path.join(rootDir, "data/current/transporte.json"), "utf8"));
+  for (const season of ["oct-jun", "jul-sep", "agosto"])
+    assert.doesNotMatch(transporte.schedules.lines["681H2"].laborable[season], /23:00x/);
+});
+
 test("recupera data/current desde current.old si una promoción murió a medias", async () => {
   const rootDir = await makeRoot();
   await writeFile(path.join(rootDir, "data/state.json"), JSON.stringify(await baselineState("salud", "v1"), null, 2));

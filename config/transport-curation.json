@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "licenseNotes": "Reglas manuales de curaduría para horarios de transporte. El pipeline las aplica a los candidatos antes de validar y promover; la validación rechaza cualquier dato publicado que las incumpla.",
+  "lineTokenExclusions": [
+    {
+      "line": "681H2",
+      "token": "23:00x",
+      "reason": "Sólo viernes laborables y vísperas de festivo; se omite de la tabla laborable general para no ofrecerlo como salida verificada de lunes a jueves."
+    }
+  ]
+}

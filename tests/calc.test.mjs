@@ -742,12 +742,12 @@ test("Torrejón calcula la conexión conservadora de la 224 y muestra su detalle
   assert.equal(r.scheduleConfidence, "parcial");
   assert.equal(r.verdict, "llegas-y-vuelves");
   assert.equal(r.recommended.line, "682");
-  assert.equal(r.recommended.dep, "7:30");
-  assert.equal(r.recommended.arr, "9:37");
+  assert.equal(r.recommended.dep, "7:40");
+  assert.equal(r.recommended.arr, "9:45");
   assert.deepEqual(r.onwardOutbound, {
-    gateway: "moncloa", gatewayArr: parseTime("8:28"), readyAt: parseTime("8:42"),
-    departure: parseTime("8:52"), latestDeparture: parseTime("8:52"), waitMaxMin: 10,
-    hospitalArr: parseTime("9:37"), exact: false, table: "224H1", line: "224", accessMin: 14, busRideMin: 45,
+    gateway: "moncloa", gatewayArr: parseTime("8:38"), readyAt: parseTime("8:52"),
+    departure: parseTime("9:00"), latestDeparture: parseTime("9:00"), waitMaxMin: 8,
+    hospitalArr: parseTime("9:45"), exact: false, table: "224H1", line: "224", accessMin: 14, busRideMin: 45,
   });
   assert.equal(r.firstReturn.line, "682");
   assert.equal(r.firstReturn.dep, "12:40");
@@ -818,6 +818,15 @@ test("las tablas de líneas ajenas a la conexión 224 conservan sus salidas con 
   assert.equal(r.recommended.line, "682");
   assert.equal(r.recommended.dep, "7:40");
   assert.equal(r.recommended.arr, "8:38");
+});
+
+test("681H2 no usa la salida 23:00x limitada a viernes y vísperas de festivo", () => {
+  for (const date of ["2026-12-07", "2026-12-04"]) {
+    const r = planTransport(data, { origin: "alpedrete", destination: "moncloa", date,
+      dayType: "laborable", arriveBy: "23:59", durationMin: 5, marginMin: 0 });
+    assert.equal(r.recommended.line, "681");
+    assert.equal(r.recommended.dep, "21:45");
+  }
 });
 
 test("nextFrequencyDeparture excluye x/cx y extras no usables desde el hospital", () => {

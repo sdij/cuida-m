@@ -55,6 +55,19 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   manteniendo Torrejón como trayecto parcial. La 224 no es un corredor de los
   10 orígenes de la beta: sigue siendo un tramo posterior estimado, pero su
   frecuencia ya está verificada y documentada.
+- Sufijos `x` en tablas de líneas (revisado el 30-12-2026 contra los PDF): en
+  `682H1`/`682H2` significan «Exprés, sin parada en Collado Villalba» y se
+  conservan como salidas válidas para Guadarrama/Moncloa (incluida la conexión
+  de Torrejón); en `681H1` el `23:15x` «Continúa a Guadarrama» y sigue pasando
+  por Alpedrete; en `655H2` el `x` indica descenso en la calle de la Princesa
+  (esa tabla no la usa ningún corredor actual). En `681H2` el `23:00x` es «Sólo
+  viernes laborables y vísperas de festivo» y se omite de la tabla laborable
+  general para no ofrecerlo como verificado en lunes-jueves. Esa exclusión vive
+  en `config/transport-curation.json > lineTokenExclusions`: el pipeline la
+  aplica al candidato de Transporte antes de validar y promover (el detalle
+  queda en `curation` del informe) y `scripts/validate.mjs` rechaza los datos
+  que aún la incumplan, de modo que una actualización que arrastre el token
+  desde una copia antigua no lo reintroduce en `data/current`.
 - Cartel 224 con doble reedición (revisado el 23-12-2026): el CDN de CRTM
   sirve de forma alternante el cartel del 2-ago (`8224H1` `dffa261a…`,
   270955 B; `8224H2` `b66ee983…`, 406309 B, «vigente desde el 03/08/26») y el

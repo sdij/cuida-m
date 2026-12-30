@@ -76,9 +76,8 @@ const safeParse = (token) => {
   if (typeof token !== "string" || !token.trim() || token.trim() === "-") return null;
   try { return parseTime(token); } catch { return null; }
 };
-const clockList = (raw, { excludeX = false } = {}) => typeof raw === "string"
+const clockList = (raw) => typeof raw === "string"
   ? raw.split(/[\s,;]+/).filter(Boolean)
-    .filter((token) => !(excludeX && /x$/i.test(token.trim())))
     .map(safeParse).filter((v) => v !== null).sort((a, b) => a - b)
   : [];
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -304,11 +303,11 @@ function arrayTableTimes(t, table, dayType, season) {
   if (!Array.isArray(rows)) return [];
   return rows.map((r) => (typeof r === "number" ? r : r?.dep)).filter(Number.isFinite).sort((a, b) => a - b);
 }
-function lineTableTimes(t, table, dayType, season, { excludeX = false } = {}) {
+function lineTableTimes(t, table, dayType, season) {
   const tbl = t.schedules?.lines?.[table];
   if (!isObj(tbl)) return null;
   const raw = dayType === "laborable" ? tbl.laborable?.[season] : tbl[dayType];
-  return clockList(raw, { excludeX });
+  return clockList(raw);
 }
 function entryDepartures(t, corridor, entry, { direction, destination, dayType, season, tpl, onward, gatewayDest }) {
   if (entry.matrix) {
@@ -345,9 +344,7 @@ function entryDepartures(t, corridor, entry, { direction, destination, dayType, 
     return out.sort((a, b) => a.dep - b.dep);
   }
   const times = arrayTableTimes(t, entry.table, dayType, season)
-    ?? lineTableTimes(t, entry.table, dayType, season, {
-      excludeX: Boolean(onward?.frequencyTables?.outbound),
-    });
+    ?? lineTableTimes(t, entry.table, dayType, season);
   if (times === null) return [];
   const ride = corridorRideMin(corridor);
   const offset = direction === "return" ? (corridor.returnOffset?.[destination] ?? 0) : 0;

@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectHolidayScopes, validateFestivos, validateFestivosCoverage } from "./lib/datasets/festivos.mjs";
+import { findExcludedLineTokens, readTransportCuration } from "./lib/transport-curation.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, "data/current");
@@ -19,6 +20,12 @@ try {
   if (Number.isInteger(coverage?.salud?.cases)) EXPECTED.cases = coverage.salud.cases;
   if (Number.isInteger(coverage?.salud?.hospitals)) EXPECTED.hospitals = coverage.salud.hospitals;
 } catch { /* sin configuración: se usan los valores por defecto */ }
+let curation = { lineTokenExclusions: [] };
+try {
+  curation = await readTransportCuration(root);
+} catch (e) {
+  errors.push(`config/transport-curation.json: ${e.message}`);
+}
 const manifest = await read("manifest.json").catch((e) => { errors.push(`manifest: ${e.message}`); return null; });
 const t = await read("transporte.json").catch((e) => { errors.push(`transporte: ${e.message}`); return null; });
 const s = await read("salud.json").catch((e) => { errors.push(`salud: ${e.message}`); return null; });
@@ -312,6 +319,8 @@ if (t) {
       checkClockList(`transporte.schedules.lines.${line}.laborable.${season}`, days.laborable?.[season]);
     for (const day of ["sabado", "domingo"]) checkClockList(`transporte.schedules.lines.${line}.${day}`, days[day]);
   }
+  for (const v of findExcludedLineTokens(t, curation))
+    errors.push(`transporte.schedules.lines.${v.path}: token ${v.token} excluido por curaduría (${v.reason})`);
   checkFrequencyTables(t, pdfIds);
   if (!isObj(t.schedules?.matrixLines) || Object.keys(t.schedules.matrixLines).length === 0) errors.push("transporte.schedules.matrixLines: falta");
   else if (Object.keys(t.schedules.matrixLines).length !== EXPECTED.matrixTables) errors.push(`transporte.schedules.matrixLines: deben ser ${EXPECTED.matrixTables} tablas`);
