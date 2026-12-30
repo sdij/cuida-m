@@ -113,6 +113,24 @@ test("Salud comparte resultado y enlace, y el enlace reabre la pestaña Salud", 
   await expect(page).toHaveURL(/\/$/);
 });
 
+test("Torrejón muestra frecuencia, variantes y conexión de la 224", async ({ page }) => {
+  await openApp(page);
+  await page.selectOption("#t-origin", "guadarrama");
+  await page.selectOption("#t-dest", "torrejon");
+  await page.click("#t-go");
+  const out = page.locator("#t-out");
+  const detail = out.locator("#t-224-detail");
+  await expect(detail).toBeVisible();
+  await expect(detail.locator("summary")).toContainText("Detalle de la 224");
+  await detail.locator("summary").click();
+  await expect(detail).toContainText("Ida: 224 salida ≈8:52 (espera máx. 10 min) → hospital ≈9:37.");
+  await expect(detail).toContainText("Vuelta: 224 salida 11:15 (espera 10 min) → Av. América ≈12:00 → intercambiador ≈12:14.");
+  await expect(detail).toContainText("Frecuencia máxima: 20 min.");
+  await expect(detail).toContainText("Sólo hasta La Zarzuela");
+  await expect(detail).toContainText("Refuerzos sólo desde Terminal Plaza de España");
+  await expect(detail.locator('a[href="https://www.crtm.es/datos_lineas/horarios/8224H1.pdf"]')).toBeVisible();
+});
+
 test("las notas de fecha están asociadas a sus controles y las pestañas responden al teclado", async ({ page }) => {
   await openApp(page);
   await expect(page.locator("#t-date")).toHaveAttribute("aria-describedby", "t-date-note");

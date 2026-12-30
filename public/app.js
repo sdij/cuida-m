@@ -1,4 +1,4 @@
-import { planTransport, rankHealth, carePlan } from "./src/calc.mjs";
+import { planTransport, rankHealth, carePlan, fmt } from "./src/calc.mjs";
 import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -43,7 +43,8 @@ const VERDICT_CLASS = {
 };
 const verdictLabel = (v, labels) => esc(labels[v] ?? v);
 const REASON_LABELS = { "sin-corredor": "no hay corredor con horarios verificados para este trayecto",
-  "sin-servicio-dia": "no hay expediciones verificadas para ese día y temporada" };
+  "sin-servicio-dia": "no hay expediciones verificadas para ese día y temporada",
+  "sin-conexion": "no hay salida de la 224 tras llegar al intercambiador" };
 
 // --- Enlace compartible (parámetros en el hash, nunca en el servidor) ---
 function clearHash() {
@@ -278,6 +279,25 @@ $("t-go").addEventListener("click", () => {
       : { dayType: $("t-day").value, season: $("t-season").value };
     const r = planTransport(requireData("transporte", "salud"), { origin: $("t-origin").value, destination: $("t-dest").value,
       ...calendar, ...inputs });
+    let onwardDetail = "";
+    if (r.onwardOutbound || r.onwardReturn || r.frequencyDetails?.length) {
+      const parts = [];
+      if (r.onwardOutbound) {
+        const o = r.onwardOutbound;
+        parts.push(`<p>Ida: 224 salida ${o.exact ? "" : "≈"}${esc(fmt(o.departure))} (espera ${o.exact ? "" : "máx. "}${esc(o.waitMaxMin)} min) → hospital ≈${esc(fmt(o.hospitalArr))}. Llegada al intercambiador ≈${esc(fmt(o.gatewayArr))}; Metro ≈${esc(o.accessMin)} min.</p>`);
+      }
+      if (r.onwardReturn) {
+        const o = r.onwardReturn;
+        parts.push(`<p>Vuelta: 224 salida ${o.exact ? "" : "≈"}${esc(fmt(o.departure))} (espera ${o.exact ? "" : "máx. "}${esc(o.waitMaxMin)} min) → Av. América ≈${esc(fmt(o.avAmericaArr))} → intercambiador ≈${esc(fmt(o.gatewayArr))}. Paseo desde el hospital ≈${esc(r.walkMin)} min.</p>`);
+      }
+      for (const f of r.frequencyDetails ?? []) {
+        parts.push(`<p><strong>${esc(f.label)}</strong> · ${esc(f.summary)} · Frecuencia máxima: ${esc(f.maxHeadwayMin)} min.</p>`);
+        if (f.periods?.length) parts.push(`<p class="note">Periodos: ${esc(f.periods.join("; "))}.</p>`);
+        if (f.notes?.length) parts.push(`<ul>${f.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+        if (f.source?.url) parts.push(`<p class="note">Fuente: ${link(f.source.url, f.source.label)}.</p>`);
+      }
+      onwardDetail = `<details id="t-224-detail"><summary>Detalle de la 224: frecuencia, variantes y conexión estimada</summary>${parts.join("")}</details>`;
+    }
     const back = !r.firstReturn.available
       ? "Sin vuelta verificada tras la cita."
       : r.firstReturn.estimated
@@ -291,6 +311,7 @@ $("t-go").addEventListener("click", () => {
       ${r.estimateReason ? `<p class="note"><strong>Motivo:</strong> ${esc(REASON_LABELS[r.estimateReason] ?? r.estimateReason)}.</p>` : ""}
       ${r.departureWindow ? `<p><strong>Franja de salida orientativa:</strong> ${esc(shareWindowLabel(r.departureWindow))}${r.departureWindow.dayOffset === -1 ? " (el día anterior)" : ""}.</p>` : ""}
       <p><strong>Ruta:</strong> ${esc(r.route)} · ≈${esc(r.oneWayMin)} min por trayecto (${esc(r.oneWayRange[0])}-${esc(r.oneWayRange[1])}), ${esc(r.transfers)} transbordo(s). Riesgo si pierdes el autobús: ${esc(r.risk)}.</p>
+      ${onwardDetail}
       <p><strong>Llegada:</strong> ${esc(r.arrivalStop)}${r.walkMin ? ` · paseo ≈${esc(r.walkMin)} min` : ""}</p>
       <p><strong>Primera vuelta tras la cita:</strong> ${back} <strong>Última vuelta útil:</strong> ${esc(r.lastReturnText)}</p>
       <p>${esc(r.criticalText)}</p><ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>

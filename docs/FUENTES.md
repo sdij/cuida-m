@@ -43,9 +43,18 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   España y los horarios de fin de semana (reglas + horas exactas). Ambos
   declaran `maxHeadwayMin: 20`, que se usa como cota conservadora del enlace
   al Hospital de Torrejón (`onwardTravel.moncloa/plaza.torrejon` referencian
-  `224H1`/`224H2`). La 224 no es un corredor de los 10 orígenes de la beta:
-  sigue siendo un tramo posterior estimado, pero su frecuencia ya está
-  verificada y documentada.
+  `224H1`/`224H2`). El motor ya calcula la conexión de ida y vuelta con
+  `224H1`/`224H2`: usa la espera máxima en reglas, las horas exactas en
+  rejillas y excluye los sufijos `x` y los extras de Plaza de España desde el
+  hospital; esa exclusión de tokens `x` es solo para la conexión 224 y no
+  afecta a las tablas de líneas de otros trayectos (681/682/655), que
+  conservan sus salidas `x`. `onwardTravel` declara `accessMin` y `busRideMin`
+  para separar el acceso al intercambiador del trayecto en autobús. La UI
+  muestra frecuencia,
+  variantes, fuente y conexión estimada en el desplegable de la 224,
+  manteniendo Torrejón como trayecto parcial. La 224 no es un corredor de los
+  10 orígenes de la beta: sigue siendo un tramo posterior estimado, pero su
+  frecuencia ya está verificada y documentada.
 - Cartel 224 con doble reedición (revisado el 23-12-2026): el CDN de CRTM
   sirve de forma alternante el cartel del 2-ago (`8224H1` `dffa261a…`,
   270955 B; `8224H2` `b66ee983…`, 406309 B, «vigente desde el 03/08/26») y el
@@ -295,9 +304,13 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
 - `transporte.json > schedules.frequencyLines`: tablas de frecuencia con
   `sourceId` (debe existir en `pdfSources`), `maxHeadwayMin`, `periods`,
   `notes` y `days`; cada día admite `rules` (`from`/`to`/`everyMin`/
-  `everyMaxMin`), `exact` (horas con sufijos `c`/`x`/`cx`) y `extras`. Las
+  `everyMaxMin`), `exact` (horas con sufijos `c`/`x`/`cx`) y `extras`.
+  Cada extra admite `excludeFromHospital` booleano opcional para no contar
+  desde el hospital los refuerzos que solo salen de Plaza de España. Las
   entradas de `onwardTravel` pueden declarar `frequencyTables.outbound/return`
-  para elevar el `gap` al `maxHeadwayMin` de las tablas referenciadas.
+  para elevar el `gap` al `maxHeadwayMin` de las tablas referenciadas, junto
+  con `accessMin` (acceso al intercambiador) y `busRideMin` (trayecto en
+  autobús) para calcular la conexión estimada.
 - `transporte.json > directHospitalGateways`: hospital → clave de
   `gatewayTravel` con la opción directa estimada cuando no hay expedición
   verificada.

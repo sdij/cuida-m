@@ -116,6 +116,8 @@ const checkFrequencyDay = (label, day) => {
     else for (const [i, extra] of day.extras.entries()) {
       const elabel = `${label}.extras[${i}]`;
       if (!isObj(extra) || !isText(extra.label) || !isText(extra.days)) errors.push(`${elabel}: estructura inválida`);
+      if (isObj(extra) && extra.excludeFromHospital !== undefined && typeof extra.excludeFromHospital !== "boolean")
+        errors.push(`${elabel}.excludeFromHospital: debe ser booleano`);
       checkFrequencyTokenList(`${elabel}.times`, extra?.times);
     }
   }
@@ -345,9 +347,16 @@ if (t) {
   else for (const [gw, entries] of Object.entries(t.onwardTravel)) {
     if (!isObj(entries)) { errors.push(`transporte.onwardTravel.${gw}: estructura inválida`); continue; }
     for (const [hospital, v] of Object.entries(entries)) {
+      const label = `transporte.onwardTravel.${gw}.${hospital}`;
       if (!isObj(v) || !isNum(v.min, -60, 600) || !isInt(v.transfers, 0, 10) || !isNum(v.gap, 0) || !isNum(v.uncertainty, 0) || !isText(v.route))
-        errors.push(`transporte.onwardTravel.${gw}.${hospital}: estructura inválida`);
-      checkFrequencyRefs(`transporte.onwardTravel.${gw}.${hospital}.frequencyTables`, v?.frequencyTables, t);
+        errors.push(`${label}: estructura inválida`);
+      const hasFrequency = v?.frequencyTables !== undefined;
+      for (const field of ["accessMin", "busRideMin"]) {
+        if (v?.[field] !== undefined) {
+          if (!isNum(v[field], 1, 300)) errors.push(`${label}.${field}: fuera de rango`);
+        } else if (hasFrequency) errors.push(`${label}.${field}: obligatorio con frequencyTables`);
+      }
+      checkFrequencyRefs(`${label}.frequencyTables`, v?.frequencyTables, t);
     }
   }
   if (!isObj(t.cercedaHospitalTravel)) errors.push("transporte.cercedaHospitalTravel: falta");

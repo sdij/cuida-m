@@ -96,6 +96,26 @@ test("validate exige tablas de frecuencia bien definidas y referenciadas", async
   ]);
 });
 
+test("validate exige desglose de tiempos y extras usables desde el hospital", async () => {
+  await assertRejected("transporte", [
+    ["accessMin obligatorio con frecuencia", (t) => {
+      delete t.onwardTravel.moncloa.torrejon.accessMin;
+    }, /accessMin: obligatorio con frequencyTables/],
+    ["accessMin fuera de rango", (t) => {
+      t.onwardTravel.moncloa.torrejon.accessMin = 0;
+    }, /accessMin: fuera de rango/],
+    ["busRideMin obligatorio con frecuencia", (t) => {
+      delete t.onwardTravel.moncloa.torrejon.busRideMin;
+    }, /busRideMin: obligatorio con frequencyTables/],
+    ["busRideMin fuera de rango", (t) => {
+      t.onwardTravel.plaza.torrejon.busRideMin = 0;
+    }, /busRideMin: fuera de rango/],
+    ["excludeFromHospital inválido", (t) => {
+      t.schedules.frequencyLines["224H2"].days["laborable:jul-ago:lunes-viernes"].extras[0].excludeFromHospital = "sí";
+    }, /excludeFromHospital: debe ser booleano/],
+  ]);
+});
+
 test("validate rechaza datos de salud mal definidos", async () => {
   await assertRejected("salud", [
     ["demora fuera de rango", (s) => { s.waits[0].meanWaitDays = -5; }, /demora fuera de rango/],

@@ -3042,6 +3042,7 @@
               {
                 "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
                 "days": "lunes-viernes",
+                "excludeFromHospital": true,
                 "times": [
                   "15:30c",
                   "17:45c",
@@ -3133,6 +3134,7 @@
               {
                 "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
                 "days": "lunes-viernes",
+                "excludeFromHospital": true,
                 "times": [
                   "15:30c",
                   "17:45c",
@@ -3223,6 +3225,7 @@
               {
                 "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
                 "days": "lunes-viernes",
+                "excludeFromHospital": true,
                 "times": [
                   "15:30c",
                   "17:45c",
@@ -3311,6 +3314,7 @@
               {
                 "label": "Refuerzos desde Terminal Plaza de España (sólo desde allí)",
                 "days": "lunes-viernes",
+                "excludeFromHospital": true,
                 "times": [
                   "18:15c"
                 ]
@@ -3727,6 +3731,8 @@
       },
       "torrejon": {
         "min": 68,
+        "accessMin": 14,
+        "busRideMin": 45,
         "transfers": 2,
         "gap": 15,
         "uncertainty": 1,
@@ -3831,6 +3837,8 @@
       },
       "torrejon": {
         "min": 58,
+        "accessMin": 10,
+        "busRideMin": 45,
         "transfers": 2,
         "gap": 15,
         "uncertainty": 1,

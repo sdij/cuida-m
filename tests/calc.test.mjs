@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { fmt, parseTime, dur, planTransport, rankHealth, carePlan, resolveDayType, seasonForDate } from "../src/calc.mjs";
+import { fmt, parseTime, dur, planTransport, rankHealth, carePlan, resolveDayType, seasonForDate, nextFrequencyDeparture } from "../src/calc.mjs";
 
 const load = async (n) => JSON.parse(await readFile(new URL(`../data/current/${n}.json`, import.meta.url), "utf8"));
 const data = { manifest: await load("manifest"), transporte: await load("transporte"),
@@ -702,4 +702,142 @@ test("rankHealth expone día de ida, día de vuelta y veredicto conscientes de l
     assert.ok(["laborable", "sabado", "domingo"].includes(row.returnDayType));
     assert.ok(typeof row.verdict === "string");
   }
+});
+
+test("nextFrequencyDeparture aplica espera máxima en reglas y horas exactas en listas", () => {
+  const h1 = data.transporte.schedules.frequencyLines["224H1"];
+  const sat = nextFrequencyDeparture(h1, { dayType: "sabado", season: "oct-jun", readyTime: parseTime("8:42") });
+  assert.deepEqual(sat, { departure: parseTime("8:57"), waitMaxMin: 15, exact: false, dayKey: "sabado:sep-jul" });
+  const early = nextFrequencyDeparture(h1, { dayType: "sabado", season: "oct-jun", readyTime: parseTime("6:30") });
+  assert.equal(early.departure, parseTime("6:40"));
+  assert.equal(early.exact, true);
+  assert.equal(early.waitMaxMin, 10);
+  assert.equal(nextFrequencyDeparture(h1, { dayType: "domingo", season: "agosto", readyTime: parseTime("24:00") + 1 }), null);
+});
+
+test("nextFrequencyDeparture resuelve temporada, fecha y extras de viernes", () => {
+  const h1 = data.transporte.schedules.frequencyLines["224H1"];
+  const ambiguous = nextFrequencyDeparture(h1, { dayType: "sabado", season: "jul-sep", readyTime: parseTime("8:42") });
+  assert.equal(ambiguous.departure, parseTime("9:02"));
+  assert.equal(ambiguous.dayKey, "sabado:jul-ago");
+
+  const friday = nextFrequencyDeparture(h1, { dayType: "laborable", season: "jul-sep",
+    date: "2026-07-17", readyTime: parseTime("14:50") });
+  assert.equal(friday.departure, parseTime("15:00"));
+  assert.equal(friday.exact, true);
+
+  const monday = nextFrequencyDeparture(h1, { dayType: "laborable", season: "jul-sep",
+    date: "2026-07-20", readyTime: parseTime("14:50") });
+  assert.equal(monday.departure, parseTime("15:05"));
+  assert.equal(monday.exact, false);
+
+  const august = nextFrequencyDeparture(h1, { dayType: "laborable", season: "jul-sep",
+    date: "2026-08-10", readyTime: parseTime("8:42") });
+  assert.equal(august.departure, parseTime("8:52"));
+  assert.equal(august.dayKey, "laborable:jul-ago:lunes-viernes");
+});
+
+test("Torrejón calcula la conexión conservadora de la 224 y muestra su detalle", () => {
+  const r = planTransport(data, { origin: "guadarrama", destination: "torrejon", arriveBy: "10:00", durationMin: 60, marginMin: 15 });
+  assert.equal(r.scheduleConfidence, "parcial");
+  assert.equal(r.verdict, "llegas-y-vuelves");
+  assert.equal(r.recommended.line, "682");
+  assert.equal(r.recommended.dep, "7:30");
+  assert.equal(r.recommended.arr, "9:37");
+  assert.deepEqual(r.onwardOutbound, {
+    gateway: "moncloa", gatewayArr: parseTime("8:28"), readyAt: parseTime("8:42"),
+    departure: parseTime("8:52"), latestDeparture: parseTime("8:52"), waitMaxMin: 10,
+    hospitalArr: parseTime("9:37"), exact: false, table: "224H1", line: "224", accessMin: 14, busRideMin: 45,
+  });
+  assert.equal(r.firstReturn.line, "682");
+  assert.equal(r.firstReturn.dep, "12:40");
+  assert.equal(r.firstReturn.arr, "13:38");
+  assert.deepEqual(r.onwardReturn, {
+    gateway: "moncloa", hospitalReady: parseTime("11:05"), departure: parseTime("11:15"),
+    waitMaxMin: 10, avAmericaArr: parseTime("12:00"), gatewayArr: parseTime("12:14"),
+    exact: true, table: "224H2", line: "224", accessMin: 14, busRideMin: 45,
+  });
+  const h1 = r.frequencyDetails.find((f) => f.key === "224H1");
+  const h2 = r.frequencyDetails.find((f) => f.key === "224H2");
+  assert.equal(h1.summary, "Laborable: cada 6-20 min · Sábado: cada 15-20 min · Domingo: cada 20 min");
+  assert.equal(h2.summary, "Laborable: horas exactas · Sábado: cada 15-20 min · Domingo: cada 20 min");
+  assert.equal(h1.maxHeadwayMin, 20);
+  assert.equal(h1.source.url, "https://www.crtm.es/datos_lineas/horarios/8224H1.pdf");
+  assert.ok(h1.notes.some((n) => /La Zarzuela/.test(n)));
+  assert.ok(h2.notes.some((n) => /Plaza de España/.test(n)));
+});
+
+test("si la 224 no tiene servicio tras el intercambiador no inventa conexión", () => {
+  const mutated = structuredClone(data);
+  mutated.transporte.schedules.frequencyLines["224H1"].days = {
+    "domingo:jul-ago": { rules: [{ from: "6:40", to: "6:40", everyMin: 20 }] },
+  };
+  const r = planTransport(mutated, { origin: "guadarrama", destination: "torrejon", arriveBy: "10:00" });
+  assert.equal(r.verdict, "por-verificar");
+  assert.equal(r.estimateReason, "sin-conexion");
+  assert.equal(r.onwardOutbound, null);
+  assert.match(r.headline, /Sin salida de la 224 tras llegar al intercambiador/);
+});
+
+test("Torrejón usa laborable orientativo sin filtrar por día de semana si falta calendario o es manual", () => {
+  const cases = [
+    { date: "2027-01-09" },
+    { date: "2026-12-12", dayType: "laborable" },
+  ];
+  for (const opts of cases) {
+    const r = planTransport(data, { origin: "guadarrama", destination: "torrejon",
+      arriveBy: "10:00", durationMin: 60, marginMin: 15, ...opts });
+    assert.equal(r.dayType, "laborable");
+    assert.notEqual(r.estimateReason, "sin-conexion");
+    assert.notEqual(r.verdict, "por-verificar");
+    assert.ok(r.onwardOutbound);
+    assert.ok(r.onwardReturn);
+  }
+});
+
+test("si no hay vuelta tras una conexión sin salida no formatea NaN", () => {
+  const mutated = structuredClone(data);
+  mutated.transporte.schedules.frequencyLines["224H2"].days = {};
+  mutated.transporte.schedules.lines["682H1"].laborable["oct-jun"] = "";
+  const r = planTransport(mutated, { origin: "guadarrama", destination: "torrejon", arriveBy: "10:00" });
+  assert.equal(r.returnVerified, false);
+  assert.equal(r.noReturn, true);
+  assert.deepEqual(r.firstReturn, { line: null, dep: null, arr: null, estimated: false, available: false });
+});
+
+test("frequencyDetails devuelve source null si falta el PDF referenciado", () => {
+  const mutated = structuredClone(data);
+  mutated.transporte.pdfSources = mutated.transporte.pdfSources.filter((s) => s.id !== "8224H1");
+  const r = planTransport(mutated, { origin: "guadarrama", destination: "torrejon", arriveBy: "10:00" });
+  const h1 = r.frequencyDetails.find((f) => f.key === "224H1");
+  assert.equal(h1.source, null);
+});
+
+test("las tablas de líneas ajenas a la conexión 224 conservan sus salidas con sufijo x", () => {
+  const r = planTransport(data, { origin: "guadarrama", destination: "moncloa", arriveBy: "8:55" });
+  assert.equal(r.recommended.line, "682");
+  assert.equal(r.recommended.dep, "7:40");
+  assert.equal(r.recommended.arr, "8:38");
+});
+
+test("nextFrequencyDeparture excluye x/cx y extras no usables desde el hospital", () => {
+  const h2 = data.transporte.schedules.frequencyLines["224H2"];
+  const monday = { dayType: "laborable", season: "oct-jun", date: "2026-12-07", fromHospital: true };
+  const skipX = nextFrequencyDeparture(h2, { ...monday, readyTime: parseTime("6:20") });
+  assert.equal(skipX.departure, parseTime("7:05"));
+  assert.equal(skipX.exact, true);
+
+  const viaC = nextFrequencyDeparture(h2, { ...monday, readyTime: parseTime("7:20") });
+  assert.equal(viaC.departure, parseTime("7:25"));
+  assert.equal(viaC.exact, true);
+
+  const table = structuredClone(h2);
+  const day = table.days["laborable:jul-ago:lunes-viernes"];
+  day.extras.push({ label: "Solo Plaza de España", days: "lunes-viernes", times: ["16:07"], excludeFromHospital: true });
+  day.extras.push({ label: "Bus-VAO", days: "lunes-viernes", times: ["16:09"] });
+  const julyMonday = { dayType: "laborable", season: "jul-sep", date: "2026-07-20", readyTime: parseTime("16:05") };
+  const fromHospital = nextFrequencyDeparture(table, { ...julyMonday, fromHospital: true });
+  assert.equal(fromHospital.departure, parseTime("16:09"));
+  const fromPlaza = nextFrequencyDeparture(table, { ...julyMonday, fromHospital: false });
+  assert.equal(fromPlaza.departure, parseTime("16:07"));
 });

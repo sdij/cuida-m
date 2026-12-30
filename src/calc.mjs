@@ -76,14 +76,156 @@ const safeParse = (token) => {
   if (typeof token !== "string" || !token.trim() || token.trim() === "-") return null;
   try { return parseTime(token); } catch { return null; }
 };
-const clockList = (raw) => typeof raw === "string"
-  ? raw.split(/[\s,;]+/).filter(Boolean).map(safeParse).filter((v) => v !== null).sort((a, b) => a - b)
+const clockList = (raw, { excludeX = false } = {}) => typeof raw === "string"
+  ? raw.split(/[\s,;]+/).filter(Boolean)
+    .filter((token) => !(excludeX && /x$/i.test(token.trim())))
+    .map(safeParse).filter((v) => v !== null).sort((a, b) => a - b)
   : [];
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const frequencyHeadway = (t, key) => {
   const value = t.schedules?.frequencyLines?.[key]?.maxHeadwayMin;
   return Number.isFinite(value) && value > 0 ? value : 0;
 };
+const parseFrequencyToken = (token) => {
+  const match = /^(\d{1,2}):(\d{2})([a-z]*)$/.exec(String(token).trim());
+  if (!match) return null;
+  const h = Number(match[1]);
+  const m = Number(match[2]);
+  if (m > 59 || h > 24 || (h === 24 && m !== 0)) return null;
+  if (match[3].includes("x")) return null;
+  return h * 60 + m;
+};
+const frequencyPeriods = (season, date) => {
+  if (isValidIsoDate(date)) {
+    const month = Number(date.slice(5, 7));
+    const day = Number(date.slice(8, 10));
+    return [month === 8 || (month === 7 && day >= 16) ? "jul-ago" : "sep-jul"];
+  }
+  if (season === "oct-jun") return ["sep-jul"];
+  if (season === "agosto") return ["jul-ago"];
+  if (season === "jul-sep") return ["sep-jul", "jul-ago"];
+  return [];
+};
+const FREQUENCY_WEEK_PARTS = { "lunes-jueves": [1, 2, 3, 4], viernes: [5], "lunes-viernes": [1, 2, 3, 4, 5] };
+const frequencyDayMatches = (key, { dayType, periods, date, weekday, filterWeekday }) => {
+  const parts = key.split(":");
+  if (parts[0] !== dayType) return false;
+  if (!parts.some((part) => periods.includes(part))) return false;
+  if (filterWeekday && isValidIsoDate(date) && dayType === "laborable") {
+    const weekPart = parts.find((part) => part in FREQUENCY_WEEK_PARTS);
+    if (weekPart && !FREQUENCY_WEEK_PARTS[weekPart].includes(weekday)) return false;
+  }
+  return true;
+};
+const frequencyExtraMatches = (extra, { dayType, date, weekday, fromHospital, filterWeekday }) => {
+  if (dayType !== "laborable") return false;
+  if (fromHospital && extra.excludeFromHospital) return false;
+  const validDate = isValidIsoDate(date);
+  if (extra.days === "viernes") return !filterWeekday || (validDate && weekday === 5);
+  if (extra.days === "lunes-viernes") return !filterWeekday || !validDate || (weekday >= 1 && weekday <= 5);
+  return true;
+};
+export function nextFrequencyDeparture(table, { dayType, season, date = null, readyTime, fromHospital = false, filterWeekday = true } = {}) {
+  const periods = frequencyPeriods(season, date);
+  const validDate = isValidIsoDate(date);
+  const weekday = validDate ? new Date(`${date}T00:00:00Z`).getUTCDay() : null;
+  let best = null;
+  for (const [dayKey, day] of Object.entries(table?.days ?? {})) {
+    if (!frequencyDayMatches(dayKey, { dayType, periods, date, weekday, filterWeekday })) continue;
+    let dayBest = null;
+    const consider = (departure, exact) => {
+      if (!Number.isFinite(departure) || departure < readyTime) return;
+      if (!dayBest || departure < dayBest.departure
+        || (departure === dayBest.departure && exact && !dayBest.exact)) {
+        dayBest = { departure, exact };
+      }
+    };
+    for (const token of day?.exact ?? []) {
+      const time = typeof token === "string" ? parseFrequencyToken(token) : null;
+      if (time !== null) consider(time, true);
+    }
+    if (dayType === "laborable") {
+      for (const extra of day?.extras ?? []) {
+        if (!frequencyExtraMatches(extra, { dayType, date, weekday, fromHospital, filterWeekday })) continue;
+        for (const token of extra?.times ?? []) {
+          const time = typeof token === "string" ? parseFrequencyToken(token) : null;
+          if (time !== null) consider(time, true);
+        }
+      }
+    }
+    for (const rule of day?.rules ?? []) {
+      const from = typeof rule?.from === "string" ? parseFrequencyToken(rule.from) : null;
+      const to = typeof rule?.to === "string" ? parseFrequencyToken(rule.to) : null;
+      if (from === null || to === null) continue;
+      let departure = null;
+      if (readyTime < from) departure = from;
+      else if (readyTime <= to) {
+        const step = rule.everyMaxMin ?? rule.everyMin;
+        if (!Number.isFinite(step) || step <= 0) continue;
+        departure = Math.min(readyTime + step, to);
+      }
+      if (departure !== null) consider(departure, false);
+    }
+    if (!dayBest) continue;
+    if (!best || dayBest.departure > best.departure
+      || (dayBest.departure === best.departure && dayBest.exact && !best.exact)) {
+      best = { ...dayBest, dayKey };
+    }
+  }
+  if (!best) return null;
+  return { departure: best.departure, waitMaxMin: best.departure - readyTime, exact: best.exact, dayKey: best.dayKey };
+}
+
+const FREQUENCY_SUMMARY_LABELS = { laborable: "Laborable", sabado: "Sábado", domingo: "Domingo" };
+function frequencyTableSummary(table) {
+  const dayEntries = Object.entries(table?.days ?? {});
+  const parts = [];
+  for (const dayType of DAY_TYPES) {
+    const matching = dayEntries.filter(([key]) => key.split(":")[0] === dayType);
+    if (!matching.length) continue;
+    let minHeadway = Infinity;
+    let maxHeadway = 0;
+    let hasRules = false;
+    let hasExact = false;
+    for (const [, day] of matching) {
+      for (const rule of day?.rules ?? []) {
+        const everyMin = Number(rule?.everyMin);
+        if (!Number.isFinite(everyMin) || everyMin <= 0) continue;
+        const rawMax = rule?.everyMaxMin;
+        const everyMax = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : everyMin;
+        hasRules = true;
+        minHeadway = Math.min(minHeadway, everyMin, everyMax);
+        maxHeadway = Math.max(maxHeadway, everyMin, everyMax);
+      }
+      if ((day?.exact ?? []).length || (day?.extras ?? []).length) hasExact = true;
+    }
+    let detail;
+    if (hasRules) {
+      detail = minHeadway === maxHeadway ? `cada ${minHeadway} min` : `cada ${minHeadway}-${maxHeadway} min`;
+    } else if (hasExact) {
+      detail = "horas exactas";
+    } else {
+      continue;
+    }
+    parts.push(`${FREQUENCY_SUMMARY_LABELS[dayType]}: ${detail}`);
+  }
+  return parts.join(" · ");
+}
+function frequencyDetailsFor(t, key) {
+  const table = t.schedules?.frequencyLines?.[key];
+  if (!table) return null;
+  const pdf = t.pdfSources?.find((s) => s.id === table.sourceId);
+  return {
+    key,
+    label: table.label,
+    direction: table.direction,
+    maxHeadwayMin: table.maxHeadwayMin,
+    summary: frequencyTableSummary(table),
+    periods: Object.values(table.periods ?? {}),
+    notes: Object.values(table.notes ?? {}),
+    source: pdf ? { label: pdf.label, url: pdf.url } : null,
+  };
+}
 
 function travelTemplate(t, origin, hospital) {
   if (origin === "cerceda" && t.cercedaHospitalTravel[hospital]) {
@@ -162,11 +304,11 @@ function arrayTableTimes(t, table, dayType, season) {
   if (!Array.isArray(rows)) return [];
   return rows.map((r) => (typeof r === "number" ? r : r?.dep)).filter(Number.isFinite).sort((a, b) => a - b);
 }
-function lineTableTimes(t, table, dayType, season) {
+function lineTableTimes(t, table, dayType, season, { excludeX = false } = {}) {
   const tbl = t.schedules?.lines?.[table];
   if (!isObj(tbl)) return null;
   const raw = dayType === "laborable" ? tbl.laborable?.[season] : tbl[dayType];
-  return clockList(raw);
+  return clockList(raw, { excludeX });
 }
 function entryDepartures(t, corridor, entry, { direction, destination, dayType, season, tpl, onward, gatewayDest }) {
   if (entry.matrix) {
@@ -196,25 +338,31 @@ function entryDepartures(t, corridor, entry, { direction, destination, dayType, 
       }
       dep += offset;
       if (arrBase < dep) arrBase += 1440;
-      const arr = arrBase - adjust + (onward ? onward.min : 0);
-      out.push({ line: entry.line, dep, arr, direct: entry.direct === true });
+      const gatewayArr = arrBase - adjust;
+      const arr = gatewayArr + (onward ? onward.min : 0);
+      out.push({ line: entry.line, dep, arr, direct: entry.direct === true, ...(onward ? { gatewayArr } : {}) });
     }
     return out.sort((a, b) => a.dep - b.dep);
   }
-  const times = arrayTableTimes(t, entry.table, dayType, season) ?? lineTableTimes(t, entry.table, dayType, season);
+  const times = arrayTableTimes(t, entry.table, dayType, season)
+    ?? lineTableTimes(t, entry.table, dayType, season, {
+      excludeX: Boolean(onward?.frequencyTables?.outbound),
+    });
   if (times === null) return [];
   const ride = corridorRideMin(corridor);
   const offset = direction === "return" ? (corridor.returnOffset?.[destination] ?? 0) : 0;
   return times.map((dep) => {
     const depOut = dep + offset;
+    const gatewayArr = direction === "out" ? depOut + ride : null;
     const arr = direction === "out"
-      ? depOut + ride + (onward ? onward.min : corridorWalk(t, corridor, destination, tpl))
+      ? gatewayArr + (onward ? onward.min : corridorWalk(t, corridor, destination, tpl))
       : dep + ride;
-    return { line: entry.line, dep: depOut, arr, direct: entry.direct === true };
+    return { line: entry.line, dep: depOut, arr, direct: entry.direct === true,
+      ...(direction === "out" && onward ? { gatewayArr } : {}) };
   }).sort((x, y) => x.dep - y.dep);
 }
 
-function resolveOutbound(t, origin, destination, dayType, season, tpl) {
+function resolveOutbound(t, origin, destination, dayType, season, tpl, { date = null, filterWeekday = true } = {}) {
   const direct = findCorridor(t, origin, destination);
   let corridorSeen = false;
   if (direct) {
@@ -225,21 +373,44 @@ function resolveOutbound(t, origin, destination, dayType, season, tpl) {
     if (deps.length) return { mode: "full", deps, corridor: direct };
   }
   const partial = [];
+  let connectionMissed = false;
+  let frequencyTable = null;
   for (const corridor of t.corridors ?? []) {
     if (corridor.origin !== origin || !corridor.onwardKey) continue;
     const onward = t.onwardTravel?.[corridor.onwardKey]?.[destination];
     if (!onward) continue;
     corridorSeen = true;
+    if (onward.frequencyTables?.outbound) frequencyTable ??= onward.frequencyTables.outbound;
     const gwDest = corridor.destinations?.includes(corridor.onwardKey)
       ? corridor.onwardKey
       : corridor.onwardKey === "plaza" ? "plaza-castilla" : corridor.onwardKey;
     for (const entry of outboundEntries(corridor)) {
       for (const dep of entryDepartures(t, corridor, entry, {
         direction: "out", destination: gwDest, dayType, season, tpl, onward, gatewayDest: gwDest,
-      })) partial.push({ ...dep, partial: true, route: `${corridor.route ?? entry.line} + ${onward.route}` });
+      })) {
+        if (onward.frequencyTables?.outbound
+          && Number.isFinite(dep.gatewayArr)
+          && Number.isFinite(onward.accessMin)
+          && Number.isFinite(onward.busRideMin)) {
+          const readyAt = dep.gatewayArr + onward.accessMin;
+          const next = nextFrequencyDeparture(t.schedules?.frequencyLines?.[onward.frequencyTables.outbound], {
+            dayType, season, date, readyTime: readyAt, fromHospital: false, filterWeekday,
+          });
+          if (!next) { connectionMissed = true; continue; }
+          dep.arr = next.departure + onward.busRideMin;
+          dep.onwardOutbound = {
+            gateway: corridor.onwardKey, gatewayArr: dep.gatewayArr, readyAt,
+            departure: next.departure, latestDeparture: next.departure, waitMaxMin: next.waitMaxMin,
+            hospitalArr: dep.arr, exact: next.exact, table: onward.frequencyTables.outbound,
+            line: "224", accessMin: onward.accessMin, busRideMin: onward.busRideMin,
+          };
+        }
+        partial.push({ ...dep, partial: true, route: `${corridor.route ?? entry.line} + ${onward.route}` });
+      }
     }
   }
-  if (partial.length) return { mode: "partial", deps: partial.sort((a, b) => a.dep - b.dep) };
+  if (partial.length) return { mode: "partial", deps: partial.sort((a, b) => a.dep - b.dep), frequencyTable };
+  if (connectionMissed) return { mode: "none", reason: "sin-conexion" };
   return { mode: "none", reason: corridorSeen ? "sin-servicio-dia" : "sin-corredor" };
 }
 
@@ -266,7 +437,7 @@ function resolveReturn(t, origin, destination, dayType, season, tpl) {
     const deps = entries.flatMap((entry) => entryDepartures(t, corridor, entry, {
       direction: "return", destination: gwDest, dayType, season, tpl, gatewayDest: gwDest,
     })).sort((a, b) => a.dep - b.dep);
-    return { deps, partial: true, corridor, accessMin: onward.min };
+    return { deps, partial: true, corridor, accessMin: onward.min, onward, onwardKey: corridor.onwardKey };
   }
   return null;
 }
@@ -335,7 +506,9 @@ export function planTransport(data, { origin = "cerceda", destination, dayType, 
         status: "estimado", lastReturnText: "Por verificar en CRTM" };
   const holidayNotice = t.notices?.holidays;
   const cutoff = target - marginMin;
-  const outbound = resolveOutbound(t, origin, destination, outDayType, effectiveSeason, tpl);
+  const outbound = resolveOutbound(t, origin, destination, outDayType, effectiveSeason, tpl, {
+    date: hasDate ? date : null, filterWeekday: dayInfo.calendarAvailable && dayInfo.source !== "manual",
+  });
   const hasVerifiedDepartures = outbound.mode !== "none";
   let recommended = null, exact = false, departureExact = false, estimateReason = null, departureWindow = null;
 
@@ -359,12 +532,38 @@ export function planTransport(data, { origin = "cerceda", destination, dayType, 
 
   const end = target + durationMin;
   const returnInfo = resolveReturn(t, origin, destination, retDayType, effectiveSeason, tpl);
-  const readyForReturn = end + (tpl.walkMin ?? 0) + (returnInfo?.accessMin ?? 0);
+  const walkToStop = tpl.walkMin ?? 0;
+  const hospitalReady = end + walkToStop;
+  let readyForReturn = hospitalReady + (returnInfo?.accessMin ?? 0);
+  let onwardReturn = null;
+  if (returnInfo?.partial && returnInfo.onward?.frequencyTables?.return
+    && Number.isFinite(returnInfo.onward.accessMin)
+    && Number.isFinite(returnInfo.onward.busRideMin)) {
+    const next = nextFrequencyDeparture(t.schedules?.frequencyLines?.[returnInfo.onward.frequencyTables.return], {
+      dayType: retDayType, season: effectiveSeason, date: hasDate ? date : null,
+      readyTime: hospitalReady, fromHospital: true,
+      filterWeekday: returnDayInfo.calendarAvailable && returnDayInfo.source !== "manual",
+    });
+    if (next) {
+      const avAmericaArr = next.departure + returnInfo.onward.busRideMin;
+      const gatewayArr = avAmericaArr + returnInfo.onward.accessMin;
+      onwardReturn = {
+        gateway: returnInfo.onwardKey, hospitalReady, departure: next.departure,
+        waitMaxMin: next.waitMaxMin, avAmericaArr, gatewayArr, exact: next.exact,
+        table: returnInfo.onward.frequencyTables.return, line: "224",
+        accessMin: returnInfo.onward.accessMin, busRideMin: returnInfo.onward.busRideMin,
+      };
+      readyForReturn = gatewayArr;
+    } else {
+      readyForReturn = Infinity;
+    }
+  }
   const returnDeps = returnInfo?.deps ?? null;
   const returnCandidate = returnDeps ? returnDeps.find((d) => d.dep >= readyForReturn) : null;
   const returnVerified = Boolean(returnCandidate);
   const returnPartial = Boolean(returnVerified && returnInfo?.partial);
-  const noReturn = Boolean(returnDeps && returnDeps.length && !returnCandidate);
+  const noReturn = Boolean(returnDeps && returnDeps.length && !returnCandidate)
+    || (!Number.isFinite(readyForReturn) && !returnVerified);
   const firstReturn = returnVerified
     ? { line: returnCandidate.line, dep: fmt(returnCandidate.dep), arr: fmt(returnCandidate.arr), estimated: false, partial: returnPartial, available: true }
     : noReturn
@@ -395,7 +594,9 @@ export function planTransport(data, { origin = "cerceda", destination, dayType, 
   } else if (!hasVerifiedDepartures) {
     const cause = estimateReason === "sin-servicio-dia"
       ? `Sin expediciones verificadas para ${outDayType === "laborable" ? `laborable (${effectiveSeason})` : dayLabel} en este trayecto`
-      : "Sin horario verificado para este trayecto";
+      : estimateReason === "sin-conexion"
+        ? "Sin salida de la 224 tras llegar al intercambiador"
+        : "Sin horario verificado para este trayecto";
     headline = `${cause}: salida orientativa entre ${windowText(departureWindow)} (${route}) y llegada ≈${fmt(recommended.arr)}. Confirma en CRTM.`;
   } else if (outbound.mode === "partial") {
     const tail = noReturn ? "No hay vuelta verificada tras la cita."
@@ -435,7 +636,9 @@ export function planTransport(data, { origin = "cerceda", destination, dayType, 
   const warnings = [
     "Sin tiempo real en interurbanos: confirma en crtm.es antes de viajar.",
     ...(!hasVerifiedDepartures
-      ? [`Sin expedición verificada (${estimateReason === "sin-servicio-dia" ? "sin servicio ese día/temporada" : "trayecto sin corredor"}): la hora es orientativa y no hay veredicto firme.`]
+      ? [estimateReason === "sin-conexion"
+        ? "Sin salida de la 224 tras llegar al intercambiador: la hora es orientativa y no hay veredicto firme."
+        : `Sin expedición verificada (${estimateReason === "sin-servicio-dia" ? "sin servicio ese día/temporada" : "trayecto sin corredor"}): la hora es orientativa y no hay veredicto firme.`]
       : []),
     ...(outbound.mode === "partial" ? ["Salida verificada; la llegada al destino es estimada desde el intercambiador: confirma el tramo final en CRTM."] : []),
     ...(hasVerifiedDepartures && !returnVerified && !noReturn ? ["La vuelta no tiene expedición verificada: la hora de vuelta es orientativa."] : []),
@@ -445,6 +648,11 @@ export function planTransport(data, { origin = "cerceda", destination, dayType, 
     ...calendarWarnings,
     ...(holidayNotice?.text ? [holidayNotice.text] : []),
   ];
+
+  const frequencyKeys = [outbound.frequencyTable,
+    returnInfo?.partial ? returnInfo.onward?.frequencyTables?.return : null];
+  const frequencyDetails = [...new Set(frequencyKeys.filter(Boolean))]
+    .map((key) => frequencyDetailsFor(t, key)).filter(Boolean);
 
   return {
     origin, destination, date: hasDate ? date : null, dayType: outDayType, returnDayType: retDayType,
@@ -459,6 +667,9 @@ export function planTransport(data, { origin = "cerceda", destination, dayType, 
     estimateReason, departureWindow,
     notices: holidayNotice ? [holidayNotice] : [],
     recommended: { line: recommended.line, dep: fmt(recommended.dep), arr: fmt(recommended.arr), estimated: Boolean(recommended.estimated) },
+    onwardOutbound: recommended?.onwardOutbound ?? null,
+    onwardReturn,
+    frequencyDetails,
     returnVerified, returnPartial, noReturn,
     firstReturn,
     lastReturnText: tpl.lastReturnText ?? "Por verificar en CRTM",
