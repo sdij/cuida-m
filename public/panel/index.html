@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Panel CuidaM, beta Sierra Noroeste de Madrid: calcula transporte público a tu hospital, compara espera sanitaria y organiza cuidados.">
+<meta name="theme-color" content="#112233">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<title>Panel CuidaM — Transporte, Salud y Cuidados en Madrid</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="page-panel" data-base="../">
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="header-top">
+      <a class="brand" href="../" aria-label="CuidaM — volver al inicio" data-brand-logo="horizontal">
+        <brand-logo variant="horizontal" base="../brand/" auto-dark label="CuidaM">
+          <img class="brand-img brand-img--light" src="../brand/logo-horizontal.svg" alt="" width="384" height="96">
+          <img class="brand-img brand-img--dark" src="../brand/logo-dark.svg" alt="" width="384" height="96">
+          <span class="brand-fallback" aria-hidden="true">CuidaM</span>
+        </brand-logo>
+      </a>
+      <nav class="header-nav header-nav--panel" aria-label="Navegación del panel">
+        <a href="#tab-transporte" data-goto-tab="transporte">Transporte</a>
+        <a href="#tab-salud" data-goto-tab="salud">Salud</a>
+        <a href="#tab-cuidados" data-goto-tab="cuidados">Cuidados</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-ghost btn-sm" href="../">← Inicio</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="site-main">
+  <div id="app-view" class="app-view">
+    <div class="app-toolbar">
+      <button type="button" id="back-home" class="back-home"><span aria-hidden="true">←</span> Volver al inicio</button>
+      <p class="app-context"><span class="app-context__brand">CuidaM</span> · Panel · <span id="app-current-label">Transporte</span></p>
+    </div>
+    <div id="app-freshness-slot" class="freshness-slot freshness-slot--app">
+      <div id="freshness" class="banner" role="status">Cargando fechas de los datos…</div>
+    </div>
+    <nav class="tabs-bar" aria-label="Capas">
+      <div class="tabs" role="tablist">
+        <button type="button" id="tab-btn-transporte" role="tab" aria-selected="true" aria-controls="tab-transporte" data-tab="transporte" class="tab active">Transporte</button>
+        <button type="button" id="tab-btn-salud" role="tab" aria-selected="false" aria-controls="tab-salud" data-tab="salud" class="tab" tabindex="-1">Salud</button>
+        <button type="button" id="tab-btn-cuidados" role="tab" aria-selected="false" aria-controls="tab-cuidados" data-tab="cuidados" class="tab" tabindex="-1">Cuidados</button>
+      </div>
+    </nav>
+    <div class="app-content">
+      <section id="tab-transporte" role="tabpanel" aria-labelledby="tab-btn-transporte">
+        <label class="field">Desde <select id="t-origin"></select></label>
+        <label class="field">Destino <select id="t-dest"></select></label>
+        <label class="field half">Fecha (opcional) <input id="t-date" type="date" aria-describedby="t-date-note"></label>
+        <label class="field half">Día manual <select id="t-day" aria-describedby="t-date-note"><option value="laborable">Laborable</option>
+          <option value="sabado">Sábado</option><option value="domingo">Domingo / festivo</option></select></label>
+        <label class="field half">Temporada (si no hay fecha) <select id="t-season"><option value="oct-jun">Octubre-junio</option>
+          <option value="jul-sep">Julio-septiembre</option><option value="agosto">Agosto</option></select></label>
+        <label class="check"><input id="t-manual" type="checkbox" aria-describedby="t-date-note"> Elegir el tipo de día manualmente</label>
+        <p class="note" id="t-date-note">Con fecha se usan los festivos oficiales de tu origen (ida) y del destino (vuelta), y la temporada se calcula sola. Marca «Elegir el tipo de día manualmente» si el año no está publicado o quieres forzarlo.</p>
+        <label class="field half">Hora a la que debes estar <input id="t-time" type="time" value="10:00"></label>
+        <label class="field half">Duración de la cita (min) <input id="t-dur" type="number" value="60" min="5" max="720" step="5" inputmode="numeric"></label>
+        <label class="field">Margen (min) <input id="t-margin" type="number" value="15" min="0" max="240" step="5" inputmode="numeric"></label>
+        <div class="actions">
+          <button id="t-go" class="primary">¿Puedo llegar y volver?</button>
+          <button id="t-clear" type="button" class="clear">Limpiar</button>
+        </div>
+        <div id="t-out" class="out" aria-live="polite"></div>
+      </section>
+      <section id="tab-salud" role="tabpanel" aria-labelledby="tab-btn-salud" hidden>
+        <label class="field">Desde <select id="s-origin"></select></label>
+        <label class="field">Caso <select id="s-case"></select></label>
+        <label class="field half">Fecha (opcional) <input id="s-date" type="date" aria-describedby="s-date-note"></label>
+        <label class="field half">Día manual <select id="s-day" aria-describedby="s-date-note"><option value="laborable">Laborable</option>
+          <option value="sabado">Sábado</option><option value="domingo">Domingo / festivo</option></select></label>
+        <label class="check"><input id="s-manual" type="checkbox" aria-describedby="s-date-note"> Elegir el tipo de día manualmente</label>
+        <label class="field">Preferencia <select id="s-pref"><option value="equilibrio">Equilibrio espera + viaje</option>
+          <option value="espera">Priorizar menor espera</option><option value="viaje">Priorizar viaje corto</option></select></label>
+        <p class="note" id="s-date-note">La fecha ajusta el viaje de ida (festivos del origen) y de vuelta (festivos del hospital). Si el año no está publicado, marca el tipo de día manual.</p>
+        <div class="actions">
+          <button id="s-go" class="primary">Comparar hospitales</button>
+          <button id="s-clear" type="button" class="clear">Limpiar</button>
+        </div>
+        <div id="s-out" class="out" aria-live="polite"></div>
+        <p class="note">La demora media describe a quienes ya esperaban a fecha de corte; no predice tu fecha.
+        La prioridad clínica manda. No introduzcas DNI, tarjeta sanitaria ni diagnóstico.</p>
+        <p id="s-legal" class="note"></p>
+      </section>
+      <section id="tab-cuidados" role="tabpanel" aria-labelledby="tab-btn-cuidados" hidden>
+        <label class="field">Municipio de empadronamiento <select id="c-origin"></select></label>
+        <label class="field half">Fase <select id="c-phase"><option value="sin-solicitar">Aún no solicitado</option>
+          <option value="solicitado">Solicitado, esperando</option>
+          <option value="valorado">Valorado / con PIA</option></select></label>
+        <label class="field half">Grado <select id="c-grade"><option value="desconocido">No lo sé</option>
+          <option>I</option><option>II</option><option>III</option><option>III+</option></select></label>
+        <label class="field">Preferencia <select id="c-pref"><option value="no-sabe">Sin preferencia</option>
+          <option value="cerca">Centro con viaje verificado</option>
+          <option value="publica">Financiación pública o total</option></select></label>
+        <label class="check"><input id="c-alone" type="checkbox" checked> Vive sola</label>
+        <div class="actions">
+          <button id="c-go" class="primary">Qué hacer esta semana</button>
+          <button id="c-clear" type="button" class="clear">Limpiar</button>
+        </div>
+        <div id="c-out" class="out" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer site-footer--compact">
+  <div class="site-footer__inner">
+    <p class="footer-brand">CuidaM · Movilidad, Salud, Cuidados y Madrid</p>
+    <p>Beta: no sustituye a CRTM, SERMAS ni servicios sociales. Confirma horarios en crtm.es antes de viajar.
+    Sin tiempo real en interurbanos; las horas con ≈ son estimadas.</p>
+    <p id="sources"></p>
+    <p><a href="../">Inicio</a> · <a href="https://github.com/sdij/puedo-llegar-de-verdad/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">Actualizar datos (mantenedor)</a></p>
+  </div>
+</footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

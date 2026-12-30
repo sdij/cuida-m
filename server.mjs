@@ -11,6 +11,7 @@ const host = process.env.HOST || "0.0.0.0";
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
+  ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json" };
 const DATA_FILES = {
   "/data/manifest.json": "data/current/manifest.json",
@@ -30,7 +31,7 @@ async function serve(res, file, cache = "no-cache") {
     res.writeHead(200, { "content-type": MIME[path.extname(file)] ?? "application/octet-stream",
       "cache-control": cache, "x-content-type-options": "nosniff",
       "referrer-policy": "no-referrer",
-      "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'" });
+      "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" });
     res.end(body);
   } catch { res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }); res.end("No encontrado"); }
 }
@@ -63,7 +64,11 @@ const server = createServer(async (req, res) => {
     if (!["calc.mjs", "share.mjs"].includes(name)) { res.writeHead(404); return res.end("No encontrado"); }
     return serve(res, path.join(root, "src", name));
   }
-  const file = p === "/" ? "index.html" : p.slice(1);
+  if (p === "/panel") {
+    res.writeHead(302, { location: "/panel/" });
+    return res.end();
+  }
+  const file = p === "/" ? "index.html" : p === "/panel/" ? "panel/index.html" : p.slice(1);
   if (file.includes("..")) { res.writeHead(400); return res.end("Petición inválida"); }
   return serve(res, path.join(root, "public", file));
 });

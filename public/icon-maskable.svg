@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
   <title id="title">CuidaM</title>
+  <defs>
+    <linearGradient id="cuida-ml-join-m" x1="48" y1="68" x2="74" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5666"/>
+      <stop offset="48%" stop-color="#FF5666"/>
+      <stop offset="100%" stop-color="#00B4D8"/>
+    </linearGradient>
+  </defs>
   <rect width="512" height="512" fill="#112233"/>
-  <g transform="translate(168 190) scale(1.35)">
-    <path d="M62 25C55 14 40 9 28 15C12 23 8 43 20 56L62 82L104 56C116 43 112 23 96 15C84 9 69 14 62 25Z" fill="none" stroke="#FF5666" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M14 68L35 35L53 62L72 21L90 62L105 43" fill="none" stroke="#00B4D8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="116" cy="36" r="6" fill="#00B4D8"/>
+  <g transform="translate(128 184) scale(1.64)">
+    <path d="M51 74C33 61 15 47 15 31C15 19 25 11 36 11C44 11 50 16 53 23C56 16 62 11 70 11C81 11 89 20 89 31C89 47 71 61 51 74Z" fill="none" stroke="#FF5666" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 74C57 79 68 82 74 74" fill="none" stroke="url(#cuida-ml-join-m)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 74L92 25C94 19 98 20 97 26L92 67C91 74 96 76 100 69L122 18C125 11 130 13 128 21L120 67C119 75 125 77 132 69" fill="none" stroke="#00B4D8" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="141" cy="59" r="5.8" fill="#00B4D8"/>
   </g>
 </svg>

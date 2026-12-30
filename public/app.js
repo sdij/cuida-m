@@ -1,5 +1,7 @@
+import "./brand-logo.js";
 import { planTransport, rankHealth, carePlan, fmt } from "./src/calc.mjs";
 import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
+const BASE = document.body?.dataset?.base ?? "";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -149,7 +151,7 @@ function numberInput(id, label, min, max) {
 
 async function fetchLayer(name) {
   try {
-    const r = await fetch(`data/current/${name}.json`, { cache: "no-cache" });
+    const r = await fetch(`${BASE}data/current/${name}.json`, { cache: "no-cache" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const parsed = await r.json().catch(() => { throw new Error("JSON inválido"); });
     return { name, ok: true, data: parsed };
@@ -311,6 +313,10 @@ function openApp(tabName = currentTab(), { focus = true } = {}) {
 }
 
 function showLanding({ clearHash = true, focus = true } = {}) {
+  if (!landingView) {
+    location.href = BASE || "./";
+    return;
+  }
   if (appView) appView.hidden = true;
   if (landingView) landingView.hidden = false;
   moveFreshness("landing-freshness-slot");
@@ -552,4 +558,4 @@ async function start() {
 }
 
 void start();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${BASE}sw.js`).catch(() => {});

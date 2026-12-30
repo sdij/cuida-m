@@ -10,14 +10,20 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   const out = await mkdtemp(path.join(tmpdir(), "dist-"));
   const r = spawnSync(process.execPath, ["scripts/build.mjs", "--out", out], { cwd: root, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
-  for (const f of ["index.html","app.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
+  for (const f of ["index.html","panel/index.html","landing.js","app.js","brand-logo.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","images/hero-madrid.jpg","fonts/nunito-latin.woff2","fonts/nunito-latin-ext.woff2","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
     await access(path.join(out, f));
   const html = await readFile(path.join(out, "index.html"), "utf8");
+  const panelHtml = await readFile(path.join(out, "panel/index.html"), "utf8");
+  const landingJs = await readFile(path.join(out, "landing.js"), "utf8");
   const js = await readFile(path.join(out, "app.js"), "utf8");
   assert.doesNotMatch(html, /(?:href|src)="\//);
+  assert.doesNotMatch(panelHtml, /(?:href|src)="\//);
   assert.match(html, /http-equiv="Content-Security-Policy"/);
+  assert.match(html, /font-src 'self'/);
   assert.match(html, /name="referrer" content="no-referrer"/);
-  assert.doesNotMatch(html, /180 días/);
+  assert.match(panelHtml, /http-equiv="Content-Security-Policy"/);
+  assert.match(panelHtml, /name="referrer" content="no-referrer"/);
+  assert.doesNotMatch(panelHtml, /180 días/);
   assert.match(js, /notices\?\.guarantee180/);
   assert.doesNotMatch(js, /from "\/|fetch\(`\//);
   assert.match(js, /data\/current\//);
@@ -29,17 +35,27 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(css, /--color-coral:\s*#FF5666/i);
   assert.match(css, /--color-cyan:\s*#00B4D8/i);
   assert.match(css, /--color-navy:\s*#112233/i);
+  assert.match(css, /--color-white:\s*#FFFFFF/i);
   assert.match(css, /--color-bg:\s*#FFFFFF/i);
+  assert.match(css, /fonts\/nunito-latin\.woff2/);
+  assert.match(css, /fonts\/nunito-latin-ext\.woff2/);
   assert.match(html, /Muévete y cuídate sin barreras en Madrid/);
-  assert.match(html, /Movilidad · Salud · Cuidados · Madrid/);
+  assert.match(html, /La app que une transporte accesible, salud y cuidados a domicilio para ti y los tuyos\./);
+  assert.match(html, /Descubre CuidaM/);
+  assert.match(html, /Solicitar transporte adaptado/);
+  assert.match(html, /Citas &amp; Cuidados a domicilio/);
+  assert.match(html, /<brand-logo variant="horizontal"/);
+  assert.match(html, /<brand-logo variant="dark"/);
   assert.match(html, /brand\/logo-horizontal\.svg/);
   assert.match(html, /brand\/logo-dark\.svg/);
-  assert.match(html, /id="landing-view"/);
-  assert.match(html, /data-open-tab="transporte"/);
-  assert.match(html, /data-open-tab="salud"/);
-  assert.match(html, /data-open-tab="cuidados"/);
-  assert.match(html, /id="back-home"/);
-  assert.match(html, /id="t-dur"[^>]*max="720"/);
+  assert.match(html, /images\/hero-madrid\.jpg/);
+  assert.match(html, /id="header-access"[^>]*href="panel\/"/);
+  for (const navLabel of ["Cómo funciona", "Servicios", "Tarifas", "Para cuidadores", "Contacto", "Acceso"]) {
+    assert.ok(html.includes(navLabel), `falta el enlace ${navLabel}`);
+  }
+  assert.match(panelHtml, /id="app-view"/);
+  assert.match(panelHtml, /id="back-home"/);
+  assert.match(panelHtml, /id="t-dur"[^>]*max="720"/);
   const manifest = JSON.parse(await readFile(path.join(out, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.short_name, "CuidaM");
   assert.equal(manifest.theme_color, "#112233");
@@ -51,14 +67,23 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.doesNotMatch(sw, /CACHE = CACHE_PREFIX \+ \("dev"\)/);
 
   // Cache busting: URL versionadas en HTML e imports, y caché del SW por build.
-  assert.match(html, /src="app\.js\?v=[a-f0-9]{8}"/);
+  assert.match(html, /src="landing\.js\?v=[a-f0-9]{8}"/);
   assert.match(html, /href="styles\.css\?v=[a-f0-9]{8}"/);
+  assert.match(panelHtml, /src="\.\.\/app\.js\?v=[a-f0-9]{8}"/);
+  assert.match(panelHtml, /href="\.\.\/styles\.css\?v=[a-f0-9]{8}"/);
+  assert.match(landingJs, /import "\.\/brand-logo\.js\?v=[a-f0-9]{8}"/);
+  assert.match(landingJs, /register\("sw\.js"\)/);
+  assert.match(js, /import "\.\/brand-logo\.js\?v=[a-f0-9]{8}"/);
   assert.match(js, /from "\.\/src\/calc\.mjs\?v=[a-f0-9]{8}"/);
   assert.match(js, /from "\.\/src\/share\.mjs\?v=[a-f0-9]{8}"/);
-  assert.match(js, /register\("sw\.js"\)/); // registro estable, sin versionar
+  assert.match(js, /register\(`\$\{BASE\}sw\.js`\)/); // registro estable, sin versionar
   assert.ok(sw.includes(`const BUILD_VERSION = "${info.dataVersion}-${info.buildId}";`),
     "la caché del SW debe combinar versión de datos y buildId");
   assert.ok(sw.includes(`"app.js?v=${info.buildId}"`), "el precache debe usar las URL versionadas reales");
+  assert.ok(sw.includes(`"landing.js?v=${info.buildId}"`), "el precache debe incluir landing.js versionado");
+  assert.ok(sw.includes('"panel/index.html"'), "el precache debe incluir panel/index.html");
+  assert.ok(sw.includes('"images/hero-madrid.jpg"'), "el precache debe incluir la imagen hero");
+  assert.ok(sw.includes('"fonts/nunito-latin.woff2"'), "el precache debe incluir las fuentes Nunito");
   assert.ok(sw.includes('"icon-192.png"') && sw.includes('"icon-maskable-512.png"'), "el precache debe incluir los iconos PNG");
   assert.ok(sw.includes('"brand/logo-horizontal.svg"') && sw.includes('"brand/logo-dark.svg"'), "el precache debe incluir los logos de marca");
   assert.match(info.buildId, /^[a-f0-9]{8}$/);
@@ -74,7 +99,7 @@ test("el build es reproducible: mismos inputs, mismo buildId y mismos ficheros",
   const i1 = JSON.parse(await readFile(path.join(out1, "build-info.json"), "utf8"));
   const i2 = JSON.parse(await readFile(path.join(out2, "build-info.json"), "utf8"));
   assert.equal(i1.buildId, i2.buildId);
-  for (const f of ["index.html", "app.js", "sw.js", "build-info.json"]) {
+  for (const f of ["index.html", "panel/index.html", "landing.js", "app.js", "sw.js", "build-info.json"]) {
     assert.equal(await readFile(path.join(out1, f), "utf8"), await readFile(path.join(out2, f), "utf8"), `${f} difiere entre builds`);
   }
 });

@@ -62,4 +62,19 @@ test("server devuelve 400 ante URL malformada o traversal y sigue atendiendo /he
   assert.equal(icon.headers["content-type"], "image/png");
   assert.equal(icon.headers["x-content-type-options"], "nosniff");
   assert.match(icon.headers["content-security-policy"] ?? "", /default-src 'self'/);
+  assert.match(icon.headers["content-security-policy"] ?? "", /font-src 'self'/);
+
+  const panelRedirect = await request(port, "/panel");
+  assert.equal(panelRedirect.status, 302);
+  assert.equal(panelRedirect.headers.location, "/panel/");
+  const panelPage = await request(port, "/panel/");
+  assert.equal(panelPage.status, 200);
+  assert.equal(panelPage.headers["content-type"], "text/html; charset=utf-8");
+  assert.match(panelPage.body, /id="app-view"/);
+  const font = await request(port, "/fonts/nunito-latin.woff2");
+  assert.equal(font.status, 200);
+  assert.equal(font.headers["content-type"], "font/woff2");
+  const hero = await request(port, "/images/hero-madrid.jpg");
+  assert.equal(hero.status, 200);
+  assert.equal(hero.headers["content-type"], "image/jpeg");
 });

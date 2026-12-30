@@ -3,58 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="CuidaM, beta Sierra Noroeste de Madrid: elige transporte público a tu hospital, espera sanitaria o cuidados. Sin registro y sin guardar datos.">
+<meta name="description" content="CuidaM: la app que une transporte accesible, salud y cuidados a domicilio en Madrid. Beta Sierra Noroeste sin registro y sin guardar datos.">
 <meta name="theme-color" content="#112233">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>CuidaM — Movilidad, Salud y Cuidados en Madrid (Beta Sierra Noroeste)</title>
+<title>CuidaM — Movilidad, Salud y Cuidados en Madrid</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header class="site-header">
+<body class="page-landing">
+<header class="site-header site-header--landing">
   <div class="site-header__inner">
     <div class="header-top">
       <a class="brand" href="./" aria-label="CuidaM — inicio" data-brand-logo="horizontal">
-        <img class="brand-img brand-img--light" src="brand/logo-horizontal.svg" alt="" width="360" height="96">
-        <img class="brand-img brand-img--dark" src="brand/logo-dark.svg" alt="" width="360" height="96">
-        <span class="brand-fallback" aria-hidden="true">CuidaM</span>
+        <brand-logo variant="horizontal" auto-dark label="CuidaM">
+          <img class="brand-img brand-img--light" src="brand/logo-horizontal.svg" alt="" width="384" height="96">
+          <img class="brand-img brand-img--dark" src="brand/logo-dark.svg" alt="" width="384" height="96">
+          <span class="brand-fallback" aria-hidden="true">CuidaM</span>
+        </brand-logo>
       </a>
-      <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#tab-transporte" data-goto-tab="transporte">Transporte</a>
-        <a href="#tab-salud" data-goto-tab="salud">Salud</a>
-        <a href="#tab-cuidados" data-goto-tab="cuidados">Cuidados</a>
-        <a class="header-cta" id="header-cta" href="#opciones">Elegir opción</a>
+
+      <nav id="header-nav" class="header-nav" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#tarifas">Tarifas</a>
+        <a href="#para-cuidadores">Para cuidadores</a>
+        <a href="#contacto">Contacto</a>
       </nav>
+
+      <div class="header-actions">
+        <a class="btn-access" id="header-access" href="panel/">Acceso</a>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="header-nav" aria-label="Abrir menú de navegación">
+          <svg class="nav-toggle__icon nav-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="nav-toggle__icon nav-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </header>
+
 <main class="site-main">
-  <div id="landing-view" class="landing-view">
-    <section class="hero" aria-labelledby="landing-title">
-      <p class="eyebrow">Movilidad · Salud · Cuidados · Madrid</p>
-      <h1 id="landing-title" tabindex="-1">Muévete y cuídate sin barreras en Madrid</h1>
-      <p class="sub">CuidaM es un piloto Sierra Noroeste de Madrid para llegar en transporte público a tu hospital y volver, comparar la espera sanitaria y orientarte en cuidados. Sin registro y sin guardar datos.</p>
-      <div id="landing-freshness-slot" class="freshness-slot">
-        <div id="freshness" class="banner" role="status">Cargando fechas de los datos…</div>
+  <section class="landing-hero" aria-labelledby="landing-title">
+    <div class="landing-hero__inner">
+      <div class="landing-hero__copy">
+        <p class="eyebrow">Movilidad · Salud · Cuidados · Madrid</p>
+        <h1 id="landing-title" tabindex="-1">Muévete y cuídate sin barreras en Madrid</h1>
+        <p class="hero-sub">La app que une transporte accesible, salud y cuidados a domicilio para ti y los tuyos.</p>
+        <div class="hero-cta-row">
+          <a class="btn-primary btn-lg" id="hero-cta" href="#como-funciona">Descubre CuidaM</a>
+          <a class="btn-ghost btn-lg" href="panel/">Abrir panel</a>
+        </div>
+        <div id="freshness" class="banner freshness-inline" role="status">Cargando fechas de los datos…</div>
       </div>
-      <ul class="pillars" aria-label="Pilares de CuidaM">
-        <li><span class="pillar-dot" aria-hidden="true"></span>Transporte Adaptado</li>
-        <li><span class="pillar-dot" aria-hidden="true"></span>Citas Médicas</li>
-        <li><span class="pillar-dot" aria-hidden="true"></span>Cuidado a Domicilio</li>
-        <li><span class="pillar-dot" aria-hidden="true"></span>Red Madrid</li>
-      </ul>
-    </section>
-    <section id="opciones" class="options" aria-labelledby="options-title">
-      <div class="options-head">
-        <p class="eyebrow">Empieza por lo que necesitas</p>
-        <h2 id="options-title">¿Qué necesitas resolver hoy?</h2>
-        <p class="options-intro">Elige una opción para empezar. Dentro podrás cambiar de herramienta cuando quieras o volver a este inicio.</p>
+
+      <div class="landing-hero__visual" aria-label="Vista previa de CuidaM en Madrid con transporte adaptado y agenda de cuidados">
+        <svg class="hero-waves" viewBox="0 0 640 520" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <path d="M128 84C212 14 374 -6 488 46C600 98 634 228 602 344C570 460 444 514 304 504C164 494 42 426 18 312C-6 198 44 154 128 84Z" fill="#00B4D8" fill-opacity="0.16"/>
+          <path d="M58 398C136 334 242 356 322 406C404 456 516 474 592 396C620 368 636 440 618 492C584 532 104 536 40 492C18 466 26 424 58 398Z" fill="#FF5666" fill-opacity="0.18"/>
+          <path d="M-12 246C84 188 184 214 274 268C364 322 496 312 648 214" stroke="#00B4D8" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round"/>
+          <path d="M18 326C136 278 260 356 382 328C478 306 544 252 640 278" stroke="#FF5666" stroke-width="3.5" stroke-opacity="0.42" stroke-linecap="round" stroke-dasharray="10 10"/>
+        </svg>
+
+        <figure class="hero-photo-frame">
+          <img class="hero-photo" src="images/hero-madrid.jpg" width="1152" height="864" alt="Persona mayor acompañada por una cuidadora subiendo a un vehículo adaptado en una calle arbolada de Madrid" decoding="async">
+          <figcaption class="sr-only">Escena de movilidad acompañada y vehículo adaptado en Madrid.</figcaption>
+        </figure>
+
+        <div class="mockup-stack">
+          <article class="phone-mockup phone-mockup--back" aria-label="Vista previa: Citas y cuidados a domicilio">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-head">
+                <span class="phone-kicker">Agenda</span>
+                <span class="phone-title">Citas &amp; Cuidados a domicilio</span>
+              </div>
+              <div class="mini-cal" aria-hidden="true">
+                <div class="mini-cal__month">Mayo · 2026</div>
+                <div class="mini-cal__grid">
+                  <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span>
+                  <span>11</span><span>12</span><span>13</span><span>14</span><span class="is-today">15</span>
+                  <span>18</span><span class="has-dot">19</span><span>20</span><span>21</span><span>22</span>
+                </div>
+              </div>
+              <div class="phone-card">
+                <span class="phone-card__dot phone-card__dot--coral" aria-hidden="true"></span>
+                <div>
+                  <strong>Dra. López · 10:30</strong>
+                  <span>Traumatología · La Paz</span>
+                </div>
+              </div>
+              <div class="phone-card">
+                <span class="phone-card__dot phone-card__dot--cyan" aria-hidden="true"></span>
+                <div>
+                  <strong>Cuidadora en ruta</strong>
+                  <span>María G. · llega en 12 min</span>
+                </div>
+              </div>
+              <div class="phone-pills">
+                <span class="phone-pill">Citas Médicas</span>
+                <span class="phone-pill phone-pill--coral">Urgencias</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-mockup phone-mockup--front" aria-label="Vista previa: Solicitar transporte adaptado">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-head">
+                <span class="phone-kicker phone-kicker--cyan">Movilidad</span>
+                <span class="phone-title">Solicitar transporte adaptado</span>
+              </div>
+              <div class="mini-map" aria-hidden="true">
+                <svg viewBox="0 0 220 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="220" height="112" rx="14" fill="#EAF6FA"/>
+                  <path d="M0 32H220M0 78H220M54 0V112M122 0V112M182 0V112" stroke="#D1E7F0" stroke-width="4"/>
+                  <path d="M18 96L202 18" stroke="#FFFFFF" stroke-width="7"/>
+                  <path d="M36 86C72 78 96 48 134 44C158 41 174 34 186 28" stroke="#00B4D8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="7 6"/>
+                  <circle cx="36" cy="86" r="8" fill="#112233"/>
+                  <circle cx="36" cy="86" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="186" cy="28" r="9.5" fill="#FF5666"/>
+                  <circle cx="186" cy="28" r="4" fill="#FFFFFF"/>
+                </svg>
+                <span class="mini-map__tag mini-map__tag--from">Sol</span>
+                <span class="mini-map__tag mini-map__tag--to">Hosp. La Paz</span>
+              </div>
+              <div class="phone-route">
+                <div>
+                  <strong>Recogida accesible</strong>
+                  <span>Hoy · 09:15 · Rampa y acompañamiento</span>
+                </div>
+                <span class="phone-eta">12 min</span>
+              </div>
+              <div class="phone-cta">Confirmar trayecto</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars-bar" aria-label="Pilares de CuidaM">
+    <div class="pillars-bar__inner">
+      <a class="pillar-item" href="panel/#tab=transporte">
+        <span class="pillar-icon pillar-icon--cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3M8 7h8"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
+        </span>
+        <span class="pillar-text">
+          <strong>Transporte</strong>
+          <span>Ida y vuelta accesible</span>
+        </span>
+      </a>
+      <a class="pillar-item" href="panel/#tab=salud">
+        <span class="pillar-icon pillar-icon--coral" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.5S4.5 16 4.5 9.5A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 6.5-7.5 11-7.5 11Z"/><path d="M12 11v4M10 13h4"/></svg>
+        </span>
+        <span class="pillar-text">
+          <strong>Salud</strong>
+          <span>Espera y citas médicas</span>
+        </span>
+      </a>
+      <a class="pillar-item" href="panel/#tab=cuidados">
+        <span class="pillar-icon pillar-icon--cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+        </span>
+        <span class="pillar-text">
+          <strong>Cuidados</strong>
+          <span>Apoyo a domicilio y guías</span>
+        </span>
+      </a>
+      <a class="pillar-item" href="#servicios">
+        <span class="pillar-icon pillar-icon--coral" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </span>
+        <span class="pillar-text">
+          <strong>Red Madrid</strong>
+          <span>Sierra Noroeste y hospitales</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="landing-section" aria-labelledby="how-title">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2 id="how-title">Planifica tu desplazamiento y tus cuidados en tres pasos</h2>
+        <p class="section-intro">Sin crear cuenta ni guardar datos personales. Todo se calcula sobre datos abiertos verificados de la Comunidad de Madrid.</p>
+      </div>
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-num">1</span>
+          <h3>Indica tu municipio y tu cita</h3>
+          <p>Elige origen, hospital o trámite y la fecha. CuidaM aplica los festivos oficiales locales y regionales de ida y vuelta.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">2</span>
+          <h3>Revisa horarios, espera y apoyo</h3>
+          <p>Comprueba si llegas con margen y si puedes volver el mismo día, compara listas de espera o consulta pasos de dependencia.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">3</span>
+          <h3>Comparte el plan al instante</h3>
+          <p>Envía el enlace o el resumen por WhatsApp a familiares o cuidadores, o guárdalo para llevarlo a mano el día de la consulta.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="servicios" class="landing-section landing-section--tint" aria-labelledby="services-title">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Servicios</p>
+        <h2 id="services-title">¿Qué necesitas resolver hoy?</h2>
+        <p class="section-intro">Accede directamente a cada herramienta dentro del panel de CuidaM.</p>
       </div>
       <div class="option-grid">
-        <button type="button" class="option-card option-card--transporte" data-open-tab="transporte">
+        <a class="option-card option-card--transporte" href="panel/#tab=transporte">
           <span class="option-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2M16 18v2M7 7h4M13 7h4"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>
           </span>
@@ -62,107 +228,114 @@
           <span class="option-title">¿Puedo llegar y volver?</span>
           <span class="option-desc">Comprueba si llegas a tu cita en transporte público y si puedes volver el mismo día, con margen y alternativas.</span>
           <span class="option-cta">Calcular mi trayecto <span class="option-cta-arrow" aria-hidden="true">→</span></span>
-        </button>
-        <button type="button" class="option-card option-card--salud" data-open-tab="salud">
+        </a>
+        <a class="option-card option-card--salud" href="panel/#tab=salud">
           <span class="option-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.5S4.5 16 4.5 9.5A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 6.5-7.5 11-7.5 11Z"/><path d="M12 11v4M10 13h4"/></svg>
           </span>
           <span class="option-kicker">Salud</span>
           <span class="option-title">Compara la espera</span>
-          <span class="option-desc">Consulta la demora media publicada para tu especialidad y elige hospital según espera y viaje.</span>
+          <span class="option-desc">Consulta la demora media publicada para tu especialidad y elige hospital según espera y tiempo de viaje.</span>
           <span class="option-cta">Comparar hospitales <span class="option-cta-arrow" aria-hidden="true">→</span></span>
-        </button>
-        <button type="button" class="option-card option-card--cuidados" data-open-tab="cuidados">
+        </a>
+        <a class="option-card option-card--cuidados" href="panel/#tab=cuidados">
           <span class="option-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
           </span>
           <span class="option-kicker">Cuidados</span>
           <span class="option-title">Organiza los cuidados</span>
-          <span class="option-desc">Mira los pasos de dependencia y los centros de tu zona según tu situación y municipio.</span>
+          <span class="option-desc">Mira los pasos de dependencia, listas oficiales y centros cercanos según tu situación y municipio.</span>
           <span class="option-cta">Qué hacer esta semana <span class="option-cta-arrow" aria-hidden="true">→</span></span>
-        </button>
+        </a>
       </div>
-    </section>
-  </div>
-  <div id="app-view" class="app-view" hidden>
-    <div class="app-toolbar">
-      <button type="button" id="back-home" class="back-home"><span aria-hidden="true">←</span> Volver al inicio</button>
-      <p class="app-context"><span class="app-context__brand">CuidaM</span> · <span id="app-current-label">Transporte</span></p>
     </div>
-    <div id="app-freshness-slot" class="freshness-slot freshness-slot--app"></div>
-    <nav class="tabs-bar" aria-label="Capas">
-      <div class="tabs" role="tablist">
-        <button type="button" id="tab-btn-transporte" role="tab" aria-selected="true" aria-controls="tab-transporte" data-tab="transporte" class="tab active">Transporte</button>
-        <button type="button" id="tab-btn-salud" role="tab" aria-selected="false" aria-controls="tab-salud" data-tab="salud" class="tab" tabindex="-1">Salud</button>
-        <button type="button" id="tab-btn-cuidados" role="tab" aria-selected="false" aria-controls="tab-cuidados" data-tab="cuidados" class="tab" tabindex="-1">Cuidados</button>
+  </section>
+
+  <section id="tarifas" class="landing-section" aria-labelledby="pricing-title">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">Tarifas</p>
+        <h2 id="pricing-title">Uso gratuito y transparente en la beta</h2>
+        <p class="section-intro">CuidaM nace como herramienta ciudadana abierta para la Sierra Noroeste de Madrid.</p>
       </div>
-    </nav>
-    <div class="app-content">
-      <section id="tab-transporte" role="tabpanel" aria-labelledby="tab-btn-transporte">
-        <label class="field">Desde <select id="t-origin"></select></label>
-        <label class="field">Destino <select id="t-dest"></select></label>
-        <label class="field half">Fecha (opcional) <input id="t-date" type="date" aria-describedby="t-date-note"></label>
-        <label class="field half">Día manual <select id="t-day" aria-describedby="t-date-note"><option value="laborable">Laborable</option>
-          <option value="sabado">Sábado</option><option value="domingo">Domingo / festivo</option></select></label>
-        <label class="field half">Temporada (si no hay fecha) <select id="t-season"><option value="oct-jun">Octubre-junio</option>
-          <option value="jul-sep">Julio-septiembre</option><option value="agosto">Agosto</option></select></label>
-        <label class="check"><input id="t-manual" type="checkbox" aria-describedby="t-date-note"> Elegir el tipo de día manualmente</label>
-        <p class="note" id="t-date-note">Con fecha se usan los festivos oficiales de tu origen (ida) y del destino (vuelta), y la temporada se calcula sola. Marca «Elegir el tipo de día manualmente» si el año no está publicado o quieres forzarlo.</p>
-        <label class="field half">Hora a la que debes estar <input id="t-time" type="time" value="10:00"></label>
-        <label class="field half">Duración de la cita (min) <input id="t-dur" type="number" value="60" min="5" max="720" step="5" inputmode="numeric"></label>
-        <label class="field">Margen (min) <input id="t-margin" type="number" value="15" min="0" max="240" step="5" inputmode="numeric"></label>
-        <div class="actions">
-          <button id="t-go" class="primary">¿Puedo llegar y volver?</button>
-          <button id="t-clear" type="button" class="clear">Limpiar</button>
-        </div>
-        <div id="t-out" class="out" aria-live="polite"></div>
-      </section>
-      <section id="tab-salud" role="tabpanel" aria-labelledby="tab-btn-salud" hidden>
-        <label class="field">Desde <select id="s-origin"></select></label>
-        <label class="field">Caso <select id="s-case"></select></label>
-        <label class="field half">Fecha (opcional) <input id="s-date" type="date" aria-describedby="s-date-note"></label>
-        <label class="field half">Día manual <select id="s-day" aria-describedby="s-date-note"><option value="laborable">Laborable</option>
-          <option value="sabado">Sábado</option><option value="domingo">Domingo / festivo</option></select></label>
-        <label class="check"><input id="s-manual" type="checkbox" aria-describedby="s-date-note"> Elegir el tipo de día manualmente</label>
-        <label class="field">Preferencia <select id="s-pref"><option value="equilibrio">Equilibrio espera + viaje</option>
-          <option value="espera">Priorizar menor espera</option><option value="viaje">Priorizar viaje corto</option></select></label>
-        <p class="note" id="s-date-note">La fecha ajusta el viaje de ida (festivos del origen) y de vuelta (festivos del hospital). Si el año no está publicado, marca el tipo de día manual.</p>
-        <div class="actions">
-          <button id="s-go" class="primary">Comparar hospitales</button>
-          <button id="s-clear" type="button" class="clear">Limpiar</button>
-        </div>
-        <div id="s-out" class="out" aria-live="polite"></div>
-        <p class="note">La demora media describe a quienes ya esperaban a fecha de corte; no predice tu fecha.
-        La prioridad clínica manda. No introduzcas DNI, tarjeta sanitaria ni diagnóstico.</p>
-        <p id="s-legal" class="note"></p>
-      </section>
-      <section id="tab-cuidados" role="tabpanel" aria-labelledby="tab-btn-cuidados" hidden>
-        <label class="field">Municipio de empadronamiento <select id="c-origin"></select></label>
-        <label class="field half">Fase <select id="c-phase"><option value="sin-solicitar">Aún no solicitado</option>
-          <option value="solicitado">Solicitado, esperando</option>
-          <option value="valorado">Valorado / con PIA</option></select></label>
-        <label class="field half">Grado <select id="c-grade"><option value="desconocido">No lo sé</option>
-          <option>I</option><option>II</option><option>III</option><option>III+</option></select></label>
-        <label class="field">Preferencia <select id="c-pref"><option value="no-sabe">Sin preferencia</option>
-          <option value="cerca">Centro con viaje verificado</option>
-          <option value="publica">Financiación pública o total</option></select></label>
-        <label class="check"><input id="c-alone" type="checkbox" checked> Vive sola</label>
-        <div class="actions">
-          <button id="c-go" class="primary">Qué hacer esta semana</button>
-          <button id="c-clear" type="button" class="clear">Limpiar</button>
-        </div>
-        <div id="c-out" class="out" aria-live="polite"></div>
-      </section>
+      <div class="pricing-grid">
+        <article class="pricing-card pricing-card--featured">
+          <span class="pricing-badge">Beta Sierra Noroeste</span>
+          <h3>Acceso ciudadano</h3>
+          <p class="pricing-price">0 € <span>/ siempre en la beta</span></p>
+          <ul class="check-list">
+            <li>Planificador de ida y vuelta en transporte público</li>
+            <li>Comparativa de demora media y hospitales SERMAS</li>
+            <li>Guía de dependencia y centros cercanos</li>
+            <li>Sin registro ni almacenamiento de datos personales</li>
+          </ul>
+          <a class="btn-primary" href="panel/">Entrar al panel</a>
+        </article>
+        <article class="pricing-card">
+          <h3>Servicios externos</h3>
+          <p class="pricing-price">Tarifa oficial <span>CRTM / CAM</span></p>
+          <ul class="check-list">
+            <li>Los billetes y abonos de autobús se abonan según tarifa oficial CRTM</li>
+            <li>Las cuantías y copagos de dependencia dependen de la resolución oficial de la Comunidad de Madrid</li>
+            <li>Los centros privados muestran solo referencia pública; confirma plazas y precios directamente con el centro</li>
+          </ul>
+        </article>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section id="para-cuidadores" class="landing-section landing-section--dark" aria-labelledby="caregivers-title">
+    <div class="section-inner caregivers-grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Para cuidadores y familias</p>
+        <h2 id="caregivers-title">Coordina cada visita médica sin llamadas interminables</h2>
+        <p class="caregivers-copy">Si acompañas a una persona mayor o dependiente, sabes que el reto no es solo conseguir cita: es llegar a tiempo, volver antes de que acabe el servicio y entender qué ayudas existen.</p>
+        <a class="btn-primary btn-lg" href="panel/#tab=cuidados">Explorar guía de cuidados</a>
+      </div>
+      <ul class="caregiver-points">
+        <li>
+          <strong>Vuelta asegurada el mismo día</strong>
+          <span>Te avisamos si la última expedición te deja sin margen tras la consulta.</span>
+        </li>
+        <li>
+          <strong>Resúmenes listos para compartir</strong>
+          <span>Copia el enlace o el texto claro con horarios, hospital y festivos para toda la familia.</span>
+        </li>
+        <li>
+          <strong>Centros y trámites ordenados</strong>
+          <span>Servicios sociales de tu municipio, cuantías orientativas y centros con financiación pública o privada.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacto" class="landing-section" aria-labelledby="contact-title">
+    <div class="section-inner contact-box">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2 id="contact-title">¿Detectas un horario desactualizado o quieres colaborar?</h2>
+        <p class="section-intro">El código y la revisión de datos abiertos se gestionan de forma transparente. Nunca envíes DNI, tarjeta sanitaria ni diagnósticos médicos.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn-primary" href="https://github.com/sdij/puedo-llegar-de-verdad/issues" target="_blank" rel="noopener noreferrer">Enviar aviso o sugerencia</a>
+        <a class="btn-ghost" href="https://github.com/sdij/puedo-llegar-de-verdad/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">Estado de actualización</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>
-  <p class="footer-brand">CuidaM · Movilidad, Salud, Cuidados y Madrid</p>
-  <p>Beta: no sustituye a CRTM, SERMAS ni servicios sociales. Confirma horarios en crtm.es antes de viajar.
-  Sin tiempo real en interurbanos; las horas con ≈ son estimadas.</p>
-  <p id="sources"></p>
-  <p><a href="https://github.com/sdij/puedo-llegar-de-verdad/actions/workflows/update.yml" target="_blank" rel="noopener">Actualizar datos (mantenedor)</a></p>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-brand-row">
+      <brand-logo variant="dark" label="CuidaM" class="footer-logo"></brand-logo>
+      <p class="footer-tagline">Movilidad · Salud · Cuidados · Madrid</p>
+    </div>
+    <p>Beta: no sustituye a CRTM, SERMAS ni servicios sociales. Confirma horarios en crtm.es antes de viajar. Sin tiempo real en interurbanos; las horas con ≈ son estimadas.</p>
+    <p id="sources"></p>
+    <p><a href="panel/">Ir al panel</a> · <a href="https://github.com/sdij/puedo-llegar-de-verdad/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">Actualizar datos (mantenedor)</a></p>
+  </div>
 </footer>
-<script type="module" src="app.js"></script>
+
+<script type="module" src="landing.js"></script>
 </body>
 </html>
