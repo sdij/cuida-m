@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title">
+  <title id="title">CuidaM</title>
+  <g transform="translate(3 10) scale(0.72)">
+    <path d="M62 25C55 14 40 9 28 15C12 23 8 43 20 56L62 82L104 56C116 43 112 23 96 15C84 9 69 14 62 25Z" fill="none" stroke="#FF5666" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 68L35 35L53 62L72 21L90 62L105 43" fill="none" stroke="#00B4D8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="116" cy="36" r="6" fill="#00B4D8"/>
+  </g>
+  <text x="126" y="67" fill="#112233" font-family="Nunito, Avenir Next, Segoe UI, ui-rounded, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="-2.5">CuidaM</text>
+</svg>

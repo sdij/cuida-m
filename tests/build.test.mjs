@@ -10,7 +10,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   const out = await mkdtemp(path.join(tmpdir(), "dist-"));
   const r = spawnSync(process.execPath, ["scripts/build.mjs", "--out", out], { cwd: root, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
-  for (const f of ["index.html","app.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
+  for (const f of ["index.html","app.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
     await access(path.join(out, f));
   const html = await readFile(path.join(out, "index.html"), "utf8");
   const js = await readFile(path.join(out, "app.js"), "utf8");
@@ -26,7 +26,18 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   const css = await readFile(path.join(out, "styles.css"), "utf8");
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /@media print/);
+  assert.match(css, /--color-coral:\s*#FF5666/i);
+  assert.match(css, /--color-cyan:\s*#00B4D8/i);
+  assert.match(css, /--color-navy:\s*#112233/i);
+  assert.match(css, /--color-bg:\s*#FFFFFF/i);
+  assert.match(html, /Muévete y cuídate sin barreras en Madrid/);
+  assert.match(html, /Movilidad · Salud · Cuidados · Madrid/);
+  assert.match(html, /brand\/logo-horizontal\.svg/);
+  assert.match(html, /brand\/logo-dark\.svg/);
   assert.match(html, /id="t-dur"[^>]*max="720"/);
+  const manifest = JSON.parse(await readFile(path.join(out, "manifest.webmanifest"), "utf8"));
+  assert.equal(manifest.short_name, "CuidaM");
+  assert.equal(manifest.theme_color, "#112233");
   const sw = await readFile(path.join(out, "sw.js"), "utf8");
   assert.doesNotMatch(sw, /__BUILD_VERSION__/);
   assert.match(sw, /puedo-llegar-/);
@@ -44,6 +55,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
     "la caché del SW debe combinar versión de datos y buildId");
   assert.ok(sw.includes(`"app.js?v=${info.buildId}"`), "el precache debe usar las URL versionadas reales");
   assert.ok(sw.includes('"icon-192.png"') && sw.includes('"icon-maskable-512.png"'), "el precache debe incluir los iconos PNG");
+  assert.ok(sw.includes('"brand/logo-horizontal.svg"') && sw.includes('"brand/logo-dark.svg"'), "el precache debe incluir los logos de marca");
   assert.match(info.buildId, /^[a-f0-9]{8}$/);
 });
 

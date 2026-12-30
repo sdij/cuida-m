@@ -1,9 +1,18 @@
-# ¿Puedo llegar de verdad? — despliegue estático con GitHub Actions + Pages
+# CuidaM — despliegue estático con GitHub Actions + Pages
 
 Beta para la Sierra Noroeste de Madrid (10 orígenes, 12 hospitales) con tres
 capas: **Transporte** (llegar y volver el mismo día), **Salud** (espera oficial
 + viaje) y **Cuidados** (dependencia en Madrid). Sin cuentas para quien la usa
 y sin guardar datos de visitantes.
+
+La identidad visible es **CuidaM** (*Movilidad · Salud · Cuidados · Madrid*).
+El símbolo de corazón y latido, las variantes de logo y el icono PWA viven en
+`public/brand/` y `public/icon*.png`. Los tokens de color están en
+`public/styles.css`: coral `#FF5666`, cyan `#00B4D8`, navy `#112233` y blanco
+`#FFFFFF`, con derivados accesibles para texto y botones (coral oscuro
+`#C92F40` y cyan oscuro `#007A94`). Se mantienen el modo oscuro, la impresión,
+la CSP sin recursos externos y las rutas relativas; el identificador técnico
+`puedo-llegar-` del service worker y la URL del repositorio no cambian.
 
 **Elección de Sergio:** despliegue estático con GitHub Actions y GitHub Pages.
 No hay servidor Node en producción: Actions construye `dist/` y Pages sirve

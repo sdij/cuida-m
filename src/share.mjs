@@ -80,7 +80,7 @@ export function buildShareText(r, inputs, url) {
     ...(dayLine ? [dayLine] : []),
     `Ruta: ${r.route} · ≈${r.oneWayMin} min por trayecto (${r.oneWayRange[0]}-${r.oneWayRange[1]}), ${r.transfers} transbordo(s).`,
     `Debo estar a las ${inputs.arriveBy} (cita de ${inputs.durationMin} min, margen ${inputs.marginMin} min).`,
-    `Verificado con ¿Puedo llegar de verdad? ${url}`,
+    `Verificado con CuidaM ${url}`,
   ].join("\n");
 }
 
@@ -99,7 +99,7 @@ export function buildHealthShareText(rows, inputs, url) {
       lines.push(`${index + 1}. ${r.hospitalName}: ${r.score} puntos (demora media ${r.meanWaitDays} días, ${r.patients} pacientes; viaje ≈${r.oneWayMin} min, ${r.transfers} transbordo(s); ${VERDICT_LABELS[r.verdict] ?? r.verdict}${dayLine}).`);
     });
   }
-  lines.push(`Verificado con ¿Puedo llegar de verdad? ${url}`);
+  lines.push(`Verificado con CuidaM ${url}`);
   return lines.join("\n");
 }
 

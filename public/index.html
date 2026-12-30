@@ -5,20 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Beta Sierra Noroeste de Madrid: llegar en transporte público a tu hospital y volver, comparar la espera sanitaria y orientarte en dependencia. Sin registro y sin guardar datos.">
+<meta name="description" content="CuidaM, beta Sierra Noroeste de Madrid: llega en transporte público a tu hospital y vuelve, compara la espera sanitaria y orienta tu cuidado. Sin registro y sin guardar datos.">
+<meta name="theme-color" content="#112233">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>¿Puedo llegar de verdad? Beta Sierra Noroeste</title>
+<title>CuidaM — Movilidad, Salud y Cuidados en Madrid (Beta Sierra Noroeste)</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>¿Puedo llegar de verdad?</h1>
-  <p class="sub">Piloto Sierra Noroeste de Madrid · Transporte, Salud y Cuidados · Sin registro, sin guardar datos</p>
-  <div id="freshness" class="banner" role="status">Cargando fechas de los datos…</div>
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="header-top">
+      <a class="brand" href="./" aria-label="CuidaM — inicio" data-brand-logo="horizontal">
+        <img class="brand-img brand-img--light" src="brand/logo-horizontal.svg" alt="" width="360" height="96">
+        <img class="brand-img brand-img--dark" src="brand/logo-dark.svg" alt="" width="360" height="96">
+        <span class="brand-fallback" aria-hidden="true">CuidaM</span>
+      </a>
+      <nav class="header-nav" aria-label="Accesos rápidos">
+        <a href="#tab-transporte" data-goto-tab="transporte">Transporte</a>
+        <a href="#tab-salud" data-goto-tab="salud">Salud</a>
+        <a href="#tab-cuidados" data-goto-tab="cuidados">Cuidados</a>
+        <a class="header-cta" href="#tab-transporte" data-goto-tab="transporte">Calcular mi trayecto</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">Movilidad · Salud · Cuidados · Madrid</p>
+      <h1>Muévete y cuídate sin barreras en Madrid</h1>
+      <p class="sub">CuidaM es un piloto Sierra Noroeste de Madrid para llegar en transporte público a tu hospital y volver, comparar la espera sanitaria y orientarte en cuidados. Sin registro y sin guardar datos.</p>
+      <div id="freshness" class="banner" role="status">Cargando fechas de los datos…</div>
+      <ul class="pillars" aria-label="Pilares de CuidaM">
+        <li><span class="pillar-dot" aria-hidden="true"></span>Transporte Adaptado</li>
+        <li><span class="pillar-dot" aria-hidden="true"></span>Citas Médicas</li>
+        <li><span class="pillar-dot" aria-hidden="true"></span>Cuidado a Domicilio</li>
+        <li><span class="pillar-dot" aria-hidden="true"></span>Red Madrid</li>
+      </ul>
+    </div>
+  </div>
 </header>
-<nav aria-label="Capas">
+<nav class="tabs-bar" aria-label="Capas">
   <div class="tabs" role="tablist">
     <button type="button" id="tab-btn-transporte" role="tab" aria-selected="true" aria-controls="tab-transporte" data-tab="transporte" class="tab active">Transporte</button>
     <button type="button" id="tab-btn-salud" role="tab" aria-selected="false" aria-controls="tab-salud" data-tab="salud" class="tab" tabindex="-1">Salud</button>
@@ -83,6 +108,7 @@
   </section>
 </main>
 <footer>
+  <p class="footer-brand">CuidaM · Movilidad, Salud, Cuidados y Madrid</p>
   <p>Beta: no sustituye a CRTM, SERMAS ni servicios sociales. Confirma horarios en crtm.es antes de viajar.
   Sin tiempo real en interurbanos; las horas con ≈ son estimadas.</p>
   <p id="sources"></p>

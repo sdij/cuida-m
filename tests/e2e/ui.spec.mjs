@@ -89,7 +89,7 @@ test("Salud comparte resultado y enlace, y el enlace reabre la pestaña Salud", 
   );
   expect(sharedText).toContain("Fecha: 2026-05-15.");
   expect(sharedText).toMatch(/1\. Hospital Universitario .* puntos/);
-  expect(sharedText).toContain(`Verificado con ¿Puedo llegar de verdad? ${appUrl}`);
+  expect(sharedText).toContain(`Verificado con CuidaM ${appUrl}`);
 
   await page.click("#s-share-link");
   await expect(page.locator("#s-share-link")).toHaveText("Enlace copiado");
@@ -129,6 +129,42 @@ test("Torrejón muestra frecuencia, variantes y conexión de la 224", async ({ p
   await expect(detail).toContainText("Sólo hasta La Zarzuela");
   await expect(detail).toContainText("Refuerzos sólo desde Terminal Plaza de España");
   await expect(detail.locator('a[href="https://www.crtm.es/datos_lineas/horarios/8224H1.pdf"]')).toBeVisible();
+});
+
+test("la cabecera CuidaM muestra los pilares y navega a las capas existentes", async ({ page }) => {
+  await openApp(page);
+  await expect(page).toHaveTitle(/CuidaM/);
+  await expect(page.locator(".brand-img--light")).toBeVisible();
+  await expect(page.locator("h1")).toHaveText("Muévete y cuídate sin barreras en Madrid");
+  await expect(page.locator(".pillars li")).toHaveCount(4);
+  await expect(page.locator(".pillars")).toContainText("Transporte Adaptado");
+  await expect(page.locator(".pillars")).toContainText("Citas Médicas");
+  await expect(page.locator(".pillars")).toContainText("Cuidado a Domicilio");
+  await expect(page.locator(".pillars")).toContainText("Red Madrid");
+
+  await page.click('.header-nav [data-goto-tab="salud"]');
+  await expect(page.locator("#tab-btn-salud")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#tab-salud")).toBeVisible();
+  await page.click(".header-cta");
+  await expect(page.locator("#tab-btn-transporte")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#tab-transporte")).toBeVisible();
+});
+
+test("el logo CuidaM tiene fallback limpio si no cargan las imágenes", async ({ page }) => {
+  await page.route("**/brand/*.svg", (route) => route.abort());
+  await openApp(page);
+  await expect(page.locator(".brand")).toHaveClass(/brand--fallback/);
+  await expect(page.locator(".brand-fallback")).toBeVisible();
+  await expect(page.locator(".brand-fallback")).toHaveText("CuidaM");
+});
+
+test("la interfaz no desborda horizontalmente en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  await expect(page.locator(".brand-img--light")).toBeVisible();
+  await expect(page.locator("#tab-btn-cuidados")).toBeVisible();
 });
 
 test("las notas de fecha están asociadas a sus controles y las pestañas responden al teclado", async ({ page }) => {

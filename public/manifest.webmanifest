@@ -1,12 +1,13 @@
 {
-  "name": "¿Puedo llegar de verdad?",
-  "short_name": "Puedo llegar",
+  "name": "CuidaM — Movilidad, Salud y Cuidados",
+  "short_name": "CuidaM",
+  "description": "Piloto Sierra Noroeste de Madrid: transporte público a tu hospital y vuelta, espera sanitaria y cuidados. Sin registro y sin guardar datos.",
   "lang": "es",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#f7f5ef",
-  "theme_color": "#14532d",
+  "background_color": "#FFFFFF",
+  "theme_color": "#112233",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

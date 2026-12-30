@@ -2,6 +2,23 @@ import { planTransport, rankHealth, carePlan, fmt } from "./src/calc.mjs";
 import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function mountBrandLogos() {
+  document.querySelectorAll("[data-brand-logo]").forEach((container) => {
+    const images = [...container.querySelectorAll(".brand-img")];
+    if (!images.length) return;
+    let failed = 0;
+    const fail = () => {
+      failed += 1;
+      if (failed >= images.length) container.classList.add("brand--fallback");
+    };
+    images.forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) fail();
+      else img.addEventListener("error", fail, { once: true });
+    });
+  });
+}
+mountBrandLogos();
 const safeUrl = (value) => {
   const s = String(value ?? "");
   return /^https?:\/\//i.test(s) ? s : "";
@@ -266,6 +283,24 @@ tabs.forEach((tab) => {
   });
 });
 selectTab(tabs[0]);
+
+function goToTab(tabName) {
+  const tab = tabs.find((item) => item.dataset.tab === tabName);
+  if (!tab) return;
+  selectTab(tab);
+  if (location.hash) syncHashFromControls();
+  const panel = $(`tab-${tabName}`);
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  panel.querySelector("select, input, button")?.focus({ preventScroll: true });
+}
+document.querySelectorAll("[data-goto-tab]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const tabName = link.dataset.gotoTab;
+    if (!tabs.some((tab) => tab.dataset.tab === tabName)) return;
+    event.preventDefault();
+    goToTab(tabName);
+  });
+});
 
 $("t-go").addEventListener("click", () => {
   try {
