@@ -12,7 +12,7 @@ if (location.hash.length > 1) {
   }
 }
 
-// Menú hamburguesa accesible en móvil (mantiene visible logo y botón Acceso).
+// Menú hamburguesa accesible en móvil (mantiene visible el logo).
 function initMobileNav() {
   const toggle = $("nav-toggle");
   const nav = $("header-nav");

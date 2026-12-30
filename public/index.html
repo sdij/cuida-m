@@ -34,7 +34,6 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn-access" id="header-access" href="panel/">Acceso</a>
         <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="header-nav" aria-label="Abrir menú de navegación">
           <svg class="nav-toggle__icon nav-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="nav-toggle__icon nav-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -58,7 +57,7 @@
         <div id="freshness" class="banner freshness-inline" role="status">Cargando fechas de los datos…</div>
       </div>
 
-      <div class="landing-hero__visual" aria-label="Vista previa de CuidaM en Madrid con transporte adaptado y agenda de cuidados">
+      <div class="landing-hero__visual" aria-label="Escenas de CuidaM en la Sierra Noroeste de Madrid: transporte público, salud y cuidados">
         <svg class="hero-waves" viewBox="0 0 640 520" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
           <path d="M128 84C212 14 374 -6 488 46C600 98 634 228 602 344C570 460 444 514 304 504C164 494 42 426 18 312C-6 198 44 154 128 84Z" fill="#00B4D8" fill-opacity="0.16"/>
           <path d="M58 398C136 334 242 356 322 406C404 456 516 474 592 396C620 368 636 440 618 492C584 532 104 536 40 492C18 466 26 424 58 398Z" fill="#FF5666" fill-opacity="0.18"/>
@@ -66,79 +65,33 @@
           <path d="M18 326C136 278 260 356 382 328C478 306 544 252 640 278" stroke="#FF5666" stroke-width="3.5" stroke-opacity="0.42" stroke-linecap="round" stroke-dasharray="10 10"/>
         </svg>
 
-        <figure class="hero-photo-frame">
-          <img class="hero-photo" src="images/hero-madrid.jpg" width="1152" height="864" alt="Persona mayor acompañada por una cuidadora subiendo a un vehículo adaptado en una calle arbolada de Madrid" decoding="async">
-          <figcaption class="sr-only">Escena de movilidad acompañada y vehículo adaptado en Madrid.</figcaption>
-        </figure>
+        <div class="hero-mosaic">
+          <a class="hero-tile hero-tile--transporte" href="panel/#tab=transporte">
+            <img src="images/hero-transporte.jpg" width="960" height="720" alt="Pareja mayor caminando junto a un autobús interurbano verde y blanco en una parada de la Sierra Noroeste de Madrid" decoding="async">
+            <span class="hero-tile__overlay">
+              <span class="hero-tile__badge hero-tile__badge--cyan">Transporte</span>
+              <strong>Ida y vuelta al hospital</strong>
+              <span>Horarios CRTM y festivos reales</span>
+            </span>
+          </a>
 
-        <div class="mockup-stack">
-          <article class="phone-mockup phone-mockup--back" aria-label="Vista previa: Citas y cuidados a domicilio">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-screen">
-              <div class="phone-head">
-                <span class="phone-kicker">Agenda</span>
-                <span class="phone-title">Citas &amp; Cuidados a domicilio</span>
-              </div>
-              <div class="mini-cal" aria-hidden="true">
-                <div class="mini-cal__month">Mayo · 2026</div>
-                <div class="mini-cal__grid">
-                  <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span>
-                  <span>11</span><span>12</span><span>13</span><span>14</span><span class="is-today">15</span>
-                  <span>18</span><span class="has-dot">19</span><span>20</span><span>21</span><span>22</span>
-                </div>
-              </div>
-              <div class="phone-card">
-                <span class="phone-card__dot phone-card__dot--coral" aria-hidden="true"></span>
-                <div>
-                  <strong>Dra. López · 10:30</strong>
-                  <span>Traumatología · La Paz</span>
-                </div>
-              </div>
-              <div class="phone-card">
-                <span class="phone-card__dot phone-card__dot--cyan" aria-hidden="true"></span>
-                <div>
-                  <strong>Cuidadora en ruta</strong>
-                  <span>María G. · llega en 12 min</span>
-                </div>
-              </div>
-              <div class="phone-pills">
-                <span class="phone-pill">Citas Médicas</span>
-                <span class="phone-pill phone-pill--coral">Urgencias</span>
-              </div>
-            </div>
-          </article>
+          <a class="hero-tile hero-tile--salud" href="panel/#tab=salud">
+            <img src="images/hero-salud.jpg" width="840" height="630" alt="Médica conversando con un paciente mayor y su hija en un hospital público luminoso" decoding="async">
+            <span class="hero-tile__overlay">
+              <span class="hero-tile__badge hero-tile__badge--coral">Salud</span>
+              <strong>Compara la espera</strong>
+              <span>Demoras oficiales SERMAS</span>
+            </span>
+          </a>
 
-          <article class="phone-mockup phone-mockup--front" aria-label="Vista previa: Solicitar transporte adaptado">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-screen">
-              <div class="phone-head">
-                <span class="phone-kicker phone-kicker--cyan">Movilidad</span>
-                <span class="phone-title">Solicitar transporte adaptado</span>
-              </div>
-              <div class="mini-map" aria-hidden="true">
-                <svg viewBox="0 0 220 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="220" height="112" rx="14" fill="#EAF6FA"/>
-                  <path d="M0 32H220M0 78H220M54 0V112M122 0V112M182 0V112" stroke="#D1E7F0" stroke-width="4"/>
-                  <path d="M18 96L202 18" stroke="#FFFFFF" stroke-width="7"/>
-                  <path d="M36 86C72 78 96 48 134 44C158 41 174 34 186 28" stroke="#00B4D8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="7 6"/>
-                  <circle cx="36" cy="86" r="8" fill="#112233"/>
-                  <circle cx="36" cy="86" r="3.5" fill="#FFFFFF"/>
-                  <circle cx="186" cy="28" r="9.5" fill="#FF5666"/>
-                  <circle cx="186" cy="28" r="4" fill="#FFFFFF"/>
-                </svg>
-                <span class="mini-map__tag mini-map__tag--from">Sol</span>
-                <span class="mini-map__tag mini-map__tag--to">Hosp. La Paz</span>
-              </div>
-              <div class="phone-route">
-                <div>
-                  <strong>Recogida accesible</strong>
-                  <span>Hoy · 09:15 · Rampa y acompañamiento</span>
-                </div>
-                <span class="phone-eta">12 min</span>
-              </div>
-              <div class="phone-cta">Confirmar trayecto</div>
-            </div>
-          </article>
+          <a class="hero-tile hero-tile--cuidados" href="panel/#tab=cuidados">
+            <img src="images/hero-cuidados.jpg" width="840" height="630" alt="Familiar organizando la semana con una mujer mayor en casa junto a una ventana luminosa de Madrid" decoding="async">
+            <span class="hero-tile__overlay">
+              <span class="hero-tile__badge hero-tile__badge--cyan">Cuidados</span>
+              <strong>Apoyo y dependencia</strong>
+              <span>Trámites y centros cercanos</span>
+            </span>
+          </a>
         </div>
       </div>
     </div>

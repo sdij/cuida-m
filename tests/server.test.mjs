@@ -74,7 +74,9 @@ test("server devuelve 400 ante URL malformada o traversal y sigue atendiendo /he
   const font = await request(port, "/fonts/nunito-latin.woff2");
   assert.equal(font.status, 200);
   assert.equal(font.headers["content-type"], "font/woff2");
-  const hero = await request(port, "/images/hero-madrid.jpg");
-  assert.equal(hero.status, 200);
-  assert.equal(hero.headers["content-type"], "image/jpeg");
+  for (const img of ["hero-transporte.jpg", "hero-salud.jpg", "hero-cuidados.jpg"]) {
+    const hero = await request(port, `/images/${img}`);
+    assert.equal(hero.status, 200);
+    assert.equal(hero.headers["content-type"], "image/jpeg");
+  }
 });
