@@ -6,11 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Panel CuidaM, beta Sierra Noroeste de Madrid: calcula transporte público a tu hospital, compara espera sanitaria y organiza cuidados.">
-<meta name="theme-color" content="#112233">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <title>Panel CuidaM — Transporte, Salud y Cuidados en Madrid</title>
+<script src="../theme.js"></script>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="page-panel" data-base="../">
@@ -30,6 +31,10 @@
         <a href="#tab-cuidados" data-goto-tab="cuidados">Cuidados</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <a class="btn-ghost btn-sm" href="../">← Inicio</a>
       </div>
     </div>

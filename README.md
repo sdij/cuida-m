@@ -10,7 +10,7 @@ El símbolo de corazón y latido, las variantes de logo y el icono PWA viven en
 `public/brand/` y `public/icon*.png`. Los tokens de color están en
 `public/styles.css`: coral `#FF5666`, cyan `#00B4D8`, navy `#112233` y blanco
 `#FFFFFF`, con derivados accesibles para texto y botones (coral oscuro
-`#C92F40` y cyan oscuro `#007A94`). Se mantienen el modo oscuro, la impresión,
+`#C92F40` y cyan oscuro `#007A94`). La app arranca en modo claro y ofrece un selector para activar el modo oscuro; se mantienen la impresión,
 la CSP sin recursos externos y las rutas relativas; el identificador técnico
 `puedo-llegar-` del service worker no cambia; el repositorio es
 `sdij/cuida-m`.
@@ -222,7 +222,7 @@ expediciones preferentes); validación que rechaza corredores, gateways, cobertu
 de salud/cuidados mal definidos; extracción de rejillas/frecuencias y
 cobertura de escenarios; build con rutas relativas, service worker
 versionado para subruta de Pages, iconos PNG precacheados, botón de reintento
-en fallo de carga (con carga independiente por capa y reintento), tema oscuro e impresión, y enlace compartible (Transporte,
+en fallo de carga (con carga independiente por capa y reintento), selector de tema claro/oscuro e impresión, y enlace compartible (Transporte,
 Salud y Cuidados) que se sincroniza al cambiar los controles e incluye la pestaña activa;
 compartir resultado en Salud, vista previa local con el dataset de festivos y notas de fecha
 asociadas con `aria-describedby`. Las pruebas E2E de Playwright cubren festivo local en

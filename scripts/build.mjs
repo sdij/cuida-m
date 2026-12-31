@@ -30,7 +30,7 @@ if (existsSync(path.join(root, "CNAME"))) await cp(path.join(root, "CNAME"), pat
 const manifest = JSON.parse(await readFile(path.join(root, "data/current/manifest.json"), "utf8"));
 const cacheVersion = String(manifest.version).replace(/[^a-zA-Z0-9._-]/g, "-");
 
-const shellFiles = ["index.html", "panel/index.html", "landing.js", "app.js", "brand-logo.js", "styles.css", "sw.js", "src/calc.mjs", "src/share.mjs",
+const shellFiles = ["index.html", "panel/index.html", "landing.js", "app.js", "theme.js", "brand-logo.js", "styles.css", "sw.js", "src/calc.mjs", "src/share.mjs",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg",
   "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
@@ -47,11 +47,13 @@ const rewrite = async (file, pairs) => {
 // El registro del service worker mantiene URL estable (sw.js): el navegador
 // ya lo revalida sin caché; versionarlo crearía registros duplicados.
 await rewrite("index.html", [
+  ['"theme.js"', `"theme.js${V}"`],
   ['"styles.css"', `"styles.css${V}"`],
   ['"landing.js"', `"landing.js${V}"`],
   ['"manifest.webmanifest"', `"manifest.webmanifest${V}"`],
 ]);
 await rewrite("panel/index.html", [
+  ['"../theme.js"', `"../theme.js${V}"`],
   ['"../styles.css"', `"../styles.css${V}"`],
   ['"../app.js"', `"../app.js${V}"`],
   ['"../manifest.webmanifest"', `"../manifest.webmanifest${V}"`],
@@ -66,7 +68,7 @@ await rewrite("app.js", [
 ]);
 
 const swPath = path.join(out, "sw.js");
-const shellPaths = ["index.html", "panel/index.html", `landing.js${V}`, `app.js${V}`, `brand-logo.js${V}`, `styles.css${V}`, `src/calc.mjs${V}`, `src/share.mjs${V}`, `manifest.webmanifest${V}`, "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
+const shellPaths = ["index.html", "panel/index.html", `landing.js${V}`, `app.js${V}`, `theme.js${V}`, `brand-logo.js${V}`, `styles.css${V}`, `src/calc.mjs${V}`, `src/share.mjs${V}`, `manifest.webmanifest${V}`, "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
 let sw = await readFile(swPath, "utf8");
 sw = sw.replaceAll("__BUILD_VERSION__", `${cacheVersion}-${buildId}`);
 sw = sw.replace(/const SHELL_PATHS = \[[^\]]*\];/, `const SHELL_PATHS = ${JSON.stringify(shellPaths)};`);

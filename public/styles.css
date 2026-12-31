@@ -66,11 +66,10 @@
   --radius-md:1rem;
   --radius-sm:.8rem;
   --container:72rem;
-  color-scheme:light dark;
+  color-scheme:light;
 }
 
-@media (prefers-color-scheme:dark){
-  :root{
+:root[data-theme="dark"]{
     --bg:#0B1724;
     --card:var(--color-navy);
     --surface:#162B40;
@@ -102,7 +101,7 @@
     --shadow-lg:0 26px 64px rgba(0,0,0,.46), 0 8px 20px rgba(0,0,0,.28);
     --shadow:0 18px 44px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.25);
     --shadow-sm:0 3px 12px rgba(0,0,0,.24);
-  }
+    color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -141,9 +140,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
   background:rgba(255,255,255,.94);
   backdrop-filter:blur(12px);
 }
-@media (prefers-color-scheme:dark){
-  .site-header{background:rgba(11,23,36,.92)}
-}
+:root[data-theme="dark"] .site-header{background:rgba(11,23,36,.92)}
 .site-header__inner{
   width:100%;max-width:var(--container);margin:0 auto;
   padding:.65rem max(1rem,env(safe-area-inset-left));
@@ -161,10 +158,8 @@ brand-logo{display:inline-flex;align-items:center}
 .brand-img{display:block;height:3.5rem;width:auto;max-width:none}
 brand-logo[auto-dark] .brand-img--dark{display:none}
 .brand-fallback{display:none;font-size:2.1rem;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
-@media (prefers-color-scheme:dark){
-  brand-logo[auto-dark] .brand-img--light{display:none}
-  brand-logo[auto-dark] .brand-img--dark{display:block}
-}
+:root[data-theme="dark"] brand-logo[auto-dark] .brand-img--light{display:none}
+:root[data-theme="dark"] brand-logo[auto-dark] .brand-img--dark{display:block}
 .brand--fallback .brand-img,brand-logo.brand--fallback .brand-img{display:none}
 .brand--fallback .brand-fallback,brand-logo.brand--fallback .brand-fallback{display:inline}
 
@@ -213,6 +208,17 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
 .nav-toggle__icon--close{display:none}
 .nav-toggle[aria-expanded="true"] .nav-toggle__icon--open{display:none}
 .nav-toggle[aria-expanded="true"] .nav-toggle__icon--close{display:block}
+
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.75rem;height:2.75rem;min-height:2.75rem;padding:0;
+  border:1.5px solid var(--line-strong);border-radius:.85rem;
+  background:var(--card);color:var(--ink);cursor:pointer;
+}
+.theme-toggle svg{width:1.35rem;height:1.35rem}
+.theme-toggle__icon--sun{display:none}
+:root[data-theme="dark"] .theme-toggle__icon--sun{display:block}
+:root[data-theme="dark"] .theme-toggle__icon--moon{display:none}
 
 /* --- Landing Hero --- */
 .landing-hero{
@@ -309,10 +315,8 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
 .hero-tile__icon--cyan{background:var(--color-cyan-soft);color:var(--color-cyan-strong)}
 .hero-tile__icon--coral{background:var(--color-coral-soft);color:var(--color-coral-strong)}
 .hero-tile__icon--mixed{background:linear-gradient(135deg,rgba(0,180,216,.18),rgba(255,86,102,.16));color:var(--ink)}
-@media (prefers-color-scheme:dark){
-  .hero-tile__icon--cyan{color:#4CD4EF}
-  .hero-tile__icon--coral{color:#FF8B97}
-}
+:root[data-theme="dark"] .hero-tile__icon--cyan{color:#4CD4EF}
+:root[data-theme="dark"] .hero-tile__icon--coral{color:#FF8B97}
 .hero-tile__body{display:flex;flex-direction:column;align-items:flex-start;gap:.28rem;width:100%}
 .hero-tile__badge{
   display:inline-flex;align-items:center;
@@ -362,10 +366,8 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
   font-weight:800;font-size:1.15rem;
 }
 .step-card:nth-child(2) .step-num{background:var(--color-coral-soft);color:var(--color-coral-strong)}
-@media (prefers-color-scheme:dark){
-  .step-num{color:#4CD4EF}
-  .step-card:nth-child(2) .step-num{color:#FF8B97}
-}
+:root[data-theme="dark"] .step-num{color:#4CD4EF}
+:root[data-theme="dark"] .step-card:nth-child(2) .step-num{color:#FF8B97}
 .step-card h3{margin:0 0 .45rem;font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
 .step-card p{margin:0;color:var(--muted);font-size:.96rem}
 
@@ -535,7 +537,7 @@ details[open] summary{margin-bottom:.5rem}
 @media (max-width:640px){
   .brand{min-height:2.8rem}
   .brand-img{height:2.8rem}
-  .nav-toggle{width:2.55rem;height:2.55rem;min-height:2.55rem}
+  .nav-toggle,.theme-toggle{width:2.55rem;height:2.55rem;min-height:2.55rem}
   .header-nav--panel{display:none}
   .landing-hero__inner{padding-top:1.6rem;padding-bottom:1.75rem}
   .hero-cta-row .btn-lg{flex:1 1 auto}

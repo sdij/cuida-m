@@ -10,7 +10,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   const out = await mkdtemp(path.join(tmpdir(), "dist-"));
   const r = spawnSync(process.execPath, ["scripts/build.mjs", "--out", out], { cwd: root, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
-  for (const f of ["index.html","panel/index.html","landing.js","app.js","brand-logo.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","fonts/nunito-latin.woff2","fonts/nunito-latin-ext.woff2","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
+  for (const f of ["index.html","panel/index.html","landing.js","app.js","theme.js","brand-logo.js","styles.css","sw.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","brand/logo-principal.svg","brand/logo-horizontal.svg","brand/logo-dark.svg","brand/logo-icon.svg","fonts/nunito-latin.woff2","fonts/nunito-latin-ext.woff2","src/calc.mjs","src/share.mjs","data/current/manifest.json","data/current/transporte.json","data/current/datasets/cam-festivos.json","data/manifest.json",".nojekyll"])
     await access(path.join(out, f));
   const html = await readFile(path.join(out, "index.html"), "utf8");
   const panelHtml = await readFile(path.join(out, "panel/index.html"), "utf8");
@@ -30,7 +30,9 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(js, /src\/share\.mjs/);
   assert.match(js, /retry-load/);
   const css = await readFile(path.join(out, "styles.css"), "utf8");
-  assert.match(css, /prefers-color-scheme:\s*dark/);
+  assert.match(css, /color-scheme:\s*light/);
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  assert.doesNotMatch(css, /prefers-color-scheme/);
   assert.match(css, /@media print/);
   assert.match(css, /--color-coral:\s*#FF5666/i);
   assert.match(css, /--color-cyan:\s*#00B4D8/i);
@@ -51,6 +53,10 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(html, /Sin registro ni almacenamiento de datos personales\./);
   assert.doesNotMatch(html, /siempre en la beta|Acceso ciudadano|Servicios externos|pricing-card|check-list/);
   assert.doesNotMatch(html, /id="header-access"/);
+  assert.match(html, /data-theme-toggle/);
+  assert.match(panelHtml, /data-theme-toggle/);
+  assert.match(html, /src="theme\.js/);
+  assert.match(panelHtml, /src="\.\.\/theme\.js/);
   assert.match(html, /<brand-logo variant="horizontal"/);
   assert.match(html, /<brand-logo variant="dark"/);
   assert.match(html, /brand\/logo-horizontal\.svg/);
@@ -67,7 +73,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(panelHtml, /id="t-dur"[^>]*max="720"/);
   const manifest = JSON.parse(await readFile(path.join(out, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.short_name, "CuidaM");
-  assert.equal(manifest.theme_color, "#112233");
+  assert.equal(manifest.theme_color, "#FFFFFF");
   const sw = await readFile(path.join(out, "sw.js"), "utf8");
   assert.doesNotMatch(sw, /__BUILD_VERSION__/);
   assert.match(sw, /puedo-llegar-/);
@@ -90,6 +96,8 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
     "la caché del SW debe combinar versión de datos y buildId");
   assert.ok(sw.includes(`"app.js?v=${info.buildId}"`), "el precache debe usar las URL versionadas reales");
   assert.ok(sw.includes(`"landing.js?v=${info.buildId}"`), "el precache debe incluir landing.js versionado");
+  assert.ok(sw.includes(`"theme.js?v=${info.buildId}"`), "el precache debe incluir theme.js versionado");
+  assert.ok(sw.includes(`"theme.js?v=${info.buildId}"`) && html.includes(`theme.js?v=${info.buildId}`), "theme.js debe versionarse en HTML y precache");
   assert.ok(sw.includes('"panel/index.html"'), "el precache debe incluir panel/index.html");
   assert.doesNotMatch(sw, /images\/hero-/);
   assert.ok(sw.includes('"fonts/nunito-latin.woff2"'), "el precache debe incluir las fuentes Nunito");

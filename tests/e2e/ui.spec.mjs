@@ -263,3 +263,37 @@ test("las notas de fecha están asociadas a sus controles y las pestañas respon
   await expect(page.locator("#tab-btn-cuidados")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#tab-cuidados")).toBeVisible();
 });
+
+test.describe("tema claro por defecto", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("arranca en claro, permite activar oscuro y recuerda la preferencia en el panel", async ({ page }) => {
+    await openLanding(page);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    const toggle = page.locator("[data-theme-toggle]");
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(toggle).toHaveAttribute("aria-label", "Activar modo oscuro");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#FFFFFF");
+
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(toggle).toHaveAttribute("aria-label", "Activar modo claro");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#112233");
+
+    await page.reload();
+    await expect(page.locator("#landing-title")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.goto("/panel/");
+    await expect(page.locator("#app-view")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("[data-theme-toggle]")).toHaveAttribute("aria-pressed", "true");
+
+    await page.locator("[data-theme-toggle]").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.reload();
+    await expect(page.locator("#app-view")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+});
