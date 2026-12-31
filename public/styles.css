@@ -240,7 +240,7 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
   margin:0 0 .85rem;color:var(--link);font-size:.82rem;font-weight:800;
   letter-spacing:.14em;text-transform:uppercase;
 }
-.eyebrow--light{color:#7CE3F7}
+.eyebrow--light{color:var(--link)}
 .landing-hero h1{
   margin:0 0 1.1rem;color:var(--ink);
   font-size:clamp(2.2rem,4.25vw,3.55rem);line-height:1.06;
@@ -337,7 +337,7 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
   padding:clamp(2.75rem,6vw,4.5rem) 0;
   scroll-margin-top:5.5rem;
 }
-.landing-section--dark{background:var(--color-navy);color:var(--color-white)}
+.landing-section--soft{background:var(--surface);color:var(--ink);border-block:1px solid var(--line)}
 .section-inner{
   width:100%;max-width:var(--container);margin:0 auto;
   padding-left:max(1rem,env(safe-area-inset-left));
@@ -345,7 +345,7 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
 }
 .section-head{max-width:44rem;margin-bottom:2rem}
 #tarifas .section-head{margin-bottom:0}
-.section-head h2,.landing-section--dark h2,.contact-box h2{
+.section-head h2,.landing-section--soft h2,.contact-box h2{
   margin:0 0 .65rem;font-size:clamp(1.7rem,3.6vw,2.55rem);
   line-height:1.1;letter-spacing:-.035em;font-weight:800;
 }
@@ -374,15 +374,15 @@ brand-logo[auto-dark] .brand-img--dark{display:none}
 .caregivers-grid{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center;
 }
-.landing-section--dark h2{color:var(--color-white)}
-.caregivers-copy{margin:0 0 1.5rem;color:#D6E3EE;font-size:1.05rem}
+.landing-section--soft h2{color:var(--ink)}
+.caregivers-copy{margin:0 0 1.5rem;color:var(--muted);font-size:1.05rem}
 .caregiver-points{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
 .caregiver-points li{
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
-  border-radius:var(--radius-md);padding:1.1rem 1.25rem;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm);
 }
-.caregiver-points strong{display:block;color:var(--color-white);font-size:1.05rem;margin-bottom:.25rem}
-.caregiver-points span{color:#D6E3EE;font-size:.95rem}
+.caregiver-points strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:.25rem}
+.caregiver-points span{color:var(--muted);font-size:.95rem}
 
 .contact-box{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.5rem 2.5rem;
