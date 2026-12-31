@@ -1,5 +1,5 @@
 {
-  "name": "puedo-llegar-de-verdad",
+  "name": "cuida-m",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,9 +7,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sdij/puedo-llegar-de-verdad.git"
+    "url": "git+https://github.com/sdij/cuida-m.git"
   },
-  "homepage": "https://sdij.github.io/puedo-llegar-de-verdad/",
+  "homepage": "https://sdij.github.io/cuida-m/",
   "engines": {
     "node": ">=21"
   },

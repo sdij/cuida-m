@@ -12,7 +12,8 @@ El símbolo de corazón y latido, las variantes de logo y el icono PWA viven en
 `#FFFFFF`, con derivados accesibles para texto y botones (coral oscuro
 `#C92F40` y cyan oscuro `#007A94`). Se mantienen el modo oscuro, la impresión,
 la CSP sin recursos externos y las rutas relativas; el identificador técnico
-`puedo-llegar-` del service worker y la URL del repositorio no cambian.
+`puedo-llegar-` del service worker no cambia; el repositorio es
+`sdij/cuida-m`.
 
 Al abrir la raíz se muestra el landing de CuidaM con las tres opciones
 (**Transporte**, **Salud** y **Cuidados**); al elegir una se abre la
@@ -23,7 +24,7 @@ herramienta y restaurando sus controles.
 **Elección de Sergio:** despliegue estático con GitHub Actions y GitHub Pages.
 No hay servidor Node en producción: Actions construye `dist/` y Pages sirve
 HTML, JS y JSON. El repositorio está en
-https://github.com/sdij/puedo-llegar-de-verdad; la publicación en Pages se
+https://github.com/sdij/cuida-m; la publicación en Pages se
 activa una sola vez en *Settings → Pages → Source: GitHub Actions* y el primer
 workflow de despliegue.
 
@@ -132,14 +133,14 @@ pendiente, y la issue deja constancia para revisarlo.
 
 ## Pasos que solo puede hacer Sergio con su cuenta de GitHub
 
-El repositorio ya existe en `sdij/puedo-llegar-de-verdad`. Quedan los pasos
+El repositorio ya existe en `sdij/cuida-m`. Quedan los pasos
 de publicación y operación:
 
 1. **Activar Pages** (si aún no está): en el repo, *Settings → Pages → Build and
    deployment → Source: **GitHub Actions***. No elijas «Deploy from a branch».
 2. **Comprobar el despliegue:** pestaña *Actions* → workflow
    «Desplegar en GitHub Pages». Al terminar, la URL será
-   `https://sdij.github.io/puedo-llegar-de-verdad/`
+   `https://sdij.github.io/cuida-m/`
    (también aparece en *Settings → Pages* y en el job de despliegue).
 3. **Probar la URL real** en el móvil: Transporte Cerceda → Fundación Jiménez
    Díaz para estar a las 9:00 debe recomendar la 672A de las 7:28.
@@ -266,5 +267,5 @@ con `--report-dir`.
 ## Pendiente de Sergio
 
 1. Confirmar que Pages está activo y que el primer despliegue funciona.
-2. Decidir dominio propio o quedarse con `sdij.github.io/puedo-llegar-de-verdad` para el QR.
+2. Decidir dominio propio o quedarse con `sdij.github.io/cuida-m` para el QR.
 3. Quién revisa las issues de cuarentena y prepara candidatos semiautomáticos.

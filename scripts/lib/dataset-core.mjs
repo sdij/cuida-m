@@ -103,7 +103,7 @@ export async function runDatasetUpdate({
       const res = await fetchImpl(url, {
         redirect: "follow",
         signal: AbortSignal.timeout(30000),
-        headers: { "user-agent": "Mozilla/5.0 (compatible; puedo-llegar-beta/1.0; +https://github.com/sdij/puedo-llegar-de-verdad)" },
+        headers: { "user-agent": "Mozilla/5.0 (compatible; puedo-llegar-beta/1.0; +https://github.com/sdij/cuida-m)" },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const buf = Buffer.from(await res.arrayBuffer());

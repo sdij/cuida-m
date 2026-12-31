@@ -26,7 +26,7 @@ const download = async (url) => {
   const res = await fetch(url, {
     redirect: "follow",
     signal: AbortSignal.timeout(30000),
-    headers: { "user-agent": "Mozilla/5.0 (compatible; puedo-llegar-beta/1.0; +https://github.com/sdij/puedo-llegar-de-verdad)" },
+    headers: { "user-agent": "Mozilla/5.0 (compatible; puedo-llegar-beta/1.0; +https://github.com/sdij/cuida-m)" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} al descargar ${url}`);
   return { json: await res.json(), lastModified: res.headers.get("last-modified") };
