@@ -43,9 +43,9 @@ workflow de despliegue.
 - El botón «Limpiar» de cada pestaña restaura sus controles por defecto,
   quita el hash de la URL y vacía el panel de resultados: la página vuelve al
   estado inicial sin calcular nada.
-- Datos iniciales extraídos de la beta verificada el 21-12-2026:
-  Transporte (horarios CRTM), Salud (demoras de noviembre de 2026) y Cuidados
-  (listas a 30-11-2026). Los avisos legales y fechados viven en
+- Datos iniciales extraídos de la beta verificada el 21-12-2026 y actualizados
+  el 01-01-2027: Transporte (horarios CRTM), Salud (54 casos y 607 esperas de
+  noviembre de 2026) y Cuidados (listas a 30-11-2026). Los avisos legales y fechados viven en
   `notices` dentro de cada capa JSON con `source`, `url`, `dataDate` y
   `validFrom`. Fuentes y licencias en `docs/FUENTES.md`.
 - Los ajustables del motor viven en los datos, no en el código: tiempos de
@@ -71,10 +71,17 @@ workflow de despliegue.
   `npm run extract:transporte` genera un candidato en `/tmp` con avisos,
   rejillas normalizadas y revisión humana obligatoria, sin tocar
   `data/current`; `--strict` falla si el tamaño o SHA-256 no coinciden.
+- Salud extrae los 54 casos del corte mensual desde la API pública de ES·pera
+  con `npm run extract:salud -- --out /tmp/salud.json`, sin tocar
+  `data/current`. El candidato descarta totales y filas sin espera publicada y
+  conserva datos dispersos (cada caso debe tener al menos una espera). La UI
+  agrupa el selector en Consultas externas, Pruebas diagnósticas y terapéuticas
+  y Cirugías, con Traumatología como opción por defecto y tras «Limpiar».
 - Estado de cobertura (29-12-2026): 46 corredores, 27 tablas de líneas, 19
   matriciales, 2 tablas de frecuencia (`8224H1`/`8224H2`, línea 224) y 22 PDF
   (ninguno pendiente); 245 escenarios (195 verificados, 50 parciales,
-  0 estimados) y 0 huecos.
+  0 estimados) y 0 huecos. Salud: 54 casos (31 consultas, 11 pruebas,
+  12 cirugías), 12 hospitales y 607 esperas publicadas (01-01-2027).
 
 ### Workflows
 
@@ -123,7 +130,7 @@ promueve, todas las promociones válidas comparten un único commit/push y un
 | Capa | Cadencia | Automático de verdad | Semiautomático y por qué |
 |---|---|---|---|
 | Transporte | Diario | Detectar cambios en GTFS/PDF CRTM por hash y avisar con issue | Regenerar horarios: el GTFS de interurbanos es parcial (sin 720/724 completas) y los PDF exigen extracción; hace falta preparar un JSON candidato, validarlo y relanzar el workflow manual con `candidate_dir` |
-| Salud | Semanal | Detectar nuevo corte en las páginas oficiales y avisar | Extraer demora por hospital/caso: no hay API estable localizada para ese detalle; candidato asistido igual que Transporte |
+| Salud | Semanal | Detectar nuevo corte en las páginas oficiales y avisar | Extraer demora por hospital/caso: `npm run extract:salud` consulta la API pública de ES·pera y prepara el candidato; se valida y promueve igual que Transporte |
 | Cuidados | Mensual | Detectar cambios en listas y guía y avisar; promover un candidato que solo cambie `waitingLists` y metadatos permitidos | Cuantías, copagos, plazos, derechos, corredores y centros: **cuarentena normativa**, nunca se autoaplican; revisión humana siempre |
 | Festivos | Mensual | Descargar los JSON oficiales, normalizar, validar y promover el calendario por entidad; conserva años ya verificados y exige los ámbitos de la beta en cada año; avisar si falla o el candidato no valida | Si falta el año publicado o el dataset está `stale`, la UI pide tipo de día manual; no se extrapolan calendarios |
 
@@ -188,6 +195,7 @@ npm run build       # genera dist/ (validando datos antes)
 npm run validate    # esquema, rangos y cobertura de data/current
 npm run coverage    # informe de cobertura y horarios verificados/parciales/estimados
 npm run extract:transporte -- --id 8653H1 --pdf-dir /tmp/crtm --out /tmp/candidato.json
+npm run extract:salud -- --out /tmp/salud.json
 npm run update:transporte   # o update:salud / update:cuidados
 npm run update:festivos     # dataset de festivos regionales y locales
 npm run extract:festivos -- --out /tmp/festivos.json

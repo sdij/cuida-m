@@ -206,8 +206,28 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   **dejaron de monitorizarse**: rotan contenido entre peticiones (2 versiones
   en 6 descargas consecutivas) y provocaban cuarentenas falsas. Siguen siendo
   la referencia humana y la fuente del dato ya extraído.
-- Corte de los datos actuales: noviembre de 2026. La extracción a JSON
-  candidato sigue siendo manual y se valida antes de promover.
+- Extracción detallada de los 54 casos (31 consultas externas, 11 pruebas
+  diagnósticas y terapéuticas y 12 procesos quirúrgicos) mediante la API pública
+  de ES·pera, que publica las observaciones oficiales de la Comunidad de Madrid
+  por centro y periodo:
+  - `GET https://es-pera.org/api/v1/waiting/releases/current`
+  - `GET https://es-pera.org/api/v1/waiting/facets?community=madrid&period=2026-11`
+  - `GET https://es-pera.org/api/v1/waiting/observations?community=madrid&period=2026-11&centreId=<id>&limit=200`
+  La API limita a 20 peticiones por minuto; `scripts/extract-health.mjs` hace
+  14 peticiones (release, facets y los 12 hospitales de la beta) con pausa
+  (`--delay-ms 400`) y sin tocar `data/current`. Los dominios `consultation`,
+  `diagnostic_test` y `surgery` se mapean a `consulta`, `prueba` y `cirugia`;
+  se descartan las filas `Total` y las filas sin espera publicada (pacientes o
+  demora a 0). El catálogo conserva los identificadores ya publicados y marca
+  `guarantee180` solo en cataratas, prótesis de cadera y prótesis de rodilla.
+- Corte de los datos actuales: noviembre de 2026 (release ES·pera
+  `waiting-94573538fc09`). La extracción a JSON candidato sigue siendo manual y
+  se valida antes de promover con:
+  `npm run extract:salud -- --out /tmp/salud.json`.
+  Resultado verificado: 54 casos, 12 hospitales y 607 esperas (648
+  observaciones no totales menos 41 filas sin espera publicada). Los datos son
+  dispersos: cada caso tiene al menos una espera y no se exige la matriz
+  completa caso × hospital.
 
 ## Cuidados — Comunidad de Madrid, dependencia (mensual)
 

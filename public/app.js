@@ -1,6 +1,6 @@
 import "./brand-logo.js";
 import { planTransport, rankHealth, carePlan, fmt } from "./src/calc.mjs";
-import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
+import { SHARE_FIELDS, DEFAULT_TRANSPORT_CONTROLS, DEFAULT_CONTROLS, buildShareParams, applyShareParams, buildShareText, buildHealthShareText, readShareTab, VERDICT_LABELS, CONFIDENCE_LABELS, shareWindowLabel } from "./src/share.mjs";
 const BASE = document.body?.dataset?.base ?? "";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -178,9 +178,16 @@ function populateUi() {
   $("t-dest").innerHTML = (hospitals ? `<optgroup label="Hospitales">${hospitals}</optgroup>` : "")
     + (inter ? `<optgroup label="Intercambiadores y estaciones">${inter}</optgroup>` : "");
   if ([...$("t-dest").options].some((o) => o.value === "fjd")) $("t-dest").value = "fjd";
+  const caseGroups = [["consulta", "Consultas externas"], ["prueba", "Pruebas diagnósticas y terapéuticas"], ["cirugia", "Cirugías"]];
   $("s-case").innerHTML = salud
-    ? Object.entries(salud.cases ?? {}).map(([k, v]) => `<option value="${esc(k)}">${esc(v.name)}</option>`).join("")
+    ? caseGroups.map(([type, label]) => {
+      const options = Object.entries(salud.cases ?? {})
+        .filter(([, v]) => v?.type === type)
+        .map(([k, v]) => `<option value="${esc(k)}">${esc(v.name)}</option>`).join("");
+      return options ? `<optgroup label="${esc(label)}">${options}</optgroup>` : "";
+    }).join("")
     : "";
+  if ([...$("s-case").options].some((o) => o.value === DEFAULT_CONTROLS["s-case"])) $("s-case").value = DEFAULT_CONTROLS["s-case"];
   $("s-legal").innerHTML = salud ? noticeBlock(salud.notices?.guarantee180) : "";
   const L = data.manifest?.layers;
   const D = data.manifest?.datasets;
@@ -470,7 +477,7 @@ $("t-clear").addEventListener("click", () => {
 $("s-clear").addEventListener("click", () => {
   clearHash();
   $("s-origin").selectedIndex = 0;
-  $("s-case").selectedIndex = 0;
+  if ([...$("s-case").options].some((o) => o.value === DEFAULT_CONTROLS["s-case"])) $("s-case").value = DEFAULT_CONTROLS["s-case"];
   $("s-pref").value = "equilibrio";
   setControlValue("s-date", "");
   setControlValue("s-manual", "0");

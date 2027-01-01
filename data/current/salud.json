@@ -2,7 +2,7 @@
   "meta": {
     "dataDate": "2026-11-30",
     "cut": "noviembre de 2026",
-    "checkedOn": "21 de diciembre de 2026",
+    "checkedOn": "1 de enero de 2027",
     "source": "Comunidad de Madrid / SERMAS, listas de espera",
     "stale": false
   },
@@ -16,9 +16,74 @@
     }
   },
   "cases": {
-    "traumatologia": {
+    "alergologia": {
       "type": "consulta",
-      "name": "Primera consulta de Traumatología",
+      "name": "Primera consulta de Alergología",
+      "guarantee180": false
+    },
+    "anestesia-reanimacion": {
+      "type": "consulta",
+      "name": "Primera consulta de Anestesia y Reanimación",
+      "guarantee180": false
+    },
+    "angiologia-cirugia-vascular": {
+      "type": "consulta",
+      "name": "Primera consulta de Angiología y Cirugía Vascular",
+      "guarantee180": false
+    },
+    "aparato-digestivo": {
+      "type": "consulta",
+      "name": "Primera consulta de Aparato Digestivo",
+      "guarantee180": false
+    },
+    "cardiologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Cardiología",
+      "guarantee180": false
+    },
+    "cirugia-cardiaca": {
+      "type": "consulta",
+      "name": "Primera consulta de Cirugía Cardiaca",
+      "guarantee180": false
+    },
+    "cirugia-general-digestivo": {
+      "type": "consulta",
+      "name": "Primera consulta de Cirugía General y del Aparato Digestivo",
+      "guarantee180": false
+    },
+    "cirugia-maxilofacial": {
+      "type": "consulta",
+      "name": "Primera consulta de Cirugía Maxilofacial",
+      "guarantee180": false
+    },
+    "cirugia-pediatrica": {
+      "type": "consulta",
+      "name": "Primera consulta de Cirugía Pediátrica",
+      "guarantee180": false
+    },
+    "cirugia-plastica": {
+      "type": "consulta",
+      "name": "Primera consulta de Cirugía Plástica y Reparadora",
+      "guarantee180": false
+    },
+    "cirugia-toracica": {
+      "type": "consulta",
+      "name": "Primera consulta de Cirugía Torácica",
+      "guarantee180": false
+    },
+    "dermatologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Dermatología",
+      "guarantee180": false
+    },
+    "endocrinologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Endocrinología",
+      "guarantee180": false
+    },
+    "geriatria": {
+      "type": "consulta",
+      "name": "Primera consulta de Geriatría",
       "guarantee180": false
     },
     "ginecologia": {
@@ -26,14 +91,99 @@
       "name": "Primera consulta de Ginecología",
       "guarantee180": false
     },
+    "hematologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Hematología",
+      "guarantee180": false
+    },
+    "medicina-interna": {
+      "type": "consulta",
+      "name": "Primera consulta de Medicina Interna",
+      "guarantee180": false
+    },
+    "nefrologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Nefrología",
+      "guarantee180": false
+    },
+    "neumologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Neumología",
+      "guarantee180": false
+    },
+    "neurocirugia": {
+      "type": "consulta",
+      "name": "Primera consulta de Neurocirugía",
+      "guarantee180": false
+    },
+    "neurologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Neurología",
+      "guarantee180": false
+    },
     "oftalmologia": {
       "type": "consulta",
       "name": "Primera consulta de Oftalmología",
       "guarantee180": false
     },
-    "resonancia": {
+    "oncologia-medica": {
+      "type": "consulta",
+      "name": "Primera consulta de Oncología Médica",
+      "guarantee180": false
+    },
+    "oncologia-radioterapica": {
+      "type": "consulta",
+      "name": "Primera consulta de Oncología Radioterápica",
+      "guarantee180": false
+    },
+    "otorrinolaringologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Otorrinolaringología",
+      "guarantee180": false
+    },
+    "pediatria": {
+      "type": "consulta",
+      "name": "Primera consulta de Pediatría",
+      "guarantee180": false
+    },
+    "psiquiatria": {
+      "type": "consulta",
+      "name": "Primera consulta de Psiquiatría",
+      "guarantee180": false
+    },
+    "rehabilitacion": {
+      "type": "consulta",
+      "name": "Primera consulta de Rehabilitación",
+      "guarantee180": false
+    },
+    "reumatologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Reumatología",
+      "guarantee180": false
+    },
+    "traumatologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Traumatología",
+      "guarantee180": false
+    },
+    "urologia": {
+      "type": "consulta",
+      "name": "Primera consulta de Urología",
+      "guarantee180": false
+    },
+    "colonoscopia": {
       "type": "prueba",
-      "name": "Resonancia magnética",
+      "name": "Colonoscopia",
+      "guarantee180": false
+    },
+    "densitometria": {
+      "type": "prueba",
+      "name": "Densitometría",
+      "guarantee180": false
+    },
+    "ecocardiografia": {
+      "type": "prueba",
+      "name": "Ecocardiografía",
       "guarantee180": false
     },
     "ecografia": {
@@ -41,10 +191,75 @@
       "name": "Ecografía",
       "guarantee180": false
     },
+    "electromiografia": {
+      "type": "prueba",
+      "name": "Electromiografía",
+      "guarantee180": false
+    },
+    "ergometria": {
+      "type": "prueba",
+      "name": "Ergometría",
+      "guarantee180": false
+    },
+    "gastroscopia": {
+      "type": "prueba",
+      "name": "Gastroscopia",
+      "guarantee180": false
+    },
+    "hemodinamica": {
+      "type": "prueba",
+      "name": "Hemodinámica",
+      "guarantee180": false
+    },
+    "mamografia": {
+      "type": "prueba",
+      "name": "Mamografía",
+      "guarantee180": false
+    },
+    "resonancia": {
+      "type": "prueba",
+      "name": "Resonancia magnética",
+      "guarantee180": false
+    },
+    "tc": {
+      "type": "prueba",
+      "name": "Tomografía computarizada (TC)",
+      "guarantee180": false
+    },
+    "amigdalas-adenoides": {
+      "type": "cirugia",
+      "name": "Operación de amígdalas y adenoides",
+      "guarantee180": false
+    },
+    "artroscopia-rodilla": {
+      "type": "cirugia",
+      "name": "Artroscopia de rodilla",
+      "guarantee180": false
+    },
     "cataratas": {
       "type": "cirugia",
       "name": "Operación de cataratas",
       "guarantee180": true
+    },
+    "colelitiasis": {
+      "type": "cirugia",
+      "name": "Colelitiasis",
+      "guarantee180": false
+    },
+    "hallux-valgus": {
+      "type": "cirugia",
+      "name": "Hallux valgus",
+      "guarantee180": false
+    },
+    "hernia-inguinal-ventral": {
+      "type": "cirugia",
+      "name": "Hernia inguinal / ventral",
+      "guarantee180": false
+    },
+    "hiperplasia-benigna-prostata": {
+      "type": "cirugia",
+      "name": "Hiperplasia benigna de próstata",
+      "guarantee180": false
     },
     "protesis-cadera": {
       "type": "cirugia",
@@ -55,6 +270,21 @@
       "type": "cirugia",
       "name": "Prótesis de rodilla",
       "guarantee180": true
+    },
+    "quiste-pilonidal": {
+      "type": "cirugia",
+      "name": "Quiste pilonidal",
+      "guarantee180": false
+    },
+    "sindrome-tunel-carpiano": {
+      "type": "cirugia",
+      "name": "Síndrome del túnel carpiano",
+      "guarantee180": false
+    },
+    "varices-miembros-inferiores": {
+      "type": "cirugia",
+      "name": "Varices de miembros inferiores",
+      "guarantee180": false
     }
   },
   "hospitals": {
@@ -121,82 +351,82 @@
   },
   "waits": [
     {
-      "healthCase": "traumatologia",
-      "hospital": "infanta-elena",
-      "patients": 762,
-      "meanWaitDays": 9.01
-    },
-    {
-      "healthCase": "traumatologia",
+      "healthCase": "alergologia",
       "hospital": "villalba",
-      "patients": 2147,
-      "meanWaitDays": 19.77
+      "patients": 402,
+      "meanWaitDays": 22.27
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "fjd",
-      "patients": 2345,
-      "meanWaitDays": 21.91
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "villalba",
+      "patients": 136,
+      "meanWaitDays": 7.32
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "rey-juan-carlos",
-      "patients": 2687,
-      "meanWaitDays": 23
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "villalba",
+      "patients": 151,
+      "meanWaitDays": 16.44
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "escorial",
-      "patients": 1489,
-      "meanWaitDays": 25.36
+      "healthCase": "aparato-digestivo",
+      "hospital": "villalba",
+      "patients": 560,
+      "meanWaitDays": 38.69
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "maranon",
-      "patients": 2813,
-      "meanWaitDays": 31.8
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "villalba",
+      "patients": 345,
+      "meanWaitDays": 19.86
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "torrejon",
-      "patients": 2820,
-      "meanWaitDays": 34.06
+      "healthCase": "cardiologia",
+      "hospital": "villalba",
+      "patients": 289,
+      "meanWaitDays": 19.67
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "puerta-hierro",
-      "patients": 4824,
-      "meanWaitDays": 104.55
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "villalba",
+      "patients": 229,
+      "meanWaitDays": 9.69
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "infanta-sofia",
-      "patients": 5157,
-      "meanWaitDays": 106.95
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "villalba",
+      "patients": 26,
+      "meanWaitDays": 7.15
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "clinico",
-      "patients": 5991,
-      "meanWaitDays": 107.93
+      "healthCase": "cirugia-plastica",
+      "hospital": "villalba",
+      "patients": 1,
+      "meanWaitDays": 4
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "la-paz",
-      "patients": 9321,
-      "meanWaitDays": 124.27
+      "healthCase": "cirugia-toracica",
+      "hospital": "villalba",
+      "patients": 7,
+      "meanWaitDays": 12.43
     },
     {
-      "healthCase": "traumatologia",
-      "hospital": "ramon-y-cajal",
-      "patients": 7968,
-      "meanWaitDays": 125.95
+      "healthCase": "dermatologia",
+      "hospital": "villalba",
+      "patients": 1170,
+      "meanWaitDays": 25.26
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "puerta-hierro",
-      "patients": 3214,
-      "meanWaitDays": 21.4
+      "healthCase": "endocrinologia",
+      "hospital": "villalba",
+      "patients": 217,
+      "meanWaitDays": 11.15
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "villalba",
+      "patients": 16,
+      "meanWaitDays": 5.75
     },
     {
       "healthCase": "ginecologia",
@@ -205,76 +435,40 @@
       "meanWaitDays": 21.68
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "infanta-elena",
-      "patients": 714,
-      "meanWaitDays": 23.33
+      "healthCase": "hematologia",
+      "hospital": "villalba",
+      "patients": 68,
+      "meanWaitDays": 13.09
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "fjd",
-      "patients": 1463,
-      "meanWaitDays": 25.06
+      "healthCase": "medicina-interna",
+      "hospital": "villalba",
+      "patients": 142,
+      "meanWaitDays": 15.94
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "rey-juan-carlos",
-      "patients": 2230,
-      "meanWaitDays": 36.75
+      "healthCase": "nefrologia",
+      "hospital": "villalba",
+      "patients": 60,
+      "meanWaitDays": 20.1
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "torrejon",
-      "patients": 2734,
-      "meanWaitDays": 49.25
+      "healthCase": "neumologia",
+      "hospital": "villalba",
+      "patients": 189,
+      "meanWaitDays": 16.68
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "escorial",
-      "patients": 1029,
-      "meanWaitDays": 53.23
+      "healthCase": "neurocirugia",
+      "hospital": "villalba",
+      "patients": 34,
+      "meanWaitDays": 20.03
     },
     {
-      "healthCase": "ginecologia",
-      "hospital": "infanta-sofia",
-      "patients": 2823,
-      "meanWaitDays": 63.26
-    },
-    {
-      "healthCase": "ginecologia",
-      "hospital": "maranon",
-      "patients": 3042,
-      "meanWaitDays": 69.14
-    },
-    {
-      "healthCase": "ginecologia",
-      "hospital": "clinico",
-      "patients": 4512,
-      "meanWaitDays": 72.91
-    },
-    {
-      "healthCase": "ginecologia",
-      "hospital": "la-paz",
-      "patients": 6861,
-      "meanWaitDays": 107.79
-    },
-    {
-      "healthCase": "ginecologia",
-      "hospital": "ramon-y-cajal",
-      "patients": 3409,
-      "meanWaitDays": 134.61
-    },
-    {
-      "healthCase": "oftalmologia",
-      "hospital": "rey-juan-carlos",
-      "patients": 2055,
-      "meanWaitDays": 18.52
-    },
-    {
-      "healthCase": "oftalmologia",
-      "hospital": "fjd",
-      "patients": 2074,
-      "meanWaitDays": 19.73
+      "healthCase": "neurologia",
+      "hospital": "villalba",
+      "patients": 542,
+      "meanWaitDays": 22.37
     },
     {
       "healthCase": "oftalmologia",
@@ -283,58 +477,64 @@
       "meanWaitDays": 24.92
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "maranon",
-      "patients": 2742,
-      "meanWaitDays": 31.81
+      "healthCase": "oncologia-medica",
+      "hospital": "villalba",
+      "patients": 1,
+      "meanWaitDays": 4
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "infanta-elena",
-      "patients": 1311,
-      "meanWaitDays": 32.66
+      "healthCase": "otorrinolaringologia",
+      "hospital": "villalba",
+      "patients": 938,
+      "meanWaitDays": 21.13
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "ramon-y-cajal",
-      "patients": 3898,
-      "meanWaitDays": 40.29
+      "healthCase": "pediatria",
+      "hospital": "villalba",
+      "patients": 167,
+      "meanWaitDays": 23.85
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "puerta-hierro",
-      "patients": 4092,
-      "meanWaitDays": 45.69
+      "healthCase": "psiquiatria",
+      "hospital": "villalba",
+      "patients": 571,
+      "meanWaitDays": 28.93
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "escorial",
-      "patients": 1286,
-      "meanWaitDays": 45.95
+      "healthCase": "rehabilitacion",
+      "hospital": "villalba",
+      "patients": 267,
+      "meanWaitDays": 16.46
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "torrejon",
-      "patients": 1854,
-      "meanWaitDays": 47.35
+      "healthCase": "reumatologia",
+      "hospital": "villalba",
+      "patients": 309,
+      "meanWaitDays": 24.48
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "la-paz",
-      "patients": 4830,
-      "meanWaitDays": 74.28
+      "healthCase": "traumatologia",
+      "hospital": "villalba",
+      "patients": 2147,
+      "meanWaitDays": 19.77
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "clinico",
-      "patients": 4161,
-      "meanWaitDays": 76.25
+      "healthCase": "urologia",
+      "hospital": "villalba",
+      "patients": 351,
+      "meanWaitDays": 18.5
     },
     {
-      "healthCase": "oftalmologia",
-      "hospital": "infanta-sofia",
-      "patients": 5210,
-      "meanWaitDays": 107.7
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "villalba",
+      "patients": 17,
+      "meanWaitDays": 2.83
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "villalba",
+      "patients": 20,
+      "meanWaitDays": 12.94
     },
     {
       "healthCase": "cataratas",
@@ -343,76 +543,28 @@
       "meanWaitDays": 4.95
     },
     {
-      "healthCase": "cataratas",
-      "hospital": "fjd",
-      "patients": 727,
-      "meanWaitDays": 10.02
+      "healthCase": "colelitiasis",
+      "hospital": "villalba",
+      "patients": 49,
+      "meanWaitDays": 4.39
     },
     {
-      "healthCase": "cataratas",
-      "hospital": "infanta-elena",
-      "patients": 190,
-      "meanWaitDays": 12.03
+      "healthCase": "hallux-valgus",
+      "hospital": "villalba",
+      "patients": 32,
+      "meanWaitDays": 18.7
     },
     {
-      "healthCase": "cataratas",
-      "hospital": "rey-juan-carlos",
-      "patients": 571,
-      "meanWaitDays": 17.98
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "villalba",
+      "patients": 106,
+      "meanWaitDays": 7.15
     },
     {
-      "healthCase": "cataratas",
-      "hospital": "escorial",
-      "patients": 152,
-      "meanWaitDays": 19.21
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "clinico",
-      "patients": 906,
-      "meanWaitDays": 23.8
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "torrejon",
-      "patients": 407,
-      "meanWaitDays": 51.52
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "la-paz",
-      "patients": 1329,
-      "meanWaitDays": 60.03
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "infanta-sofia",
-      "patients": 596,
-      "meanWaitDays": 69.22
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "puerta-hierro",
-      "patients": 964,
-      "meanWaitDays": 71.94
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "maranon",
-      "patients": 1512,
-      "meanWaitDays": 77.52
-    },
-    {
-      "healthCase": "cataratas",
-      "hospital": "ramon-y-cajal",
-      "patients": 1842,
-      "meanWaitDays": 86.08
-    },
-    {
-      "healthCase": "protesis-cadera",
-      "hospital": "rey-juan-carlos",
-      "patients": 40,
-      "meanWaitDays": 6.68
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "villalba",
+      "patients": 6,
+      "meanWaitDays": 2.83
     },
     {
       "healthCase": "protesis-cadera",
@@ -421,22 +573,238 @@
       "meanWaitDays": 15.28
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "fjd",
-      "patients": 127,
-      "meanWaitDays": 27.79
+      "healthCase": "protesis-rodilla",
+      "hospital": "villalba",
+      "patients": 62,
+      "meanWaitDays": 23.02
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "infanta-elena",
-      "patients": 20,
-      "meanWaitDays": 30.15
+      "healthCase": "quiste-pilonidal",
+      "hospital": "villalba",
+      "patients": 27,
+      "meanWaitDays": 8.8
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "torrejon",
-      "patients": 33,
-      "meanWaitDays": 41.82
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "villalba",
+      "patients": 58,
+      "meanWaitDays": 4.15
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "villalba",
+      "patients": 60,
+      "meanWaitDays": 4.02
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "villalba",
+      "patients": 423,
+      "meanWaitDays": 52.88
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "villalba",
+      "patients": 185,
+      "meanWaitDays": 37.03
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "villalba",
+      "patients": 62,
+      "meanWaitDays": 24.52
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "villalba",
+      "patients": 2226,
+      "meanWaitDays": 29.8
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "villalba",
+      "patients": 181,
+      "meanWaitDays": 36.85
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "villalba",
+      "patients": 19,
+      "meanWaitDays": 11.84
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "villalba",
+      "patients": 292,
+      "meanWaitDays": 48.1
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "villalba",
+      "patients": 13,
+      "meanWaitDays": 5.08
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "villalba",
+      "patients": 758,
+      "meanWaitDays": 22.18
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "villalba",
+      "patients": 231,
+      "meanWaitDays": 13
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "escorial",
+      "patients": 189,
+      "meanWaitDays": 14.13
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "escorial",
+      "patients": 511,
+      "meanWaitDays": 40.22
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "escorial",
+      "patients": 435,
+      "meanWaitDays": 49.8
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "escorial",
+      "patients": 380,
+      "meanWaitDays": 20.41
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "escorial",
+      "patients": 533,
+      "meanWaitDays": 33.17
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "escorial",
+      "patients": 285,
+      "meanWaitDays": 21.8
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "escorial",
+      "patients": 198,
+      "meanWaitDays": 63.45
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "escorial",
+      "patients": 1029,
+      "meanWaitDays": 53.23
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "escorial",
+      "patients": 37,
+      "meanWaitDays": 7.11
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "escorial",
+      "patients": 126,
+      "meanWaitDays": 17.65
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "escorial",
+      "patients": 257,
+      "meanWaitDays": 21.37
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "escorial",
+      "patients": 1286,
+      "meanWaitDays": 45.95
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "escorial",
+      "patients": 658,
+      "meanWaitDays": 29.31
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "escorial",
+      "patients": 111,
+      "meanWaitDays": 40.8
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "escorial",
+      "patients": 1276,
+      "meanWaitDays": 39.69
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "escorial",
+      "patients": 366,
+      "meanWaitDays": 44.89
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "escorial",
+      "patients": 456,
+      "meanWaitDays": 33.17
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "escorial",
+      "patients": 1489,
+      "meanWaitDays": 25.36
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "escorial",
+      "patients": 423,
+      "meanWaitDays": 17.97
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "escorial",
+      "patients": 12,
+      "meanWaitDays": 31.75
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "escorial",
+      "patients": 152,
+      "meanWaitDays": 19.21
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "escorial",
+      "patients": 29,
+      "meanWaitDays": 22.43
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "escorial",
+      "patients": 14,
+      "meanWaitDays": 34.79
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "escorial",
+      "patients": 81,
+      "meanWaitDays": 38.33
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "escorial",
+      "patients": 13,
+      "meanWaitDays": 28.17
     },
     {
       "healthCase": "protesis-cadera",
@@ -445,34 +813,298 @@
       "meanWaitDays": 44.27
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "infanta-sofia",
-      "patients": 38,
-      "meanWaitDays": 56.74
+      "healthCase": "protesis-rodilla",
+      "hospital": "escorial",
+      "patients": 49,
+      "meanWaitDays": 38.5
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "clinico",
-      "patients": 96,
-      "meanWaitDays": 56.87
+      "healthCase": "quiste-pilonidal",
+      "hospital": "escorial",
+      "patients": 7,
+      "meanWaitDays": 43.5
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "la-paz",
-      "patients": 159,
-      "meanWaitDays": 69.05
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "escorial",
+      "patients": 13,
+      "meanWaitDays": 20.83
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "maranon",
-      "patients": 164,
-      "meanWaitDays": 102.52
+      "healthCase": "colonoscopia",
+      "hospital": "escorial",
+      "patients": 356,
+      "meanWaitDays": 38.3
     },
     {
-      "healthCase": "protesis-cadera",
-      "hospital": "ramon-y-cajal",
-      "patients": 175,
-      "meanWaitDays": 107.83
+      "healthCase": "ecocardiografia",
+      "hospital": "escorial",
+      "patients": 9,
+      "meanWaitDays": 20.78
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "escorial",
+      "patients": 1757,
+      "meanWaitDays": 76.21
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "escorial",
+      "patients": 6,
+      "meanWaitDays": 27.17
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "escorial",
+      "patients": 149,
+      "meanWaitDays": 21.76
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "escorial",
+      "patients": 245,
+      "meanWaitDays": 29.8
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "escorial",
+      "patients": 90,
+      "meanWaitDays": 3.76
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "escorial",
+      "patients": 100,
+      "meanWaitDays": 12.83
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "puerta-hierro",
+      "patients": 3198,
+      "meanWaitDays": 199.06
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "puerta-hierro",
+      "patients": 1862,
+      "meanWaitDays": 30.36
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "puerta-hierro",
+      "patients": 259,
+      "meanWaitDays": 90.87
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "puerta-hierro",
+      "patients": 2560,
+      "meanWaitDays": 56.66
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "puerta-hierro",
+      "patients": 1022,
+      "meanWaitDays": 34.37
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "puerta-hierro",
+      "patients": 1491,
+      "meanWaitDays": 55.27
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "puerta-hierro",
+      "patients": 10,
+      "meanWaitDays": 21.8
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "puerta-hierro",
+      "patients": 1214,
+      "meanWaitDays": 48.89
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "puerta-hierro",
+      "patients": 42,
+      "meanWaitDays": 45
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "puerta-hierro",
+      "patients": 176,
+      "meanWaitDays": 27.73
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "puerta-hierro",
+      "patients": 16,
+      "meanWaitDays": 21.19
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "puerta-hierro",
+      "patients": 4631,
+      "meanWaitDays": 88.44
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "puerta-hierro",
+      "patients": 773,
+      "meanWaitDays": 73.83
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "puerta-hierro",
+      "patients": 49,
+      "meanWaitDays": 10.24
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "puerta-hierro",
+      "patients": 3214,
+      "meanWaitDays": 21.4
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "puerta-hierro",
+      "patients": 43,
+      "meanWaitDays": 25.09
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "puerta-hierro",
+      "patients": 615,
+      "meanWaitDays": 44.82
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "puerta-hierro",
+      "patients": 790,
+      "meanWaitDays": 66.38
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "puerta-hierro",
+      "patients": 761,
+      "meanWaitDays": 39.68
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "puerta-hierro",
+      "patients": 1041,
+      "meanWaitDays": 39.71
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "puerta-hierro",
+      "patients": 1872,
+      "meanWaitDays": 45.08
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "puerta-hierro",
+      "patients": 4092,
+      "meanWaitDays": 45.69
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "puerta-hierro",
+      "patients": 9,
+      "meanWaitDays": 4.89
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "puerta-hierro",
+      "patients": 45,
+      "meanWaitDays": 6.29
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "puerta-hierro",
+      "patients": 3534,
+      "meanWaitDays": 80.86
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "puerta-hierro",
+      "patients": 1198,
+      "meanWaitDays": 48.55
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "puerta-hierro",
+      "patients": 1132,
+      "meanWaitDays": 30.68
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "puerta-hierro",
+      "patients": 1683,
+      "meanWaitDays": 80.73
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "puerta-hierro",
+      "patients": 955,
+      "meanWaitDays": 60.07
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "puerta-hierro",
+      "patients": 4824,
+      "meanWaitDays": 104.55
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "puerta-hierro",
+      "patients": 2087,
+      "meanWaitDays": 60.74
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "puerta-hierro",
+      "patients": 56,
+      "meanWaitDays": 92.68
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "puerta-hierro",
+      "patients": 98,
+      "meanWaitDays": 121.91
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "puerta-hierro",
+      "patients": 964,
+      "meanWaitDays": 71.94
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "puerta-hierro",
+      "patients": 225,
+      "meanWaitDays": 109.78
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "puerta-hierro",
+      "patients": 103,
+      "meanWaitDays": 157.13
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "puerta-hierro",
+      "patients": 561,
+      "meanWaitDays": 141.52
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "puerta-hierro",
+      "patients": 198,
+      "meanWaitDays": 94.28
     },
     {
       "healthCase": "protesis-cadera",
@@ -482,195 +1114,39 @@
     },
     {
       "healthCase": "protesis-rodilla",
-      "hospital": "rey-juan-carlos",
-      "patients": 53,
-      "meanWaitDays": 11.29
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "villalba",
-      "patients": 62,
-      "meanWaitDays": 23.02
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "fjd",
-      "patients": 152,
-      "meanWaitDays": 31.9
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "torrejon",
-      "patients": 52,
-      "meanWaitDays": 32.08
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "infanta-elena",
-      "patients": 47,
-      "meanWaitDays": 36.9
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "escorial",
-      "patients": 49,
-      "meanWaitDays": 38.5
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "infanta-sofia",
-      "patients": 77,
-      "meanWaitDays": 74.53
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "clinico",
-      "patients": 205,
-      "meanWaitDays": 75.13
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "la-paz",
-      "patients": 265,
-      "meanWaitDays": 77.12
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "ramon-y-cajal",
-      "patients": 369,
-      "meanWaitDays": 105.17
-    },
-    {
-      "healthCase": "protesis-rodilla",
-      "hospital": "maranon",
-      "patients": 367,
-      "meanWaitDays": 116.17
-    },
-    {
-      "healthCase": "protesis-rodilla",
       "hospital": "puerta-hierro",
       "patients": 258,
       "meanWaitDays": 141.44
     },
     {
-      "healthCase": "resonancia",
-      "hospital": "escorial",
-      "patients": 90,
-      "meanWaitDays": 3.76
-    },
-    {
-      "healthCase": "resonancia",
-      "hospital": "torrejon",
-      "patients": 1189,
-      "meanWaitDays": 13.93
-    },
-    {
-      "healthCase": "resonancia",
+      "healthCase": "quiste-pilonidal",
       "hospital": "puerta-hierro",
-      "patients": 72,
-      "meanWaitDays": 21.57
+      "patients": 62,
+      "meanWaitDays": 164.7
     },
     {
-      "healthCase": "resonancia",
-      "hospital": "villalba",
-      "patients": 758,
-      "meanWaitDays": 22.18
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "puerta-hierro",
+      "patients": 185,
+      "meanWaitDays": 140.26
     },
     {
-      "healthCase": "resonancia",
-      "hospital": "clinico",
-      "patients": 348,
-      "meanWaitDays": 23.71
+      "healthCase": "colonoscopia",
+      "hospital": "puerta-hierro",
+      "patients": 1115,
+      "meanWaitDays": 53.85
     },
     {
-      "healthCase": "resonancia",
-      "hospital": "rey-juan-carlos",
-      "patients": 4761,
-      "meanWaitDays": 29.72
+      "healthCase": "densitometria",
+      "hospital": "puerta-hierro",
+      "patients": 39,
+      "meanWaitDays": 21.28
     },
     {
-      "healthCase": "resonancia",
-      "hospital": "fjd",
-      "patients": 7544,
-      "meanWaitDays": 35.99
-    },
-    {
-      "healthCase": "resonancia",
-      "hospital": "infanta-sofia",
-      "patients": 1907,
-      "meanWaitDays": 36.5
-    },
-    {
-      "healthCase": "resonancia",
-      "hospital": "infanta-elena",
-      "patients": 655,
-      "meanWaitDays": 36.52
-    },
-    {
-      "healthCase": "resonancia",
-      "hospital": "maranon",
-      "patients": 1107,
-      "meanWaitDays": 50.91
-    },
-    {
-      "healthCase": "resonancia",
-      "hospital": "la-paz",
-      "patients": 150,
-      "meanWaitDays": 55.61
-    },
-    {
-      "healthCase": "resonancia",
-      "hospital": "ramon-y-cajal",
-      "patients": 1430,
-      "meanWaitDays": 127.15
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "torrejon",
-      "patients": 265,
-      "meanWaitDays": 11.26
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "rey-juan-carlos",
-      "patients": 1548,
-      "meanWaitDays": 13.51
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "fjd",
-      "patients": 1786,
-      "meanWaitDays": 13.52
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "infanta-elena",
-      "patients": 1176,
-      "meanWaitDays": 14.06
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "clinico",
-      "patients": 2267,
-      "meanWaitDays": 19.05
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "ramon-y-cajal",
-      "patients": 5047,
-      "meanWaitDays": 23.79
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "villalba",
-      "patients": 2226,
-      "meanWaitDays": 29.8
-    },
-    {
-      "healthCase": "ecografia",
-      "hospital": "maranon",
-      "patients": 2788,
-      "meanWaitDays": 37.09
+      "healthCase": "ecocardiografia",
+      "hospital": "puerta-hierro",
+      "patients": 344,
+      "meanWaitDays": 78.42
     },
     {
       "healthCase": "ecografia",
@@ -679,10 +1155,262 @@
       "meanWaitDays": 46.4
     },
     {
-      "healthCase": "ecografia",
-      "hospital": "la-paz",
-      "patients": 2571,
-      "meanWaitDays": 55.28
+      "healthCase": "electromiografia",
+      "hospital": "puerta-hierro",
+      "patients": 29,
+      "meanWaitDays": 13.34
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "puerta-hierro",
+      "patients": 146,
+      "meanWaitDays": 67.13
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "puerta-hierro",
+      "patients": 496,
+      "meanWaitDays": 159.71
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "puerta-hierro",
+      "patients": 615,
+      "meanWaitDays": 31.11
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "puerta-hierro",
+      "patients": 72,
+      "meanWaitDays": 21.57
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "puerta-hierro",
+      "patients": 586,
+      "meanWaitDays": 31.07
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "infanta-sofia",
+      "patients": 1414,
+      "meanWaitDays": 64
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "infanta-sofia",
+      "patients": 766,
+      "meanWaitDays": 30.18
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "infanta-sofia",
+      "patients": 1350,
+      "meanWaitDays": 32.44
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "infanta-sofia",
+      "patients": 906,
+      "meanWaitDays": 36.7
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "infanta-sofia",
+      "patients": 1032,
+      "meanWaitDays": 39.62
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "infanta-sofia",
+      "patients": 4434,
+      "meanWaitDays": 79.19
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "infanta-sofia",
+      "patients": 245,
+      "meanWaitDays": 16.4
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "infanta-sofia",
+      "patients": 254,
+      "meanWaitDays": 62.22
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "infanta-sofia",
+      "patients": 2823,
+      "meanWaitDays": 63.26
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "infanta-sofia",
+      "patients": 277,
+      "meanWaitDays": 43.13
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "infanta-sofia",
+      "patients": 584,
+      "meanWaitDays": 49.7
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "infanta-sofia",
+      "patients": 98,
+      "meanWaitDays": 21.98
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "infanta-sofia",
+      "patients": 662,
+      "meanWaitDays": 28.28
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "infanta-sofia",
+      "patients": 1822,
+      "meanWaitDays": 43.92
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "infanta-sofia",
+      "patients": 5210,
+      "meanWaitDays": 107.7
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "infanta-sofia",
+      "patients": 76,
+      "meanWaitDays": 19.86
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "infanta-sofia",
+      "patients": 4623,
+      "meanWaitDays": 115.81
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "infanta-sofia",
+      "patients": 990,
+      "meanWaitDays": 111.56
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "infanta-sofia",
+      "patients": 2019,
+      "meanWaitDays": 149.13
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "infanta-sofia",
+      "patients": 1149,
+      "meanWaitDays": 39.8
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "infanta-sofia",
+      "patients": 983,
+      "meanWaitDays": 39.67
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "infanta-sofia",
+      "patients": 5157,
+      "meanWaitDays": 106.95
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "infanta-sofia",
+      "patients": 1663,
+      "meanWaitDays": 43.8
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "infanta-sofia",
+      "patients": 45,
+      "meanWaitDays": 38.86
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "infanta-sofia",
+      "patients": 34,
+      "meanWaitDays": 54.97
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "infanta-sofia",
+      "patients": 596,
+      "meanWaitDays": 69.22
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "infanta-sofia",
+      "patients": 100,
+      "meanWaitDays": 57.54
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "infanta-sofia",
+      "patients": 9,
+      "meanWaitDays": 55.56
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "infanta-sofia",
+      "patients": 279,
+      "meanWaitDays": 63.83
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "infanta-sofia",
+      "patients": 75,
+      "meanWaitDays": 59.72
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "infanta-sofia",
+      "patients": 38,
+      "meanWaitDays": 56.74
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "infanta-sofia",
+      "patients": 77,
+      "meanWaitDays": 74.53
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "infanta-sofia",
+      "patients": 51,
+      "meanWaitDays": 53.64
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "infanta-sofia",
+      "patients": 15,
+      "meanWaitDays": 36.23
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "infanta-sofia",
+      "patients": 566,
+      "meanWaitDays": 45.45
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "infanta-sofia",
+      "patients": 1272,
+      "meanWaitDays": 61.1
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "infanta-sofia",
+      "patients": 188,
+      "meanWaitDays": 31.67
     },
     {
       "healthCase": "ecografia",
@@ -691,10 +1419,2578 @@
       "meanWaitDays": 68.61
     },
     {
+      "healthCase": "electromiografia",
+      "hospital": "infanta-sofia",
+      "patients": 633,
+      "meanWaitDays": 56.66
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "infanta-sofia",
+      "patients": 34,
+      "meanWaitDays": 19.91
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "infanta-sofia",
+      "patients": 853,
+      "meanWaitDays": 57.02
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "infanta-sofia",
+      "patients": 5,
+      "meanWaitDays": 6.6
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "infanta-sofia",
+      "patients": 474,
+      "meanWaitDays": 57.44
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "infanta-sofia",
+      "patients": 1907,
+      "meanWaitDays": 36.5
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "infanta-sofia",
+      "patients": 1844,
+      "meanWaitDays": 42.71
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "la-paz",
+      "patients": 3241,
+      "meanWaitDays": 90.15
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "la-paz",
+      "patients": 2921,
+      "meanWaitDays": 15.01
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "la-paz",
+      "patients": 2580,
+      "meanWaitDays": 144.99
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "la-paz",
+      "patients": 1719,
+      "meanWaitDays": 42.33
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "la-paz",
+      "patients": 2835,
+      "meanWaitDays": 139.26
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "la-paz",
+      "patients": 1566,
+      "meanWaitDays": 40.12
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "la-paz",
+      "patients": 116,
+      "meanWaitDays": 2.51
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "la-paz",
+      "patients": 2393,
+      "meanWaitDays": 79.97
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "la-paz",
+      "patients": 1009,
+      "meanWaitDays": 52.42
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "la-paz",
+      "patients": 1735,
+      "meanWaitDays": 63.07
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "la-paz",
+      "patients": 16,
+      "meanWaitDays": 3.19
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "la-paz",
+      "patients": 6192,
+      "meanWaitDays": 70.36
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "la-paz",
+      "patients": 1850,
+      "meanWaitDays": 62.5
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "la-paz",
+      "patients": 212,
+      "meanWaitDays": 39.89
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "la-paz",
+      "patients": 6861,
+      "meanWaitDays": 107.79
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "la-paz",
+      "patients": 708,
+      "meanWaitDays": 28.51
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "la-paz",
+      "patients": 872,
+      "meanWaitDays": 46.42
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "la-paz",
+      "patients": 325,
+      "meanWaitDays": 48.63
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "la-paz",
+      "patients": 2208,
+      "meanWaitDays": 91.71
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "la-paz",
+      "patients": 1529,
+      "meanWaitDays": 103.54
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "la-paz",
+      "patients": 5363,
+      "meanWaitDays": 106.84
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "la-paz",
+      "patients": 4830,
+      "meanWaitDays": 74.28
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "la-paz",
+      "patients": 1,
+      "meanWaitDays": 3
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "la-paz",
+      "patients": 38,
+      "meanWaitDays": 3.92
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "la-paz",
+      "patients": 6127,
+      "meanWaitDays": 181.44
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "la-paz",
+      "patients": 2395,
+      "meanWaitDays": 56.83
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "la-paz",
+      "patients": 4143,
+      "meanWaitDays": 67.91
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "la-paz",
+      "patients": 2397,
+      "meanWaitDays": 69.6
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "la-paz",
+      "patients": 938,
+      "meanWaitDays": 74.2
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "la-paz",
+      "patients": 9321,
+      "meanWaitDays": 124.27
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "la-paz",
+      "patients": 2523,
+      "meanWaitDays": 54.59
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "la-paz",
+      "patients": 24,
+      "meanWaitDays": 89.39
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "la-paz",
+      "patients": 56,
+      "meanWaitDays": 84.26
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "la-paz",
+      "patients": 1329,
+      "meanWaitDays": 60.03
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "la-paz",
+      "patients": 146,
+      "meanWaitDays": 50.79
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "la-paz",
+      "patients": 182,
+      "meanWaitDays": 105.31
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "la-paz",
+      "patients": 441,
+      "meanWaitDays": 67.87
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "la-paz",
+      "patients": 215,
+      "meanWaitDays": 105.84
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "la-paz",
+      "patients": 159,
+      "meanWaitDays": 69.05
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "la-paz",
+      "patients": 265,
+      "meanWaitDays": 77.12
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "la-paz",
+      "patients": 31,
+      "meanWaitDays": 58.18
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "la-paz",
+      "patients": 164,
+      "meanWaitDays": 80.17
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "la-paz",
+      "patients": 225,
+      "meanWaitDays": 103.33
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "la-paz",
+      "patients": 886,
+      "meanWaitDays": 104.78
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "la-paz",
+      "patients": 900,
+      "meanWaitDays": 32.64
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "la-paz",
+      "patients": 905,
+      "meanWaitDays": 47.48
+    },
+    {
       "healthCase": "ecografia",
-      "hospital": "escorial",
-      "patients": 1757,
-      "meanWaitDays": 76.21
+      "hospital": "la-paz",
+      "patients": 2571,
+      "meanWaitDays": 55.28
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "la-paz",
+      "patients": 1532,
+      "meanWaitDays": 124.11
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "la-paz",
+      "patients": 347,
+      "meanWaitDays": 53.85
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "la-paz",
+      "patients": 873,
+      "meanWaitDays": 119.87
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "la-paz",
+      "patients": 4,
+      "meanWaitDays": 3.5
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "la-paz",
+      "patients": 695,
+      "meanWaitDays": 77.8
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "la-paz",
+      "patients": 150,
+      "meanWaitDays": 55.61
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "la-paz",
+      "patients": 183,
+      "meanWaitDays": 30.58
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "clinico",
+      "patients": 2318,
+      "meanWaitDays": 101.18
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "clinico",
+      "patients": 3274,
+      "meanWaitDays": 32.17
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "clinico",
+      "patients": 501,
+      "meanWaitDays": 57.6
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "clinico",
+      "patients": 2162,
+      "meanWaitDays": 62.94
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "clinico",
+      "patients": 1260,
+      "meanWaitDays": 42.24
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "clinico",
+      "patients": 739,
+      "meanWaitDays": 15.34
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "clinico",
+      "patients": 8,
+      "meanWaitDays": 9.88
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "clinico",
+      "patients": 897,
+      "meanWaitDays": 24.77
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "clinico",
+      "patients": 50,
+      "meanWaitDays": 24.28
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "clinico",
+      "patients": 128,
+      "meanWaitDays": 28.78
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "clinico",
+      "patients": 15,
+      "meanWaitDays": 13.53
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "clinico",
+      "patients": 3469,
+      "meanWaitDays": 41.8
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "clinico",
+      "patients": 1430,
+      "meanWaitDays": 58.89
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "clinico",
+      "patients": 297,
+      "meanWaitDays": 32.64
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "clinico",
+      "patients": 4512,
+      "meanWaitDays": 72.91
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "clinico",
+      "patients": 91,
+      "meanWaitDays": 24.54
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "clinico",
+      "patients": 817,
+      "meanWaitDays": 32.19
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "clinico",
+      "patients": 474,
+      "meanWaitDays": 60.77
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "clinico",
+      "patients": 363,
+      "meanWaitDays": 17.71
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "clinico",
+      "patients": 25,
+      "meanWaitDays": 12.48
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "clinico",
+      "patients": 2283,
+      "meanWaitDays": 53.93
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "clinico",
+      "patients": 4161,
+      "meanWaitDays": 76.25
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "clinico",
+      "patients": 28,
+      "meanWaitDays": 6.14
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "clinico",
+      "patients": 11,
+      "meanWaitDays": 5
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "clinico",
+      "patients": 2358,
+      "meanWaitDays": 46.05
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "clinico",
+      "patients": 1144,
+      "meanWaitDays": 50.88
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "clinico",
+      "patients": 2234,
+      "meanWaitDays": 44.72
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "clinico",
+      "patients": 3761,
+      "meanWaitDays": 44.62
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "clinico",
+      "patients": 1118,
+      "meanWaitDays": 33.7
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "clinico",
+      "patients": 5991,
+      "meanWaitDays": 107.93
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "clinico",
+      "patients": 1346,
+      "meanWaitDays": 30.43
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "clinico",
+      "patients": 109,
+      "meanWaitDays": 66.69
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "clinico",
+      "patients": 72,
+      "meanWaitDays": 50.46
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "clinico",
+      "patients": 906,
+      "meanWaitDays": 23.8
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "clinico",
+      "patients": 256,
+      "meanWaitDays": 70.97
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "clinico",
+      "patients": 146,
+      "meanWaitDays": 57.57
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "clinico",
+      "patients": 514,
+      "meanWaitDays": 80.55
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "clinico",
+      "patients": 170,
+      "meanWaitDays": 100.86
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "clinico",
+      "patients": 96,
+      "meanWaitDays": 56.87
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "clinico",
+      "patients": 205,
+      "meanWaitDays": 75.13
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "clinico",
+      "patients": 40,
+      "meanWaitDays": 51.4
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "clinico",
+      "patients": 156,
+      "meanWaitDays": 76.79
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "clinico",
+      "patients": 280,
+      "meanWaitDays": 59.92
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "clinico",
+      "patients": 595,
+      "meanWaitDays": 40.27
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "clinico",
+      "patients": 573,
+      "meanWaitDays": 43.05
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "clinico",
+      "patients": 2267,
+      "meanWaitDays": 19.05
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "clinico",
+      "patients": 307,
+      "meanWaitDays": 33.56
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "clinico",
+      "patients": 20,
+      "meanWaitDays": 10.65
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "clinico",
+      "patients": 434,
+      "meanWaitDays": 24.33
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "clinico",
+      "patients": 226,
+      "meanWaitDays": 25.23
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "clinico",
+      "patients": 348,
+      "meanWaitDays": 23.71
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "clinico",
+      "patients": 559,
+      "meanWaitDays": 20.24
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "fjd",
+      "patients": 1322,
+      "meanWaitDays": 33.6
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "fjd",
+      "patients": 72,
+      "meanWaitDays": 2.5
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "fjd",
+      "patients": 532,
+      "meanWaitDays": 25.9
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "fjd",
+      "patients": 1257,
+      "meanWaitDays": 27.96
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "fjd",
+      "patients": 417,
+      "meanWaitDays": 24.83
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "fjd",
+      "patients": 220,
+      "meanWaitDays": 12.95
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "fjd",
+      "patients": 1,
+      "meanWaitDays": 2
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "fjd",
+      "patients": 794,
+      "meanWaitDays": 22.85
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "fjd",
+      "patients": 7,
+      "meanWaitDays": 1.57
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "fjd",
+      "patients": 3,
+      "meanWaitDays": 2
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "fjd",
+      "patients": 7,
+      "meanWaitDays": 4.14
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "fjd",
+      "patients": 2780,
+      "meanWaitDays": 42.87
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "fjd",
+      "patients": 1041,
+      "meanWaitDays": 35.91
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "fjd",
+      "patients": 26,
+      "meanWaitDays": 3.92
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "fjd",
+      "patients": 1463,
+      "meanWaitDays": 25.06
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "fjd",
+      "patients": 364,
+      "meanWaitDays": 20.8
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "fjd",
+      "patients": 145,
+      "meanWaitDays": 9.66
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "fjd",
+      "patients": 403,
+      "meanWaitDays": 31.16
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "fjd",
+      "patients": 504,
+      "meanWaitDays": 21.68
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "fjd",
+      "patients": 101,
+      "meanWaitDays": 13.26
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "fjd",
+      "patients": 1090,
+      "meanWaitDays": 27.89
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "fjd",
+      "patients": 2074,
+      "meanWaitDays": 19.73
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "fjd",
+      "patients": 1,
+      "meanWaitDays": 3
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "fjd",
+      "patients": 2,
+      "meanWaitDays": 3
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "fjd",
+      "patients": 3362,
+      "meanWaitDays": 41.5
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "fjd",
+      "patients": 751,
+      "meanWaitDays": 27.53
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "fjd",
+      "patients": 1112,
+      "meanWaitDays": 28.5
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "fjd",
+      "patients": 1770,
+      "meanWaitDays": 18.53
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "fjd",
+      "patients": 549,
+      "meanWaitDays": 26.38
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "fjd",
+      "patients": 2345,
+      "meanWaitDays": 21.91
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "fjd",
+      "patients": 81,
+      "meanWaitDays": 14.98
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "fjd",
+      "patients": 61,
+      "meanWaitDays": 14.4
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "fjd",
+      "patients": 149,
+      "meanWaitDays": 14.58
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "fjd",
+      "patients": 727,
+      "meanWaitDays": 10.02
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "fjd",
+      "patients": 60,
+      "meanWaitDays": 0.45
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "fjd",
+      "patients": 166,
+      "meanWaitDays": 19.29
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "fjd",
+      "patients": 136,
+      "meanWaitDays": 4.06
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "fjd",
+      "patients": 37,
+      "meanWaitDays": 6.2
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "fjd",
+      "patients": 127,
+      "meanWaitDays": 27.79
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "fjd",
+      "patients": 152,
+      "meanWaitDays": 31.9
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "fjd",
+      "patients": 15,
+      "meanWaitDays": 8
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "fjd",
+      "patients": 236,
+      "meanWaitDays": 21.56
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "fjd",
+      "patients": 255,
+      "meanWaitDays": 8.35
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "fjd",
+      "patients": 1092,
+      "meanWaitDays": 37.49
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "fjd",
+      "patients": 411,
+      "meanWaitDays": 28.96
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "fjd",
+      "patients": 1500,
+      "meanWaitDays": 53.6
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "fjd",
+      "patients": 1786,
+      "meanWaitDays": 13.52
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "fjd",
+      "patients": 1833,
+      "meanWaitDays": 95
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "fjd",
+      "patients": 39,
+      "meanWaitDays": 15.59
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "fjd",
+      "patients": 797,
+      "meanWaitDays": 39.05
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "fjd",
+      "patients": 4,
+      "meanWaitDays": 13.5
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "fjd",
+      "patients": 280,
+      "meanWaitDays": 10.37
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "fjd",
+      "patients": 7544,
+      "meanWaitDays": 35.99
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "fjd",
+      "patients": 1786,
+      "meanWaitDays": 29.04
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 2304,
+      "meanWaitDays": 81.23
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "ramon-y-cajal",
+      "patients": 231,
+      "meanWaitDays": 13.51
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "ramon-y-cajal",
+      "patients": 1363,
+      "meanWaitDays": 98.38
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "ramon-y-cajal",
+      "patients": 1554,
+      "meanWaitDays": 28.37
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "ramon-y-cajal",
+      "patients": 1110,
+      "meanWaitDays": 43.83
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 958,
+      "meanWaitDays": 16.6
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "ramon-y-cajal",
+      "patients": 4,
+      "meanWaitDays": 9.25
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "ramon-y-cajal",
+      "patients": 1397,
+      "meanWaitDays": 36.41
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "ramon-y-cajal",
+      "patients": 237,
+      "meanWaitDays": 75.59
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "ramon-y-cajal",
+      "patients": 84,
+      "meanWaitDays": 9.39
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "ramon-y-cajal",
+      "patients": 9,
+      "meanWaitDays": 6.89
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 3352,
+      "meanWaitDays": 74.82
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 1021,
+      "meanWaitDays": 59
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "ramon-y-cajal",
+      "patients": 54,
+      "meanWaitDays": 6.96
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 3409,
+      "meanWaitDays": 134.61
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 20,
+      "meanWaitDays": 5.1
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "ramon-y-cajal",
+      "patients": 743,
+      "meanWaitDays": 40.7
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 397,
+      "meanWaitDays": 40.53
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 113,
+      "meanWaitDays": 5.67
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "ramon-y-cajal",
+      "patients": 248,
+      "meanWaitDays": 34.25
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 2564,
+      "meanWaitDays": 44.44
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 3898,
+      "meanWaitDays": 40.29
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "ramon-y-cajal",
+      "patients": 65,
+      "meanWaitDays": 18.72
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "ramon-y-cajal",
+      "patients": 4,
+      "meanWaitDays": 5
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 2727,
+      "meanWaitDays": 38.59
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "ramon-y-cajal",
+      "patients": 471,
+      "meanWaitDays": 81.06
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "ramon-y-cajal",
+      "patients": 2109,
+      "meanWaitDays": 53.07
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "ramon-y-cajal",
+      "patients": 2422,
+      "meanWaitDays": 88.53
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 1333,
+      "meanWaitDays": 45.61
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 7968,
+      "meanWaitDays": 125.95
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "ramon-y-cajal",
+      "patients": 1229,
+      "meanWaitDays": 23.67
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "ramon-y-cajal",
+      "patients": 147,
+      "meanWaitDays": 111.81
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "ramon-y-cajal",
+      "patients": 55,
+      "meanWaitDays": 100.15
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "ramon-y-cajal",
+      "patients": 1842,
+      "meanWaitDays": 86.08
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "ramon-y-cajal",
+      "patients": 253,
+      "meanWaitDays": 108.21
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "ramon-y-cajal",
+      "patients": 120,
+      "meanWaitDays": 116.42
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "ramon-y-cajal",
+      "patients": 671,
+      "meanWaitDays": 99.29
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "ramon-y-cajal",
+      "patients": 122,
+      "meanWaitDays": 53.19
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "ramon-y-cajal",
+      "patients": 175,
+      "meanWaitDays": 107.83
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "ramon-y-cajal",
+      "patients": 369,
+      "meanWaitDays": 105.17
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "ramon-y-cajal",
+      "patients": 121,
+      "meanWaitDays": 113.83
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "ramon-y-cajal",
+      "patients": 179,
+      "meanWaitDays": 87.94
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "ramon-y-cajal",
+      "patients": 343,
+      "meanWaitDays": 93.38
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "ramon-y-cajal",
+      "patients": 1499,
+      "meanWaitDays": 119.17
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "ramon-y-cajal",
+      "patients": 222,
+      "meanWaitDays": 36.55
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "ramon-y-cajal",
+      "patients": 105,
+      "meanWaitDays": 8.56
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "ramon-y-cajal",
+      "patients": 5047,
+      "meanWaitDays": 23.79
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "ramon-y-cajal",
+      "patients": 94,
+      "meanWaitDays": 47.5
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "ramon-y-cajal",
+      "patients": 72,
+      "meanWaitDays": 17.22
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "ramon-y-cajal",
+      "patients": 839,
+      "meanWaitDays": 133.73
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "ramon-y-cajal",
+      "patients": 3,
+      "meanWaitDays": 3.33
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "ramon-y-cajal",
+      "patients": 238,
+      "meanWaitDays": 19.58
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "ramon-y-cajal",
+      "patients": 1430,
+      "meanWaitDays": 127.15
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "ramon-y-cajal",
+      "patients": 630,
+      "meanWaitDays": 11.1
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "maranon",
+      "patients": 769,
+      "meanWaitDays": 41.48
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "maranon",
+      "patients": 1017,
+      "meanWaitDays": 18.3
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "maranon",
+      "patients": 1401,
+      "meanWaitDays": 70.89
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "maranon",
+      "patients": 1024,
+      "meanWaitDays": 30.27
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "maranon",
+      "patients": 849,
+      "meanWaitDays": 38.41
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "maranon",
+      "patients": 815,
+      "meanWaitDays": 27.5
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "maranon",
+      "patients": 15,
+      "meanWaitDays": 7.33
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "maranon",
+      "patients": 846,
+      "meanWaitDays": 24.88
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "maranon",
+      "patients": 311,
+      "meanWaitDays": 18
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "maranon",
+      "patients": 58,
+      "meanWaitDays": 12.66
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "maranon",
+      "patients": 20,
+      "meanWaitDays": 6.5
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "maranon",
+      "patients": 2468,
+      "meanWaitDays": 33.18
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "maranon",
+      "patients": 715,
+      "meanWaitDays": 25.23
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "maranon",
+      "patients": 203,
+      "meanWaitDays": 36.97
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "maranon",
+      "patients": 3042,
+      "meanWaitDays": 69.14
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "maranon",
+      "patients": 122,
+      "meanWaitDays": 25.36
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "maranon",
+      "patients": 672,
+      "meanWaitDays": 35.46
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "maranon",
+      "patients": 319,
+      "meanWaitDays": 47.4
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "maranon",
+      "patients": 630,
+      "meanWaitDays": 59.23
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "maranon",
+      "patients": 152,
+      "meanWaitDays": 32.57
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "maranon",
+      "patients": 1459,
+      "meanWaitDays": 36.06
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "maranon",
+      "patients": 2742,
+      "meanWaitDays": 31.81
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "maranon",
+      "patients": 42,
+      "meanWaitDays": 6.67
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "maranon",
+      "patients": 32,
+      "meanWaitDays": 0.88
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "maranon",
+      "patients": 2454,
+      "meanWaitDays": 57.8
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "maranon",
+      "patients": 1040,
+      "meanWaitDays": 31.55
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "maranon",
+      "patients": 1221,
+      "meanWaitDays": 43.87
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "maranon",
+      "patients": 2944,
+      "meanWaitDays": 89.04
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "maranon",
+      "patients": 778,
+      "meanWaitDays": 39.3
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "maranon",
+      "patients": 2813,
+      "meanWaitDays": 31.8
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "maranon",
+      "patients": 1237,
+      "meanWaitDays": 51.42
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "maranon",
+      "patients": 120,
+      "meanWaitDays": 79.51
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "maranon",
+      "patients": 87,
+      "meanWaitDays": 87.95
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "maranon",
+      "patients": 1512,
+      "meanWaitDays": 77.52
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "maranon",
+      "patients": 257,
+      "meanWaitDays": 70.67
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "maranon",
+      "patients": 190,
+      "meanWaitDays": 74.7
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "maranon",
+      "patients": 539,
+      "meanWaitDays": 84.4
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "maranon",
+      "patients": 147,
+      "meanWaitDays": 61.88
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "maranon",
+      "patients": 164,
+      "meanWaitDays": 102.52
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "maranon",
+      "patients": 367,
+      "meanWaitDays": 116.17
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "maranon",
+      "patients": 48,
+      "meanWaitDays": 45.18
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "maranon",
+      "patients": 248,
+      "meanWaitDays": 100.89
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "maranon",
+      "patients": 71,
+      "meanWaitDays": 52.97
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "maranon",
+      "patients": 699,
+      "meanWaitDays": 43.27
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "maranon",
+      "patients": 251,
+      "meanWaitDays": 8.99
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "maranon",
+      "patients": 2788,
+      "meanWaitDays": 37.09
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "maranon",
+      "patients": 356,
+      "meanWaitDays": 82.97
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "maranon",
+      "patients": 77,
+      "meanWaitDays": 28.78
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "maranon",
+      "patients": 542,
+      "meanWaitDays": 41.56
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "maranon",
+      "patients": 46,
+      "meanWaitDays": 24.87
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "maranon",
+      "patients": 286,
+      "meanWaitDays": 28.04
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "maranon",
+      "patients": 1107,
+      "meanWaitDays": 50.91
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "maranon",
+      "patients": 555,
+      "meanWaitDays": 38.35
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "infanta-elena",
+      "patients": 152,
+      "meanWaitDays": 13.01
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "infanta-elena",
+      "patients": 119,
+      "meanWaitDays": 1.47
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "infanta-elena",
+      "patients": 185,
+      "meanWaitDays": 20.86
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "infanta-elena",
+      "patients": 282,
+      "meanWaitDays": 26.76
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "infanta-elena",
+      "patients": 83,
+      "meanWaitDays": 7.66
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "infanta-elena",
+      "patients": 99,
+      "meanWaitDays": 8.88
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "infanta-elena",
+      "patients": 299,
+      "meanWaitDays": 12.38
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "infanta-elena",
+      "patients": 1,
+      "meanWaitDays": 3
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "infanta-elena",
+      "patients": 1,
+      "meanWaitDays": 3
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "infanta-elena",
+      "patients": 9,
+      "meanWaitDays": 14.33
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "infanta-elena",
+      "patients": 836,
+      "meanWaitDays": 61.41
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "infanta-elena",
+      "patients": 132,
+      "meanWaitDays": 9.08
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "infanta-elena",
+      "patients": 19,
+      "meanWaitDays": 18.21
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "infanta-elena",
+      "patients": 714,
+      "meanWaitDays": 23.33
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "infanta-elena",
+      "patients": 49,
+      "meanWaitDays": 8.82
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "infanta-elena",
+      "patients": 123,
+      "meanWaitDays": 22.93
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "infanta-elena",
+      "patients": 14,
+      "meanWaitDays": 5.36
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "infanta-elena",
+      "patients": 91,
+      "meanWaitDays": 7.85
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "infanta-elena",
+      "patients": 329,
+      "meanWaitDays": 22.23
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "infanta-elena",
+      "patients": 1311,
+      "meanWaitDays": 32.66
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "infanta-elena",
+      "patients": 621,
+      "meanWaitDays": 15.04
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "infanta-elena",
+      "patients": 266,
+      "meanWaitDays": 22.09
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "infanta-elena",
+      "patients": 592,
+      "meanWaitDays": 24.53
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "infanta-elena",
+      "patients": 98,
+      "meanWaitDays": 7.01
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "infanta-elena",
+      "patients": 58,
+      "meanWaitDays": 21.02
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "infanta-elena",
+      "patients": 762,
+      "meanWaitDays": 9.01
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "infanta-elena",
+      "patients": 172,
+      "meanWaitDays": 9.52
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "infanta-elena",
+      "patients": 32,
+      "meanWaitDays": 22.95
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "infanta-elena",
+      "patients": 22,
+      "meanWaitDays": 6.24
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "infanta-elena",
+      "patients": 190,
+      "meanWaitDays": 12.03
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "infanta-elena",
+      "patients": 34,
+      "meanWaitDays": 2.68
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "infanta-elena",
+      "patients": 20,
+      "meanWaitDays": 8
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "infanta-elena",
+      "patients": 35,
+      "meanWaitDays": 1.19
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "infanta-elena",
+      "patients": 16,
+      "meanWaitDays": 7.55
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "infanta-elena",
+      "patients": 20,
+      "meanWaitDays": 30.15
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "infanta-elena",
+      "patients": 47,
+      "meanWaitDays": 36.9
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "infanta-elena",
+      "patients": 6,
+      "meanWaitDays": 4.2
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "infanta-elena",
+      "patients": 48,
+      "meanWaitDays": 21.57
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "infanta-elena",
+      "patients": 95,
+      "meanWaitDays": 16.9
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "infanta-elena",
+      "patients": 256,
+      "meanWaitDays": 48.77
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "infanta-elena",
+      "patients": 28,
+      "meanWaitDays": 8.54
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "infanta-elena",
+      "patients": 159,
+      "meanWaitDays": 44.38
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "infanta-elena",
+      "patients": 1176,
+      "meanWaitDays": 14.06
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "infanta-elena",
+      "patients": 130,
+      "meanWaitDays": 39.4
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "infanta-elena",
+      "patients": 39,
+      "meanWaitDays": 73.26
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "infanta-elena",
+      "patients": 232,
+      "meanWaitDays": 51.59
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "infanta-elena",
+      "patients": 7,
+      "meanWaitDays": 13.14
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "infanta-elena",
+      "patients": 7,
+      "meanWaitDays": 3.71
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "infanta-elena",
+      "patients": 655,
+      "meanWaitDays": 36.52
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "infanta-elena",
+      "patients": 44,
+      "meanWaitDays": 14.2
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 832,
+      "meanWaitDays": 26.36
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "rey-juan-carlos",
+      "patients": 473,
+      "meanWaitDays": 5.37
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "rey-juan-carlos",
+      "patients": 353,
+      "meanWaitDays": 21.73
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "rey-juan-carlos",
+      "patients": 1426,
+      "meanWaitDays": 34.13
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "rey-juan-carlos",
+      "patients": 1420,
+      "meanWaitDays": 27.29
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 489,
+      "meanWaitDays": 11.96
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "rey-juan-carlos",
+      "patients": 112,
+      "meanWaitDays": 5.85
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "rey-juan-carlos",
+      "patients": 27,
+      "meanWaitDays": 6
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "rey-juan-carlos",
+      "patients": 21,
+      "meanWaitDays": 6.9
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "rey-juan-carlos",
+      "patients": 6,
+      "meanWaitDays": 8.17
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 865,
+      "meanWaitDays": 19.53
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 484,
+      "meanWaitDays": 18.28
+    },
+    {
+      "healthCase": "geriatria",
+      "hospital": "rey-juan-carlos",
+      "patients": 83,
+      "meanWaitDays": 11.82
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 2230,
+      "meanWaitDays": 36.75
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 95,
+      "meanWaitDays": 9.73
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "rey-juan-carlos",
+      "patients": 326,
+      "meanWaitDays": 20.95
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 313,
+      "meanWaitDays": 34.72
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 739,
+      "meanWaitDays": 33.57
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "rey-juan-carlos",
+      "patients": 564,
+      "meanWaitDays": 54.87
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 1692,
+      "meanWaitDays": 50.55
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 2055,
+      "meanWaitDays": 18.52
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "rey-juan-carlos",
+      "patients": 20,
+      "meanWaitDays": 10.15
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "rey-juan-carlos",
+      "patients": 1,
+      "meanWaitDays": 20
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 1313,
+      "meanWaitDays": 26.38
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "rey-juan-carlos",
+      "patients": 580,
+      "meanWaitDays": 24.54
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "rey-juan-carlos",
+      "patients": 1301,
+      "meanWaitDays": 46.14
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "rey-juan-carlos",
+      "patients": 1736,
+      "meanWaitDays": 30.13
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 358,
+      "meanWaitDays": 15.78
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 2687,
+      "meanWaitDays": 23
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "rey-juan-carlos",
+      "patients": 853,
+      "meanWaitDays": 23.1
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "rey-juan-carlos",
+      "patients": 40,
+      "meanWaitDays": 4.63
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "rey-juan-carlos",
+      "patients": 18,
+      "meanWaitDays": 3.27
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "rey-juan-carlos",
+      "patients": 571,
+      "meanWaitDays": 17.98
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "rey-juan-carlos",
+      "patients": 64,
+      "meanWaitDays": 2
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "rey-juan-carlos",
+      "patients": 92,
+      "meanWaitDays": 4.12
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "rey-juan-carlos",
+      "patients": 46,
+      "meanWaitDays": 10.89
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "rey-juan-carlos",
+      "patients": 40,
+      "meanWaitDays": 6.68
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "rey-juan-carlos",
+      "patients": 53,
+      "meanWaitDays": 11.29
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "rey-juan-carlos",
+      "patients": 20,
+      "meanWaitDays": 2
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "rey-juan-carlos",
+      "patients": 46,
+      "meanWaitDays": 0.07
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "rey-juan-carlos",
+      "patients": 28,
+      "meanWaitDays": 18.53
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "rey-juan-carlos",
+      "patients": 295,
+      "meanWaitDays": 29.84
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "rey-juan-carlos",
+      "patients": 80,
+      "meanWaitDays": 7.46
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "rey-juan-carlos",
+      "patients": 738,
+      "meanWaitDays": 33.48
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "rey-juan-carlos",
+      "patients": 1548,
+      "meanWaitDays": 13.51
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "rey-juan-carlos",
+      "patients": 966,
+      "meanWaitDays": 87.73
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "rey-juan-carlos",
+      "patients": 357,
+      "meanWaitDays": 60.8
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "rey-juan-carlos",
+      "patients": 300,
+      "meanWaitDays": 28.09
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "rey-juan-carlos",
+      "patients": 2,
+      "meanWaitDays": 4.5
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "rey-juan-carlos",
+      "patients": 29,
+      "meanWaitDays": 4.55
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "rey-juan-carlos",
+      "patients": 4761,
+      "meanWaitDays": 29.72
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "rey-juan-carlos",
+      "patients": 1000,
+      "meanWaitDays": 34.97
+    },
+    {
+      "healthCase": "alergologia",
+      "hospital": "torrejon",
+      "patients": 689,
+      "meanWaitDays": 16.02
+    },
+    {
+      "healthCase": "anestesia-reanimacion",
+      "hospital": "torrejon",
+      "patients": 656,
+      "meanWaitDays": 13.14
+    },
+    {
+      "healthCase": "angiologia-cirugia-vascular",
+      "hospital": "torrejon",
+      "patients": 516,
+      "meanWaitDays": 21.08
+    },
+    {
+      "healthCase": "aparato-digestivo",
+      "hospital": "torrejon",
+      "patients": 1587,
+      "meanWaitDays": 77
+    },
+    {
+      "healthCase": "cirugia-maxilofacial",
+      "hospital": "torrejon",
+      "patients": 302,
+      "meanWaitDays": 16.75
+    },
+    {
+      "healthCase": "cardiologia",
+      "hospital": "torrejon",
+      "patients": 548,
+      "meanWaitDays": 17.61
+    },
+    {
+      "healthCase": "cirugia-cardiaca",
+      "hospital": "torrejon",
+      "patients": 7,
+      "meanWaitDays": 1.86
+    },
+    {
+      "healthCase": "cirugia-general-digestivo",
+      "hospital": "torrejon",
+      "patients": 605,
+      "meanWaitDays": 24.45
+    },
+    {
+      "healthCase": "cirugia-pediatrica",
+      "hospital": "torrejon",
+      "patients": 45,
+      "meanWaitDays": 26.09
+    },
+    {
+      "healthCase": "cirugia-plastica",
+      "hospital": "torrejon",
+      "patients": 178,
+      "meanWaitDays": 82.85
+    },
+    {
+      "healthCase": "cirugia-toracica",
+      "hospital": "torrejon",
+      "patients": 28,
+      "meanWaitDays": 11.61
+    },
+    {
+      "healthCase": "dermatologia",
+      "hospital": "torrejon",
+      "patients": 1792,
+      "meanWaitDays": 22.89
+    },
+    {
+      "healthCase": "endocrinologia",
+      "hospital": "torrejon",
+      "patients": 158,
+      "meanWaitDays": 7.22
+    },
+    {
+      "healthCase": "ginecologia",
+      "hospital": "torrejon",
+      "patients": 2734,
+      "meanWaitDays": 49.25
+    },
+    {
+      "healthCase": "hematologia",
+      "hospital": "torrejon",
+      "patients": 49,
+      "meanWaitDays": 6
+    },
+    {
+      "healthCase": "medicina-interna",
+      "hospital": "torrejon",
+      "patients": 215,
+      "meanWaitDays": 13
+    },
+    {
+      "healthCase": "nefrologia",
+      "hospital": "torrejon",
+      "patients": 225,
+      "meanWaitDays": 31.73
+    },
+    {
+      "healthCase": "neumologia",
+      "hospital": "torrejon",
+      "patients": 446,
+      "meanWaitDays": 27.73
+    },
+    {
+      "healthCase": "neurocirugia",
+      "hospital": "torrejon",
+      "patients": 225,
+      "meanWaitDays": 59.53
+    },
+    {
+      "healthCase": "neurologia",
+      "hospital": "torrejon",
+      "patients": 1655,
+      "meanWaitDays": 47.16
+    },
+    {
+      "healthCase": "oftalmologia",
+      "hospital": "torrejon",
+      "patients": 1854,
+      "meanWaitDays": 47.35
+    },
+    {
+      "healthCase": "oncologia-medica",
+      "hospital": "torrejon",
+      "patients": 36,
+      "meanWaitDays": 9.83
+    },
+    {
+      "healthCase": "oncologia-radioterapica",
+      "hospital": "torrejon",
+      "patients": 15,
+      "meanWaitDays": 9.6
+    },
+    {
+      "healthCase": "otorrinolaringologia",
+      "hospital": "torrejon",
+      "patients": 1432,
+      "meanWaitDays": 28.46
+    },
+    {
+      "healthCase": "pediatria",
+      "hospital": "torrejon",
+      "patients": 205,
+      "meanWaitDays": 10.83
+    },
+    {
+      "healthCase": "psiquiatria",
+      "hospital": "torrejon",
+      "patients": 165,
+      "meanWaitDays": 28.01
+    },
+    {
+      "healthCase": "rehabilitacion",
+      "hospital": "torrejon",
+      "patients": 1606,
+      "meanWaitDays": 32.44
+    },
+    {
+      "healthCase": "reumatologia",
+      "hospital": "torrejon",
+      "patients": 786,
+      "meanWaitDays": 22.99
+    },
+    {
+      "healthCase": "traumatologia",
+      "hospital": "torrejon",
+      "patients": 2820,
+      "meanWaitDays": 34.06
+    },
+    {
+      "healthCase": "urologia",
+      "hospital": "torrejon",
+      "patients": 484,
+      "meanWaitDays": 23.01
+    },
+    {
+      "healthCase": "amigdalas-adenoides",
+      "hospital": "torrejon",
+      "patients": 9,
+      "meanWaitDays": 28.78
+    },
+    {
+      "healthCase": "artroscopia-rodilla",
+      "hospital": "torrejon",
+      "patients": 19,
+      "meanWaitDays": 29.26
+    },
+    {
+      "healthCase": "cataratas",
+      "hospital": "torrejon",
+      "patients": 407,
+      "meanWaitDays": 51.52
+    },
+    {
+      "healthCase": "colelitiasis",
+      "hospital": "torrejon",
+      "patients": 67,
+      "meanWaitDays": 33.61
+    },
+    {
+      "healthCase": "hallux-valgus",
+      "hospital": "torrejon",
+      "patients": 58,
+      "meanWaitDays": 29.55
+    },
+    {
+      "healthCase": "hernia-inguinal-ventral",
+      "hospital": "torrejon",
+      "patients": 191,
+      "meanWaitDays": 52.43
+    },
+    {
+      "healthCase": "hiperplasia-benigna-prostata",
+      "hospital": "torrejon",
+      "patients": 128,
+      "meanWaitDays": 109.57
+    },
+    {
+      "healthCase": "protesis-cadera",
+      "hospital": "torrejon",
+      "patients": 33,
+      "meanWaitDays": 41.82
+    },
+    {
+      "healthCase": "protesis-rodilla",
+      "hospital": "torrejon",
+      "patients": 52,
+      "meanWaitDays": 32.08
+    },
+    {
+      "healthCase": "quiste-pilonidal",
+      "hospital": "torrejon",
+      "patients": 18,
+      "meanWaitDays": 12.28
+    },
+    {
+      "healthCase": "sindrome-tunel-carpiano",
+      "hospital": "torrejon",
+      "patients": 51,
+      "meanWaitDays": 19.78
+    },
+    {
+      "healthCase": "varices-miembros-inferiores",
+      "hospital": "torrejon",
+      "patients": 259,
+      "meanWaitDays": 28.74
+    },
+    {
+      "healthCase": "colonoscopia",
+      "hospital": "torrejon",
+      "patients": 183,
+      "meanWaitDays": 14.86
+    },
+    {
+      "healthCase": "densitometria",
+      "hospital": "torrejon",
+      "patients": 23,
+      "meanWaitDays": 12.39
+    },
+    {
+      "healthCase": "ecocardiografia",
+      "hospital": "torrejon",
+      "patients": 674,
+      "meanWaitDays": 14.91
+    },
+    {
+      "healthCase": "ecografia",
+      "hospital": "torrejon",
+      "patients": 265,
+      "meanWaitDays": 11.26
+    },
+    {
+      "healthCase": "electromiografia",
+      "hospital": "torrejon",
+      "patients": 222,
+      "meanWaitDays": 14.59
+    },
+    {
+      "healthCase": "ergometria",
+      "hospital": "torrejon",
+      "patients": 129,
+      "meanWaitDays": 14.33
+    },
+    {
+      "healthCase": "gastroscopia",
+      "hospital": "torrejon",
+      "patients": 193,
+      "meanWaitDays": 13.22
+    },
+    {
+      "healthCase": "hemodinamica",
+      "hospital": "torrejon",
+      "patients": 29,
+      "meanWaitDays": 15.93
+    },
+    {
+      "healthCase": "mamografia",
+      "hospital": "torrejon",
+      "patients": 540,
+      "meanWaitDays": 15.44
+    },
+    {
+      "healthCase": "resonancia",
+      "hospital": "torrejon",
+      "patients": 1189,
+      "meanWaitDays": 13.93
+    },
+    {
+      "healthCase": "tc",
+      "hospital": "torrejon",
+      "patients": 805,
+      "meanWaitDays": 12.42
     }
   ]
 }

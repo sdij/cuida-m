@@ -132,6 +132,24 @@ test("Salud comparte resultado y enlace, y el enlace reabre la pestaña Salud", 
   await expect(page).toHaveURL(/\/panel\/$/);
 });
 
+test("Salud agrupa los 54 casos y mantiene Traumatología por defecto", async ({ page }) => {
+  await openApp(page);
+  await page.click("#tab-btn-salud");
+  await expect(page.locator("#s-case option")).toHaveCount(54);
+  const groups = await page.locator("#s-case optgroup").evaluateAll((items) => items.map((item) => item.label));
+  expect(groups).toEqual(["Consultas externas", "Pruebas diagnósticas y terapéuticas", "Cirugías"]);
+  await expect(page.locator("#s-case")).toHaveValue("traumatologia");
+
+  await page.selectOption("#s-case", "alergologia");
+  await page.selectOption("#s-origin", "cerceda");
+  await page.click("#s-go");
+  await expect(page.locator("#s-out ol > li").first()).toBeVisible();
+  await expect(page.locator("#s-out")).not.toContainText("No hay esperas publicadas");
+
+  await page.click("#s-clear");
+  await expect(page.locator("#s-case")).toHaveValue("traumatologia");
+});
+
 test("Torrejón muestra frecuencia, variantes y conexión de la 224", async ({ page }) => {
   await openApp(page);
   await page.selectOption("#t-origin", "guadarrama");

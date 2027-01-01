@@ -27,6 +27,7 @@
     "build": "node scripts/build.mjs",
     "preview": "node server.mjs",
     "coverage": "node scripts/coverage.mjs",
+    "extract:salud": "node scripts/extract-health.mjs",
     "extract:transporte": "node scripts/extract-transport.mjs"
   },
   "devDependencies": {

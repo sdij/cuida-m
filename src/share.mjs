@@ -28,7 +28,7 @@ export const DEFAULT_TRANSPORT_CONTROLS = {
 export const DEFAULT_CONTROLS = {
   ...DEFAULT_TRANSPORT_CONTROLS,
   "s-origin": "",
-  "s-case": "",
+  "s-case": "traumatologia",
   "s-pref": "equilibrio",
   "s-date": "",
   "s-manual": "0",

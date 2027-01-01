@@ -83,6 +83,7 @@ test("DEFAULT_TRANSPORT_CONTROLS cubre el transporte y DEFAULT_CONTROLS todo lo 
   assert.equal(DEFAULT_TRANSPORT_CONTROLS["t-time"], "10:00");
   assert.equal(DEFAULT_TRANSPORT_CONTROLS["t-dur"], "60");
   assert.equal(DEFAULT_TRANSPORT_CONTROLS["t-margin"], "15");
+  assert.equal(DEFAULT_CONTROLS["s-case"], "traumatologia");
   // Los defaults deben ser valores válidos al restaurarlos por hash también.
   const options = {
     "t-origin": ["cerceda", "el-boalo"], "t-dest": ["fjd", "la-paz"], "t-day": ["laborable", "sabado", "domingo"],
@@ -94,7 +95,7 @@ test("DEFAULT_TRANSPORT_CONTROLS cubre el transporte y DEFAULT_CONTROLS todo lo 
     : options[id] ? selectEl(options[id])
       : inputEl(id === "t-time" ? "time" : id === "t-date" || id === "s-date" ? "date" : "number", id === "t-dur" ? "720" : id === "t-margin" ? "240" : undefined));
   const applied = applyShareParams(buildShareParams(DEFAULT_CONTROLS), resolve);
-  assert.equal(applied.length, 14);
+  assert.equal(applied.length, 15);
 });
 
 test("buildShareText usa la instantánea de entradas del cálculo, no controles posteriores", () => {

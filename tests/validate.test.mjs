@@ -127,9 +127,30 @@ test("validate exige desglose de tiempos y extras usables desde el hospital", as
 test("validate rechaza datos de salud mal definidos", async () => {
   await assertRejected("salud", [
     ["demora fuera de rango", (s) => { s.waits[0].meanWaitDays = -5; }, /demora fuera de rango/],
-    ["falta combinación caso/hospital", (s) => { s.waits.pop(); }, /salud\.waits: falta/],
+    ["fila 0/0", (s) => { s.waits[0].patients = 0; s.waits[0].meanWaitDays = 0; }, /fila 0\/0 sin espera publicada/],
+    ["caso sin esperas", (s) => {
+      const id = Object.keys(s.cases)[0];
+      s.waits = s.waits.filter((r) => r.healthCase !== id);
+    }, /salud\.waits: caso sin esperas/],
     ["hospital desconocido", (s) => { s.waits[0].hospital = "hospital-inexistente"; }, /hospital desconocido/],
   ]);
+});
+
+test("validate acepta esperas dispersas con cobertura por caso", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "valida-dispersa-"));
+  try {
+    await cp(path.join(root, "data/current"), dir, { recursive: true });
+    const p = path.join(dir, "salud.json");
+    const salud = JSON.parse(await readFile(p, "utf8"));
+    const firstByCase = new Map();
+    for (const wait of salud.waits) if (!firstByCase.has(wait.healthCase)) firstByCase.set(wait.healthCase, wait);
+    salud.waits = [...firstByCase.values()];
+    await writeFile(p, JSON.stringify(salud, null, 2));
+    const r = spawnSync(process.execPath, [validatorPath, dir], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr || r.stdout);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
 
 test("validate rechaza datos de cuidados mal definidos", async () => {

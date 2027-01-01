@@ -12,7 +12,7 @@ const errors = [];
 const read = async (n) => JSON.parse(await readFile(path.join(dir, n), "utf8"));
 
 // Cobertura esperada configurable (config/coverage.json); sin archivo, valores por defecto.
-const EXPECTED = { origins: 10, corridors: 46, lineTables: 27, matrixTables: 19, frequencyTables: 2, pdfSources: 22, cases: 8, hospitals: 12 };
+const EXPECTED = { origins: 10, corridors: 46, lineTables: 27, matrixTables: 19, frequencyTables: 2, pdfSources: 22, cases: 54, hospitals: 12 };
 try {
   const coverage = JSON.parse(await readFile(path.join(root, "config/coverage.json"), "utf8"));
   for (const key of ["origins", "corridors", "lineTables", "matrixTables", "frequencyTables", "pdfSources"])
@@ -517,6 +517,7 @@ if (s) {
   }
   if (!Array.isArray(s.waits) || s.waits.length === 0) errors.push("salud: sin demoras");
   const seen = new Set();
+  const coveredCases = new Set();
   for (const r of s.waits ?? []) {
     if (!isObj(r) || !isText(r.healthCase) || !isText(r.hospital)) { errors.push("salud.waits: registro inválido"); continue; }
     const key = `${r.healthCase}/${r.hospital}`;
@@ -524,12 +525,13 @@ if (s) {
     seen.add(key);
     if (!isNum(r.meanWaitDays, 0, 1500)) errors.push(`salud.waits ${key}: demora fuera de rango`);
     if (!isInt(r.patients, 0, 2000000)) errors.push(`salud.waits ${key}: pacientes fuera de rango`);
+    if (r.patients === 0 || r.meanWaitDays === 0) errors.push(`salud.waits ${key}: fila 0/0 sin espera publicada`);
+    else coveredCases.add(r.healthCase);
     if (!s.cases?.[r.healthCase]) errors.push(`salud.waits: caso desconocido ${r.healthCase}`);
     if (!s.hospitals?.[r.hospital]) errors.push(`salud.waits: hospital desconocido ${r.hospital}`);
   }
   for (const healthCase of Object.keys(s.cases ?? {}))
-    for (const hospital of Object.keys(s.hospitals ?? {}))
-      if (!seen.has(`${healthCase}/${hospital}`)) errors.push(`salud.waits: falta ${healthCase}/${hospital}`);
+    if (!coveredCases.has(healthCase)) errors.push(`salud.waits: caso sin esperas ${healthCase}`);
   if (t && isObj(s.hospitals))
     for (const hospital of Object.keys(s.hospitals))
       if (!t.cercedaHospitalTravel?.[hospital]) errors.push(`transporte.cercedaHospitalTravel: falta hospital ${hospital}`);

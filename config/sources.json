@@ -68,7 +68,7 @@
         "https://datos.comunidad.madrid/dataset/17f7564c-c6ec-431e-87dd-d074bbebe38f/resource/5d14cc23-bd3c-4041-8509-66f87ec65ca8/download/lista-de-espera-para-consultas-externas-por-hospitales.json",
         "https://datos.comunidad.madrid/dataset/821cbb6d-1307-4df0-b616-81dc179ad27c/resource/1f6401b2-8bbe-4b2d-b50f-bd9f6122270f/download/lista-de-espera-para-pruebas-diagnosticas-por-hospitales.json"
       ],
-      "notes": "Datasets JSON mensuales del portal de datos abiertos (quirúrgica, consultas externas y pruebas, agregadas y por hospitales). Sustituyen a las páginas HTML de listas de espera, que rotan contenido entre peticiones y provocaban cuarentenas falsas. Extracción asistida a JSON candidato sigue siendo manual y validada."
+      "notes": "Datasets JSON mensuales del portal de datos abiertos (quirúrgica, consultas externas y pruebas, agregadas y por hospitales). Sustituyen a las páginas HTML de listas de espera, que rotan contenido entre peticiones y provocaban cuarentenas falsas. La extracción asistida de los 54 casos usa la API pública de ES·pera (scripts/extract-health.mjs) y el JSON candidato se valida antes de promover."
     },
     {
       "id": "cuidados-listas",

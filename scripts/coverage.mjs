@@ -15,6 +15,7 @@ const [transporte, salud, config] = await Promise.all([
 ]);
 const data = { transporte, salud };
 const t = transporte;
+const healthCases = Object.values(salud.cases ?? {});
 const counts = {
   origins: Object.keys(t.origins ?? {}).length,
   corridors: (t.corridors ?? []).length,
@@ -22,6 +23,12 @@ const counts = {
   matrixTables: Object.keys(t.schedules?.matrixLines ?? {}).length,
   frequencyTables: Object.keys(t.schedules?.frequencyLines ?? {}).length,
   pdfSources: (t.pdfSources ?? []).length,
+  cases: healthCases.length,
+  hospitals: Object.keys(salud.hospitals ?? {}).length,
+  waits: (salud.waits ?? []).length,
+  consultas: healthCases.filter((entry) => entry?.type === "consulta").length,
+  pruebas: healthCases.filter((entry) => entry?.type === "prueba").length,
+  cirugias: healthCases.filter((entry) => entry?.type === "cirugia").length,
 };
 const expected = {
   origins: config.transporte?.origins,
@@ -30,6 +37,8 @@ const expected = {
   matrixTables: config.transporte?.matrixTables,
   frequencyTables: config.transporte?.frequencyTables,
   pdfSources: config.transporte?.pdfSources,
+  cases: config.salud?.cases,
+  hospitals: config.salud?.hospitals,
 };
 const countDiffs = Object.keys(expected)
   .filter((k) => Number.isInteger(expected[k]) && counts[k] !== expected[k])
@@ -85,8 +94,9 @@ if (json) {
   console.log(`- Tablas matriciales: ${counts.matrixTables}`);
   console.log(`- Tablas de frecuencia: ${counts.frequencyTables}`);
   console.log(`- Fuentes PDF: ${counts.pdfSources}`);
-  console.log(`- Casos de salud: ${Object.keys(salud.cases ?? {}).length}`);
-  console.log(`- Hospitales: ${Object.keys(salud.hospitals ?? {}).length}`);
+  console.log(`- Casos de salud: ${counts.cases} (${counts.consultas} consultas, ${counts.pruebas} pruebas, ${counts.cirugias} cirugías)`);
+  console.log(`- Hospitales: ${counts.hospitals}`);
+  console.log(`- Esperas de salud publicadas: ${counts.waits}`);
   if (countDiffs.length) {
     console.log("\n## Discrepancias con config/coverage.json");
     for (const d of countDiffs) console.log(`- ${d.field}: esperado ${d.expected}, actual ${d.actual}`);
