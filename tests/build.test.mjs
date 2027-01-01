@@ -86,6 +86,19 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.match(html, /href="styles\.css\?v=[a-f0-9]{8}"/);
   assert.match(panelHtml, /src="\.\.\/app\.js\?v=[a-f0-9]{8}"/);
   assert.match(panelHtml, /href="\.\.\/styles\.css\?v=[a-f0-9]{8}"/);
+  assert.ok(html.includes(`href="icon.svg?v=${info.buildId}"`), "el favicon debe versionarse en la portada");
+  assert.ok(html.includes(`href="icon-192.png?v=${info.buildId}"`), "el apple-touch-icon debe versionarse en la portada");
+  assert.ok(panelHtml.includes(`href="../icon.svg?v=${info.buildId}"`), "el favicon debe versionarse en el panel");
+  assert.ok(panelHtml.includes(`href="../icon-192.png?v=${info.buildId}"`), "el apple-touch-icon debe versionarse en el panel");
+  for (const icon of manifest.icons) {
+    assert.ok(icon.src.endsWith(`?v=${info.buildId}`), `el icono ${icon.src} del manifest debe estar versionado`);
+  }
+  const iconSvg = await readFile(path.join(out, "icon.svg"), "utf8");
+  const maskableSvg = await readFile(path.join(out, "icon-maskable.svg"), "utf8");
+  assert.doesNotMatch(iconSvg, /<rect\b/i, "el favicon debe tener fondo transparente");
+  assert.match(iconSvg, /#FF5666/);
+  assert.match(iconSvg, /#00B4D8/);
+  assert.match(maskableSvg, /<rect[^>]*fill="#FFFFFF"/i, "el icono maskable debe tener fondo blanco");
   assert.match(landingJs, /import "\.\/brand-logo\.js\?v=[a-f0-9]{8}"/);
   assert.match(landingJs, /register\("sw\.js"\)/);
   assert.match(js, /import "\.\/brand-logo\.js\?v=[a-f0-9]{8}"/);
@@ -101,7 +114,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.ok(sw.includes('"panel/index.html"'), "el precache debe incluir panel/index.html");
   assert.doesNotMatch(sw, /images\/hero-/);
   assert.ok(sw.includes('"fonts/nunito-latin.woff2"'), "el precache debe incluir las fuentes Nunito");
-  assert.ok(sw.includes('"icon-192.png"') && sw.includes('"icon-maskable-512.png"'), "el precache debe incluir los iconos PNG");
+  assert.ok(sw.includes(`"icon.svg?v=${info.buildId}"`) && sw.includes(`"icon-192.png?v=${info.buildId}"`) && sw.includes(`"icon-maskable-512.png?v=${info.buildId}"`), "el precache debe incluir los iconos versionados");
   assert.ok(sw.includes('"brand/logo-horizontal.svg"') && sw.includes('"brand/logo-dark.svg"'), "el precache debe incluir los logos de marca");
   assert.match(info.buildId, /^[a-f0-9]{8}$/);
 });

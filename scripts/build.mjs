@@ -51,12 +51,22 @@ await rewrite("index.html", [
   ['"styles.css"', `"styles.css${V}"`],
   ['"landing.js"', `"landing.js${V}"`],
   ['"manifest.webmanifest"', `"manifest.webmanifest${V}"`],
+  ['"icon.svg"', `"icon.svg${V}"`],
+  ['"icon-192.png"', `"icon-192.png${V}"`],
 ]);
 await rewrite("panel/index.html", [
   ['"../theme.js"', `"../theme.js${V}"`],
   ['"../styles.css"', `"../styles.css${V}"`],
   ['"../app.js"', `"../app.js${V}"`],
   ['"../manifest.webmanifest"', `"../manifest.webmanifest${V}"`],
+  ['"../icon.svg"', `"../icon.svg${V}"`],
+  ['"../icon-192.png"', `"../icon-192.png${V}"`],
+]);
+await rewrite("manifest.webmanifest", [
+  ['"src": "icon.svg"', `"src": "icon.svg${V}"`],
+  ['"src": "icon-192.png"', `"src": "icon-192.png${V}"`],
+  ['"src": "icon-512.png"', `"src": "icon-512.png${V}"`],
+  ['"src": "icon-maskable-512.png"', `"src": "icon-maskable-512.png${V}"`],
 ]);
 await rewrite("landing.js", [
   ['"./brand-logo.js"', `"./brand-logo.js${V}"`],
@@ -68,7 +78,7 @@ await rewrite("app.js", [
 ]);
 
 const swPath = path.join(out, "sw.js");
-const shellPaths = ["index.html", "panel/index.html", `landing.js${V}`, `app.js${V}`, `theme.js${V}`, `brand-logo.js${V}`, `styles.css${V}`, `src/calc.mjs${V}`, `src/share.mjs${V}`, `manifest.webmanifest${V}`, "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
+const shellPaths = ["index.html", "panel/index.html", `landing.js${V}`, `app.js${V}`, `theme.js${V}`, `brand-logo.js${V}`, `styles.css${V}`, `src/calc.mjs${V}`, `src/share.mjs${V}`, `manifest.webmanifest${V}`, `icon.svg${V}`, `icon-192.png${V}`, `icon-512.png${V}`, `icon-maskable-512.png${V}`, "brand/logo-principal.svg", "brand/logo-horizontal.svg", "brand/logo-dark.svg", "brand/logo-icon.svg", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2"];
 let sw = await readFile(swPath, "utf8");
 sw = sw.replaceAll("__BUILD_VERSION__", `${cacheVersion}-${buildId}`);
 sw = sw.replace(/const SHELL_PATHS = \[[^\]]*\];/, `const SHELL_PATHS = ${JSON.stringify(shellPaths)};`);
