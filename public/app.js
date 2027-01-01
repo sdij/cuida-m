@@ -593,13 +593,13 @@ $("c-go").addEventListener("click", () => {
         <div class="info-chips">
           ${infoChip(phaseLabels[r.phase] ?? r.phase, "neutral")}
           ${infoChip(knownGrade ? `Grado ${r.grade}` : "Grado desconocido", knownGrade ? "ok" : "warn")}
-          ${infoChip(r.livesAlone ? "Vive sola" : "No vive sola", "neutral")}
+          ${infoChip(r.livesAlone ? "La persona vive sola" : "La persona no vive sola", "neutral")}
           ${infoChip(preferenceLabels[r.preference] ?? r.preference, "neutral")}
         </div>
         ${r.phone || r.url ? `<div class="care-contact">${r.phone ? `<a class="care-contact__phone" href="tel:${esc(telHref(r.phone))}">${esc(r.phone)}</a>` : ""}${r.url ? `<span>${link(r.url, "Web oficial de servicios sociales")}</span>` : ""}</div>` : ""}
       </div>
       <section class="result-section">
-        <h3>Qué hacer esta semana</h3>
+        <h3>Pasos recomendados</h3>
         <ol class="care-steps">${r.steps.map((step, index) => `<li class="care-step"><span class="care-step__num">${index + 1}</span><p>${esc(step)}</p></li>`).join("")}</ol>
       </section>
       ${deadline ? `<section class="result-callout result-callout--warn"><h3>Plazo importante</h3><p>${esc(deadline.text)}</p><p class="note">${noticeMeta(deadline)}</p></section>` : ""}

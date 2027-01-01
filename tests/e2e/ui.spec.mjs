@@ -152,9 +152,13 @@ test("Cuidados muestra pasos, listas y centros con privados plegados en móvil",
   await openApp(page);
   await page.click("#tab-btn-cuidados");
   await page.selectOption("#c-origin", "cerceda");
+  await expect(page.getByLabel("La persona vive sola")).toBeChecked();
+  await expect(page.locator("#c-go")).toHaveText("Ver orientación");
   await page.click("#c-go");
   const out = page.locator("#c-out");
   await expect(out.locator(".care-result")).toBeVisible();
+  await expect(out).toContainText("Pasos recomendados");
+  await expect(out).toContainText("La persona vive sola");
   await expect(out.locator(".care-step")).toHaveCount(3);
   await expect(out.locator(".care-stat")).toHaveCount(7);
   await expect(out.locator(".care-stat").first()).toContainText("Atención residencial");
