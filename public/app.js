@@ -37,9 +37,6 @@ const noticeMeta = (notice) => {
   return `${source ? `Fuente: ${source} · ` : ""}datos a ${esc(notice.dataDate)} · vigente desde ${esc(notice.validFrom)}.`;
 };
 const noticeBlock = (notice) => notice ? `${esc(notice.text)} <span class="note">${noticeMeta(notice)}</span>` : "";
-const confidenceNote = (r) => r.travelConfidence === "verificado" ? ""
-  : r.travelConfidence === "parcial" ? "; viaje parcial: salida verificada, llegada estimada"
-    : `; ${r.travelConfidence === "estimado" ? "viaje estimado, sin horario verificado" : "viaje por verificar"}`;
 const LAYERS = ["manifest", "transporte", "salud", "cuidados", "datasets/cam-festivos"];
 const DATASET_ID = "cam-festivos";
 const LAYER_LABELS = { manifest: "Manifiesto", transporte: "Transporte", salud: "Salud", cuidados: "Cuidados",
@@ -64,6 +61,18 @@ const verdictLabel = (v, labels) => esc(labels[v] ?? v);
 const REASON_LABELS = { "sin-corredor": "no hay corredor con horarios verificados para este trayecto",
   "sin-servicio-dia": "no hay expediciones verificadas para ese día y temporada",
   "sin-conexion": "no hay salida de la 224 tras llegar al intercambiador" };
+const HEALTH_CONFIDENCE = {
+  verificado: ["Viaje verificado", "ok"],
+  parcial: ["Viaje parcial: llegada estimada", "warn"],
+  estimado: ["Viaje estimado: sin horario verificado", "warn"],
+  "por-verificar": ["Viaje por verificar", "warn"],
+};
+const HEALTH_PREFERENCE_TEXT = {
+  equilibrio: "Ordenados por equilibrio entre espera y viaje.",
+  espera: "Ordenados priorizando la menor espera.",
+  viaje: "Ordenados priorizando el viaje más corto.",
+};
+const healthChip = (label, tone) => `<span class="health-chip health-chip--${esc(tone)}">${esc(label)}</span>`;
 
 // --- Enlace compartible (parámetros en el hash, nunca en el servidor) ---
 function clearHash() {
@@ -396,19 +405,71 @@ $("s-go").addEventListener("click", () => {
     const rows = rankHealth(requireData("transporte", "salud"), { origin: $("s-origin").value, healthCase: $("s-case").value,
       preference: $("s-pref").value, ...calendar });
     syncHashFromControls();
-    $("s-out").innerHTML = rows.length
-      ? `<ol>${rows.map((r) => {
+    if (rows.length) {
+      const maxWait = Math.max(...rows.map((r) => r.meanWaitDays), 1);
+      const maxTravel = Math.max(...rows.map((r) => r.oneWayMin), 1);
+      const preferenceText = HEALTH_PREFERENCE_TEXT[$("s-pref").value] ?? "";
+      $("s-out").className = "out health-out";
+      $("s-out").innerHTML = `<div class="health-results">
+      <div class="health-summary">
+        <h2>${rows.length} hospitales para ${esc(inputs.caseName)}</h2>
+        <p class="note">Desde ${esc(inputs.originName)}. ${esc(preferenceText)}</p>
+        <p class="note">La puntuación combina espera media, viaje y transbordos. Las barras comparan cada valor con el máximo de esta búsqueda.</p>
+      </div>
+      <ol class="health-cards">${rows.map((r, index) => {
         const dayNote = r.date
-          ? ` · ${esc(r.date)}: ida ${esc(dayLabel(r.dayType))}${esc(holidayNote(r.dayInfo))}, vuelta ${esc(dayLabel(r.returnDayType))}${esc(holidayNote(r.returnDayInfo))}`
+          ? `${r.date}: ida ${dayLabel(r.dayType)}${holidayNote(r.dayInfo)}, vuelta ${dayLabel(r.returnDayType)}${holidayNote(r.returnDayInfo)}`
           : "";
-        return `<li><strong>${esc(r.hospitalName)}</strong> — puntuación ${esc(r.score)}
-        (demora media ${esc(r.meanWaitDays)} días, ${esc(r.patients)} pacientes; viaje ≈${esc(r.oneWayMin)} min, ${esc(r.transfers)} transbordo(s)${r.status === "verificado-poco-razonable" ? "; poco razonable" : ""}${confidenceNote(r)}; ${verdictLabel(r.verdict, VERDICT_LABELS)}${dayNote})<br><span class="note">${esc(r.route)}</span></li>`;
+        const confidence = HEALTH_CONFIDENCE[r.travelConfidence] ?? [r.travelConfidence, "warn"];
+        const verdictTone = VERDICT_CLASS[r.verdict] === "verdict-ok" ? "ok" : VERDICT_CLASS[r.verdict] === "verdict-bad" ? "bad" : "warn";
+        const transferLabel = r.transfers === 1 ? "transbordo" : "transbordos";
+        return `<li class="health-card${index === 0 ? " health-card--best" : ""}${r.status === "verificado-poco-razonable" ? " health-card--warning" : ""}">
+          <div class="health-card__head">
+            <span class="health-card__rank">${index + 1}</span>
+            <div class="health-card__title">
+              <h3>${esc(r.hospitalName)}</h3>
+              ${index === 0 ? '<span class="health-badge">Mejor opción según tu preferencia</span>' : ""}
+            </div>
+          </div>
+          <div class="health-card__metrics">
+            <div class="health-metric">
+              <span class="health-metric__label">Espera media</span>
+              <strong class="health-metric__value">${esc(r.meanWaitDays)} <small>días</small></strong>
+              <progress class="health-bar health-bar--wait" max="${maxWait}" value="${esc(r.meanWaitDays)}" aria-hidden="true"></progress>
+            </div>
+            <div class="health-metric">
+              <span class="health-metric__label">Viaje aprox.</span>
+              <strong class="health-metric__value">≈${esc(r.oneWayMin)} <small>min</small></strong>
+              <progress class="health-bar health-bar--travel" max="${maxTravel}" value="${esc(r.oneWayMin)}" aria-hidden="true"></progress>
+            </div>
+            <div class="health-metric health-metric--transfers">
+              <span class="health-metric__label">Transbordos</span>
+              <strong class="health-metric__value">${esc(r.transfers)} <small>${transferLabel}</small></strong>
+              <span class="health-metric__hint">${r.transfers === 0 ? "Trayecto directo" : "En el trayecto de ida"}</span>
+            </div>
+          </div>
+          <div class="health-card__chips">
+            ${healthChip(confidence[0], confidence[1])}
+            ${healthChip(VERDICT_LABELS[r.verdict] ?? r.verdict, verdictTone)}
+            ${r.status === "verificado-poco-razonable" ? healthChip("Poco razonable", "bad") : ""}
+          </div>
+          <div class="health-card__details">
+            <p><strong>${esc(r.patients)} pacientes</strong> · Puntuación ${esc(r.score)}</p>
+            <p class="note">${esc(r.route)}</p>
+            ${dayNote ? `<p class="note health-card__calendar">${esc(dayNote)}</p>` : ""}
+          </div>
+        </li>`;
       }).join("")}</ol>
       <p class="share"><button type="button" id="s-share-link">Copiar enlace</button>
-      <button type="button" id="s-share-text">Copiar resultado</button></p>`
-      : `<p class="warn">No hay esperas publicadas para ese caso.</p>`;
+      <button type="button" id="s-share-text">Copiar resultado</button></p>
+    </div>`;
+    } else {
+      $("s-out").className = "out";
+      $("s-out").innerHTML = `<p class="warn">No hay esperas publicadas para ese caso.</p>`;
+    }
     if (rows.length) bindShareButtons("s-share-link", "s-share-text", () => buildHealthShareText(rows, inputs, shareUrl()));
   } catch (e) {
+    $("s-out").className = "out";
     $("s-out").innerHTML = `<p class="warn">${esc(e?.message ?? "No se pudo comparar los hospitales.")}</p>`;
   }
 });
@@ -483,6 +544,7 @@ $("s-clear").addEventListener("click", () => {
   setControlValue("s-manual", "0");
   setControlValue("s-day", "laborable");
   syncDayControls("s");
+  $("s-out").className = "out";
   $("s-out").innerHTML = "";
 });
 

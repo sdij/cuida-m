@@ -93,7 +93,16 @@ test("Salud comparte resultado y enlace, y el enlace reabre la pestaña Salud", 
   await page.click("#s-go");
 
   const out = page.locator("#s-out");
-  await expect(out.locator("ol > li").first()).toBeVisible();
+  await expect(out.locator(".health-card")).toHaveCount(12);
+  const first = out.locator(".health-card").first();
+  await expect(first).toBeVisible();
+  await expect(first).toHaveClass(/health-card--best/);
+  await expect(first).toContainText("Mejor opción según tu preferencia");
+  await expect(first).toContainText("Espera media");
+  await expect(first).toContainText("Viaje aprox.");
+  await expect(first).toContainText("Transbordos");
+  await expect(first.locator("progress")).toHaveCount(2);
+  await expect(out.locator(".health-summary h2")).toContainText("12 hospitales para");
   await expect(out).toContainText("2026-05-15: ida laborable, vuelta domingo/festivo (Madrid)");
   await expect(page.locator("#s-share-link")).toBeVisible();
   await expect(page.locator("#s-share-text")).toBeVisible();
@@ -130,6 +139,21 @@ test("Salud comparte resultado y enlace, y el enlace reabre la pestaña Salud", 
   await expect(page.locator("#s-date")).toHaveValue("");
   await expect(page.locator("#s-manual")).not.toBeChecked();
   await expect(page).toHaveURL(/\/panel\/$/);
+});
+
+test("Salud muestra tarjetas comparativas sin desbordar en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page);
+  await page.click("#tab-btn-salud");
+  await page.selectOption("#s-origin", "cerceda");
+  await page.selectOption("#s-case", "traumatologia");
+  await page.click("#s-go");
+  const out = page.locator("#s-out");
+  await expect(out.locator(".health-card")).toHaveCount(12);
+  await expect(out.locator(".health-card").first()).toBeVisible();
+  await expect(out.locator(".health-chip").first()).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
 });
 
 test("Salud agrupa los 54 casos y mantiene Traumatología por defecto", async ({ page }) => {
