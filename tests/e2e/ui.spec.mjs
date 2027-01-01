@@ -39,10 +39,16 @@ test("transporte usa el festivo local del origen en la ida", async ({ page }) =>
   await page.fill("#t-date", "2026-05-04");
   await expect(page.locator("#t-day")).toBeDisabled();
   await page.click("#t-go");
-  await expect(page.locator("#t-out")).toContainText(
+  const out = page.locator("#t-out");
+  await expect(out).toContainText(
     "Calendario: 2026-05-04 · ida domingo/festivo (Cerceda) · vuelta laborable · temporada oct-jun.",
   );
-  await expect(page.locator("#t-out")).toHaveClass(/verdict-ok/);
+  await expect(out).toHaveClass(/verdict-ok/);
+  await expect(out.locator(".travel-card")).toHaveCount(3);
+  await expect(out.locator(".travel-headline .info-chip")).toHaveCount(2);
+  await expect(out).toContainText("Ida recomendada");
+  await expect(out).toContainText("Primera vuelta tras la cita");
+  await expect(out).toContainText("Viaje de ida");
 });
 
 test("transporte usa el festivo local del destino en la vuelta", async ({ page }) => {
@@ -139,6 +145,30 @@ test("Salud comparte resultado y enlace, y el enlace reabre la pestaña Salud", 
   await expect(page.locator("#s-date")).toHaveValue("");
   await expect(page.locator("#s-manual")).not.toBeChecked();
   await expect(page).toHaveURL(/\/panel\/$/);
+});
+
+test("Cuidados muestra pasos, listas y centros con privados plegados en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page);
+  await page.click("#tab-btn-cuidados");
+  await page.selectOption("#c-origin", "cerceda");
+  await page.click("#c-go");
+  const out = page.locator("#c-out");
+  await expect(out.locator(".care-result")).toBeVisible();
+  await expect(out.locator(".care-step")).toHaveCount(3);
+  await expect(out.locator(".care-stat")).toHaveCount(7);
+  await expect(out.locator(".care-stat").first()).toContainText("Atención residencial");
+  const publicCenters = out.locator(".result-section")
+    .filter({ hasText: "Centros cercanos con financiación pública o concertada" })
+    .locator(".care-center");
+  await expect(publicCenters).toHaveCount(6);
+  const privateDetails = out.locator("details.care-private");
+  expect(await privateDetails.evaluate((el) => el.open)).toBe(false);
+  await expect(privateDetails.locator("summary")).toContainText("Centros privados (42)");
+  await privateDetails.locator("summary").click();
+  await expect(privateDetails.locator(".care-center")).toHaveCount(42);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
 });
 
 test("Salud muestra tarjetas comparativas sin desbordar en móvil", async ({ page }) => {

@@ -73,6 +73,8 @@ const HEALTH_PREFERENCE_TEXT = {
   viaje: "Ordenados priorizando el viaje más corto.",
 };
 const healthChip = (label, tone) => `<span class="health-chip health-chip--${esc(tone)}">${esc(label)}</span>`;
+const infoChip = (label, tone = "neutral") => `<span class="info-chip${tone === "neutral" ? "" : ` info-chip--${esc(tone)}`}">${esc(label)}</span>`;
+const verdictTone = (verdict) => VERDICT_CLASS[verdict] === "verdict-ok" ? "ok" : VERDICT_CLASS[verdict] === "verdict-bad" ? "bad" : "warn";
 
 // --- Enlace compartible (parámetros en el hash, nunca en el servidor) ---
 function clearHash() {
@@ -369,20 +371,68 @@ $("t-go").addEventListener("click", () => {
         ? `salir ≈${esc(r.firstReturn.dep)}, llegar ≈${esc(r.firstReturn.arr)} (orientativo).`
         : `línea ${esc(r.firstReturn.line)}${r.firstReturn.partial ? " desde el intercambiador" : ""}: ${esc(r.firstReturn.dep)} → ≈${esc(r.firstReturn.arr)}.`;
     syncHashFromControls();
-    $("t-out").className = `out ${VERDICT_CLASS[r.verdict] ?? ""}`;
-    $("t-out").innerHTML = `<h2>${esc(r.headline)}</h2>
-      <p class="note"><strong>Resultado:</strong> ${verdictLabel(r.verdict, VERDICT_LABELS)} · <strong>Fiabilidad:</strong> ${esc(CONFIDENCE_LABELS[r.scheduleConfidence] ?? r.scheduleConfidence)}</p>
-      ${r.date ? `<p class="note"><strong>Calendario:</strong> ${esc(r.date)} · ida ${esc(dayLabel(r.dayType))}${esc(holidayNote(r.dayInfo))} · vuelta ${esc(dayLabel(r.returnDayType))}${esc(holidayNote(r.returnDayInfo))} · temporada ${esc(r.season)}.</p>` : ""}
+    $("t-out").className = `out ${VERDICT_CLASS[r.verdict] ?? ""} travel-out`;
+    const calendarText = r.date
+      ? `${r.date} · ida ${dayLabel(r.dayType)}${holidayNote(r.dayInfo)} · vuelta ${dayLabel(r.returnDayType)}${holidayNote(r.returnDayInfo)} · temporada ${r.season}`
+      : "";
+    const scheduleTone = r.scheduleConfidence === "verificado" ? "ok" : "warn";
+    const riskTone = r.risk === "bajo" ? "ok" : r.risk === "alto" ? "bad" : "warn";
+    const returnCard = r.firstReturn.available
+      ? `<div class="travel-time"><strong>${esc(r.firstReturn.dep)}</strong><span>línea ${esc(r.firstReturn.line)}${r.firstReturn.partial ? " desde el intercambiador" : ""}</span></div>
+          <p class="note">Llegada ≈${esc(r.firstReturn.arr)}${r.firstReturn.estimated ? " (orientativa)" : ""}</p>`
+      : `<p class="travel-empty">Sin vuelta verificada tras la cita.</p>`;
+    $("t-out").innerHTML = `<div class="result-visual travel-result">
+      <div class="travel-headline">
+        <div class="info-chips">
+          ${infoChip(VERDICT_LABELS[r.verdict] ?? r.verdict, verdictTone(r.verdict))}
+          ${infoChip(CONFIDENCE_LABELS[r.scheduleConfidence] ?? r.scheduleConfidence, scheduleTone)}
+        </div>
+        <h2>${esc(r.headline)}</h2>
+      </div>
+      <div class="travel-grid">
+        <article class="travel-card travel-card--outbound">
+          <span class="result-label">Ida recomendada</span>
+          <div class="travel-time"><strong>${esc(r.recommended.dep)}</strong><span>línea ${esc(r.recommended.line)}</span></div>
+          <p class="note">Llegada ≈${esc(r.recommended.arr)}${r.recommended.estimated ? " (estimada)" : ""}</p>
+        </article>
+        <article class="travel-card travel-card--return">
+          <span class="result-label">Primera vuelta tras la cita</span>
+          ${returnCard}
+        </article>
+        <article class="travel-card travel-card--summary">
+          <span class="result-label">Viaje de ida</span>
+          <div class="travel-figures">
+            <div><strong>≈${esc(r.oneWayMin)}</strong><span>min</span></div>
+            <div><strong>${esc(r.transfers)}</strong><span>${r.transfers === 1 ? "transbordo" : "transbordos"}</span></div>
+            <div><strong class="travel-risk travel-risk--${riskTone}">${esc(r.risk)}</strong><span>riesgo si pierdes el bus</span></div>
+          </div>
+          <p class="note">Rango orientativo: ${esc(r.oneWayRange[0])}-${esc(r.oneWayRange[1])} min.</p>
+        </article>
+      </div>
+      <div class="travel-sections">
+        <section class="result-section">
+          <h3>Tu ruta</h3>
+          <p>${esc(r.route)}</p>
+          <p><strong>Llegada:</strong> ${esc(r.arrivalStop)}${r.walkMin && !/paseo/i.test(r.arrivalStop) ? ` · paseo ≈${esc(r.walkMin)} min` : ""}</p>
+        </section>
+        <section class="result-section">
+          <h3>Vuelta y margen</h3>
+          <p><strong>Primera vuelta tras la cita:</strong> ${back} <strong>Última vuelta útil:</strong> ${esc(r.lastReturnText)}</p>
+          <p>${esc(r.criticalText)}</p>
+        </section>
+      </div>
+      ${r.date ? `<p class="note travel-calendar"><strong>Calendario:</strong> ${esc(calendarText)}.</p>` : ""}
       ${r.estimateReason ? `<p class="note"><strong>Motivo:</strong> ${esc(REASON_LABELS[r.estimateReason] ?? r.estimateReason)}.</p>` : ""}
       ${r.departureWindow ? `<p><strong>Franja de salida orientativa:</strong> ${esc(shareWindowLabel(r.departureWindow))}${r.departureWindow.dayOffset === -1 ? " (el día anterior)" : ""}.</p>` : ""}
-      <p><strong>Ruta:</strong> ${esc(r.route)} · ≈${esc(r.oneWayMin)} min por trayecto (${esc(r.oneWayRange[0])}-${esc(r.oneWayRange[1])}), ${esc(r.transfers)} transbordo(s). Riesgo si pierdes el autobús: ${esc(r.risk)}.</p>
       ${onwardDetail}
-      <p><strong>Llegada:</strong> ${esc(r.arrivalStop)}${r.walkMin ? ` · paseo ≈${esc(r.walkMin)} min` : ""}</p>
-      <p><strong>Primera vuelta tras la cita:</strong> ${back} <strong>Última vuelta útil:</strong> ${esc(r.lastReturnText)}</p>
-      <p>${esc(r.criticalText)}</p><ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
-      ${(r.notices ?? []).map((n) => `<p class="note">${noticeMeta(n)}</p>`).join("")}
+      ${r.warnings?.length || r.notices?.length ? `<section class="result-callout result-callout--warn">
+        <h3>Antes de viajar</h3>
+        ${r.warnings?.length ? `<ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+        ${(r.notices ?? []).map((n) => `<p class="note">${noticeMeta(n)}</p>`).join("")}
+      </section>` : ""}
       <p class="share"><button type="button" id="share-link">Copiar enlace</button>
-      <button type="button" id="share-text">Copiar resultado</button></p>`;
+      <button type="button" id="share-text">Copiar resultado</button></p>
+    </div>`;
     bindShareButtons("share-link", "share-text", () => buildShareText(r, inputs, shareUrl()));
   } catch (e) {
     $("t-out").className = "out";
@@ -482,39 +532,105 @@ $("c-go").addEventListener("click", () => {
     syncHashFromControls();
     const amountLabels = { pevsSad: "PEVS ayuda a domicilio", pevsResidencia: "PEVS residencia",
       pevsCentroDia: "PEVS centro de día", pecef: "PECEF", peap: "PEAP" };
-    const amountLines = Object.entries(r.amounts ?? {}).flatMap(([key, byGrade]) =>
-      Object.entries(byGrade ?? {}).map(([grade, v]) =>
-        `<li>${esc(amountLabels[key] ?? key)} · grado ${esc(grade)}: ${esc(eur(v.min))}${v.min === v.max ? "" : `–${esc(eur(v.max))}`}</li>`));
-    const hourLines = Object.entries(r.homeHelpHours ?? {}).map(([grade, h]) =>
-      `<li>Grado ${esc(grade)}: ${esc(h.intensive?.[0])}–${esc(h.intensive?.[1])} h/semana intensiva${h.nonIntensiveMax != null ? `; no intensiva máx. ${esc(h.nonIntensiveMax)} h` : ""}</li>`);
-    const centers = r.centers.length
-      ? r.centers.map((c) => `<li><strong>${esc(c.name)}</strong> (${esc(c.town)}) — ${esc(c.type)}. ${esc(c.funding)}<br>${esc(c.travel)}${c.phone ? ` · Teléfono: <a href="tel:${esc(telHref(c.phone))}">${esc(c.phone)}</a>` : ""}${c.url ? ` · ${link(c.url, "Ficha oficial")}` : ""}</li>`).join("")
-      : `<li>No hay centros de esta zona en los datos actuales.</li>`;
-    const privateItem = (c) => `<li><strong>${esc(c.name)}</strong> (${esc(c.town)}) — ${esc(c.type)}. ${esc(c.funding)}<br>${esc(c.address)} · ${esc(c.travel)}${c.phone ? ` · Teléfono: <a href="tel:${esc(telHref(c.phone))}">${esc(c.phone)}</a>` : ""}${c.url ? ` · ${link(c.url, "Más información")}` : ""}</li>`;
-    const privateGroup = (title, list) => list.length ? `<h4>${title}</h4><ul>${list.map(privateItem).join("")}</ul>` : "";
-    const privateBlock = `<h3>Centros privados</h3>
-      <p class="note">Solo centros privados sin plazas concertadas según el registro oficial de la Comunidad de Madrid; algunos figuran con PEVS. Confirma precio, plazas libres y condiciones con el centro.</p>
-      ${r.privateCenters.length
-        ? `${privateGroup("En tu zona", r.privateCenters.filter((c) => c.inNearbyTowns))}${privateGroup("Otros municipios cercanos", r.privateCenters.filter((c) => !c.inNearbyTowns))}`
-        : `<p class="note">No hay centros privados verificados en los datos actuales.</p>`}`;
-    $("c-out").innerHTML = `<h2>${esc(r.entity ?? "Servicios sociales")}</h2><p>${esc(r.detail ?? "")}</p>
-      <p class="note">Grado: ${esc(r.grade)} · Preferencia: ${esc(r.preference)}</p>
-      ${r.phone ? `<p>Teléfono: <a href="tel:${esc(telHref(r.phone))}">${esc(r.phone)}</a></p>` : ""}
-      ${r.url ? `<p>${link(r.url, "Web oficial de servicios sociales")}</p>` : ""}
-      <ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-      ${r.notices?.applicationDeadline ? `<p class="note">${noticeMeta(r.notices.applicationDeadline)}</p>` : ""}
-      <h3>Listas oficiales por servicio (${esc(data.manifest?.layers?.cuidados?.cut ?? "sin fecha")})</h3>
-      <ul>${r.waitingLists.map((l) => `<li>${esc(l.label)}: ${esc(Number(l.people).toLocaleString("es-ES"))} personas</li>`).join("")}</ul>
-      <h3>Centros cercanos con financiación pública o concertada</h3>
-      <ul>${centers}</ul>
-      <details><summary>Cuantías orientativas y horas de ayuda a domicilio</summary>
-        <ul>${amountLines.join("")}</ul>
-        <ul>${hourLines.join("")}</ul>
+    const phaseLabels = { "sin-solicitar": "Aún no solicitado", solicitado: "Solicitado, esperando", valorado: "Valorado / con PIA" };
+    const preferenceLabels = { "no-sabe": "Sin preferencia", cerca: "Centro con viaje verificado", publica: "Financiación pública o total" };
+    const knownGrade = r.grade !== "desconocido";
+    const deadline = r.notices?.applicationDeadline;
+    const centerCard = (c, { privateCenter = false } = {}) => {
+      const titleTag = privateCenter ? "h5" : "h4";
+      const contact = [
+        c.phone ? `<a href="tel:${esc(telHref(c.phone))}">${esc(c.phone)}</a>` : "",
+        c.url ? link(c.url, privateCenter ? "Más información" : "Ficha oficial") : "",
+      ].filter(Boolean).join(" · ");
+      return `<article class="care-center">
+        <div class="care-center__head">
+          <${titleTag}>${esc(c.name)}</${titleTag}>
+          ${infoChip(c.travelStatus === "corredor-verificado" ? "Viaje con corredor verificado" : "Viaje por verificar",
+            c.travelStatus === "corredor-verificado" ? "ok" : "warn")}
+        </div>
+        <p class="care-center__meta">${esc(c.town)} · ${esc(c.type)}</p>
+        ${privateCenter && c.address ? `<p class="note">${esc(c.address)}</p>` : ""}
+        <p>${esc(c.funding)}</p>
+        <p class="note">${esc(c.travel)}</p>
+        ${contact ? `<p class="care-center__contact">${contact}</p>` : ""}
+      </article>`;
+    };
+    const maxWaiting = Math.max(...r.waitingLists.map((l) => Number(l.people) || 0), 1);
+    const waitingCards = r.waitingLists.map((l) => {
+      const people = Number(l.people) || 0;
+      return `<article class="care-stat">
+        <div class="care-stat__value"><strong>${esc(people.toLocaleString("es-ES"))}</strong><span>personas</span></div>
+        <p>${esc(l.label)}</p>
+        <progress class="health-bar health-bar--wait" max="${maxWaiting}" value="${people}" aria-hidden="true"></progress>
+      </article>`;
+    }).join("");
+    const amountCards = Object.entries(r.amounts ?? {}).map(([key, byGrade]) => {
+      const rows = Object.entries(byGrade ?? {}).map(([grade, v]) => {
+        const value = v.min === v.max ? esc(eur(v.min)) : `${esc(eur(v.min))}–${esc(eur(v.max))}`;
+        return `<li><span>Grado ${esc(grade)}</span><strong>${value}</strong></li>`;
+      }).join("");
+      return `<article class="care-benefit"><h4>${esc(amountLabels[key] ?? key)}</h4><ul>${rows}</ul></article>`;
+    }).join("");
+    const hourCards = Object.entries(r.homeHelpHours ?? {}).map(([grade, h]) => {
+      const nonIntensive = h.nonIntensiveMax != null ? `; no intensiva máx. ${esc(h.nonIntensiveMax)} h` : "";
+      return `<li><span>Grado ${esc(grade)}</span><strong>${esc(h.intensive?.[0])}–${esc(h.intensive?.[1])} h/semana intensiva</strong><small>${esc(nonIntensive.replace(/^; /, ""))}</small></li>`;
+    }).join("");
+    const nearbyPrivate = r.privateCenters.filter((c) => c.inNearbyTowns);
+    const otherPrivate = r.privateCenters.filter((c) => !c.inNearbyTowns);
+    const privateGroup = (title, list) => list.length
+      ? `<h4 class="care-group-title">${title}</h4><div class="care-centers">${list.map((c) => centerCard(c, { privateCenter: true })).join("")}</div>`
+      : "";
+    const privateGroups = r.privateCenters.length
+      ? `${privateGroup("En tu zona", nearbyPrivate)}${privateGroup("Otros municipios cercanos", otherPrivate)}`
+      : `<p class="note">No hay centros privados verificados en los datos actuales.</p>`;
+    $("c-out").className = "out care-out";
+    $("c-out").innerHTML = `<div class="result-visual care-result">
+      <div class="care-header">
+        <div class="care-header__main">
+          <h2>${esc(r.entity ?? "Servicios sociales")}</h2>
+          <p>${esc(r.detail ?? "")}</p>
+        </div>
+        <div class="info-chips">
+          ${infoChip(phaseLabels[r.phase] ?? r.phase, "neutral")}
+          ${infoChip(knownGrade ? `Grado ${r.grade}` : "Grado desconocido", knownGrade ? "ok" : "warn")}
+          ${infoChip(r.livesAlone ? "Vive sola" : "No vive sola", "neutral")}
+          ${infoChip(preferenceLabels[r.preference] ?? r.preference, "neutral")}
+        </div>
+        ${r.phone || r.url ? `<div class="care-contact">${r.phone ? `<a class="care-contact__phone" href="tel:${esc(telHref(r.phone))}">${esc(r.phone)}</a>` : ""}${r.url ? `<span>${link(r.url, "Web oficial de servicios sociales")}</span>` : ""}</div>` : ""}
+      </div>
+      <section class="result-section">
+        <h3>Qué hacer esta semana</h3>
+        <ol class="care-steps">${r.steps.map((step, index) => `<li class="care-step"><span class="care-step__num">${index + 1}</span><p>${esc(step)}</p></li>`).join("")}</ol>
+      </section>
+      ${deadline ? `<section class="result-callout result-callout--warn"><h3>Plazo importante</h3><p>${esc(deadline.text)}</p><p class="note">${noticeMeta(deadline)}</p></section>` : ""}
+      <section class="result-section">
+        <div class="result-section__head"><h3>Listas oficiales por servicio</h3><span class="result-meta">${esc(data.manifest?.layers?.cuidados?.cut ?? "sin fecha")}</span></div>
+        <div class="care-stats">${waitingCards}</div>
+      </section>
+      <section class="result-section">
+        <h3>Centros cercanos con financiación pública o concertada</h3>
+        ${r.centers.length ? `<div class="care-centers">${r.centers.map((c) => centerCard(c)).join("")}</div>` : `<p class="note">No hay centros de esta zona en los datos actuales.</p>`}
+      </section>
+      <details class="result-details">
+        <summary>Cuantías orientativas y horas de ayuda a domicilio</summary>
+        <h4 class="care-group-title">Cuantías por prestación y grado</h4>
+        <div class="care-benefits">${amountCards}</div>
+        <h4 class="care-group-title">Ayuda a domicilio: horas semanales</h4>
+        <ul class="care-hours">${hourCards}</ul>
         <p class="note">Según la guía oficial de dependencia de la Comunidad de Madrid; el importe final depende de la capacidad económica.</p>
       </details>
-      <ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
-      ${privateBlock}`;
+      <section class="result-callout result-callout--warn">
+        <h3>Ten en cuenta</h3>
+        <ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+      </section>
+      <details class="result-details care-private">
+        <summary>Centros privados (${r.privateCenters.length})</summary>
+        <p class="note">Solo centros privados sin plazas concertadas según el registro oficial de la Comunidad de Madrid; algunos figuran con PEVS. Confirma precio, plazas libres y condiciones con el centro.</p>
+        ${privateGroups}
+      </details>
+    </div>`;
   } catch (e) {
+    $("c-out").className = "out";
     $("c-out").innerHTML = `<p class="warn">${esc(e?.message ?? "No se pudo preparar la orientación.")}</p>`;
   }
 });
@@ -555,6 +671,7 @@ $("c-clear").addEventListener("click", () => {
   $("c-grade").value = "desconocido";
   $("c-alone").checked = true;
   $("c-pref").value = "no-sabe";
+  $("c-out").className = "out";
   $("c-out").innerHTML = "";
 });
 
