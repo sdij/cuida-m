@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
   "generatedAt": "2027-01-01",
-  "status": "ok",
+  "status": "stale",
   "layers": {
     "transporte": {
       "dataDate": "2026-12-21",
@@ -21,7 +21,8 @@
       "cut": "30 de noviembre de 2026",
       "checkedOn": "21 de diciembre de 2026",
       "source": "Comunidad de Madrid, dependencia: listas y guía práctica",
-      "stale": false
+      "stale": true,
+      "staleReason": "Cambio detectado en la fuente oficial sin JSON candidato extraído: extracción asistida pendiente."
     }
   },
   "datasets": {
