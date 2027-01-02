@@ -245,7 +245,7 @@ test("el landing CuidaM muestra identidad, mosaico hero con iconos y abre /panel
   await expect(page.locator("#sources")).toHaveCount(0);
   await expect(page.locator("#pricing-title")).toHaveText("Uso gratuito y transparente");
   await expect(page.locator("#tarifas .section-intro")).toContainText(
-    "Sin registro ni almacenamiento de datos personales.",
+    "Libre, sin registro y respetuosa con tu privacidad.",
   );
   await expect(page.locator("#tarifas .pricing-card")).toHaveCount(0);
   await expect(page.locator("#tarifas")).not.toContainText("Acceso ciudadano");

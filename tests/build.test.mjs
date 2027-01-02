@@ -50,7 +50,7 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.doesNotMatch(html, /id="freshness"/);
   assert.doesNotMatch(html, /id="sources"/);
   assert.match(html, /Uso gratuito y transparente/);
-  assert.match(html, /Sin registro ni almacenamiento de datos personales\./);
+  assert.match(html, /Libre, sin registro y respetuosa con tu privacidad\./);
   assert.doesNotMatch(html, /siempre en la beta|Acceso ciudadano|Servicios externos|pricing-card|check-list/);
   assert.doesNotMatch(html, /id="header-access"/);
   assert.match(html, /data-theme-toggle/);
