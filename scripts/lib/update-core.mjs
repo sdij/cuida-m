@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { applyTransportCuration, readTransportCuration } from "./transport-curation.mjs";
+import { cuidadosGuideSignature } from "./extract-cuidados.mjs";
 
 export const VALID_LAYERS = ["transporte", "salud", "cuidados"];
 const MANIFEST_META_KEYS = ["dataDate", "cut", "checkedOn", "source"];
@@ -101,7 +102,9 @@ function sourceUrls(src, transporte) {
   return urls;
 }
 
-export function semanticPayload(buf, contentType = "") {
+export function semanticPayload(buf, contentType = "", src = null) {
+  if (src?.semanticExtractor === "cuidados-guia") return cuidadosGuideSignature(buf.toString("utf8"));
+  if (src?.semanticExtractor) throw new Error(`Extractor semántico no soportado: ${src.semanticExtractor}`);
   if (!/(?:text\/html|application\/xhtml\+xml)/i.test(String(contentType))) return buf;
   const text = buf.toString("utf8")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
@@ -129,8 +132,10 @@ export async function runUpdate({
   fetchImpl = globalThis.fetch,
   now = new Date().toISOString(),
   validatorPath = null,
+  allowNormative = false,
 }) {
   if (!VALID_LAYERS.includes(layer)) throw new Error(`Capa no válida: ${layer}`);
+  if (allowNormative && !candidateDir) throw new Error("La aprobación normativa requiere un JSON candidato.");
 
   // Recuperación ante corte: si una promoción murió entre renames, data/current
   // puede faltar y current.old conserva la versión buena; se restaura antes de leer.
@@ -161,6 +166,7 @@ export async function runUpdate({
     promoted: false,
     quarantined: false,
     normative: false,
+    normativeApproved: false,
     recovered,
     curation: [],
     outcome: null,
@@ -173,8 +179,9 @@ export async function runUpdate({
     for (const url of urls) {
       const prev = state.sources[url];
       const headers = { "user-agent": "Mozilla/5.0 (compatible; puedo-llegar-beta/1.0; +https://github.com/sdij/cuida-m)" };
-      if (prev?.etag) headers["if-none-match"] = prev.etag;
-      if (prev?.lastModified) headers["if-modified-since"] = prev.lastModified;
+      const useConditional = src.conditional !== false && !src.semanticExtractor;
+      if (useConditional && prev?.etag) headers["if-none-match"] = prev.etag;
+      if (useConditional && prev?.lastModified) headers["if-modified-since"] = prev.lastModified;
       try {
         const res = await fetchImpl(url, {
           redirect: "follow",
@@ -188,7 +195,14 @@ export async function runUpdate({
         }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const buf = Buffer.from(await res.arrayBuffer());
-        fetched.push({ url, src, buf, contentType: res.headers.get("content-type") ?? "",
+        const contentType = res.headers.get("content-type") ?? "";
+        let semantic;
+        try {
+          semantic = semanticPayload(buf, contentType, src);
+        } catch (e) {
+          throw new Error(`Extracción semántica fallida: ${e?.message ?? e}`);
+        }
+        fetched.push({ url, src, buf, semantic, contentType,
           etag: res.headers.get("etag"), lastModified: res.headers.get("last-modified"), prev });
       } catch (e) {
         report.failures.push({ url, source: src.id, error: String(e.message ?? e) });
@@ -206,7 +220,7 @@ export async function runUpdate({
       state.sources[item.url] = { ...item.prev, etag: item.etag ?? item.prev.etag ?? null, checkedAt: now };
       continue;
     }
-    const hash = createHash("sha256").update(semanticPayload(item.buf, item.contentType)).digest("hex");
+    const hash = createHash("sha256").update(item.semantic).digest("hex");
     const prev = item.prev;
     // Algunas fuentes alternan reediciones equivalentes del mismo contenido
     // (p. ej. el CDN de CRTM sirve dos versiones del cartel de la 224). Un
@@ -251,7 +265,7 @@ export async function runUpdate({
   } else if (realChanges.length && !candidateDir) {
     quarantineReason = "Cambio detectado en la fuente oficial sin JSON candidato extraído: extracción asistida pendiente.";
   } else if (candidateDir) {
-    if (report.normative) {
+    if (report.normative && !allowNormative) {
       quarantineReason = "Candidato normativo en cuarentena: cuantías/copagos/plazos/derechos requieren revisión humana.";
     } else {
       let validationDir = candidateDir;
@@ -290,14 +304,28 @@ export async function runUpdate({
             const candidateLayer = await readJson(candidateLayerPath);
             const currentLayer = await readJson(currentLayerPath);
             const policy = config.candidatePolicies?.[layer] ?? null;
-            if (policy) {
-              const disallowed = findDisallowedCandidateChanges(candidateLayer, currentLayer, policy);
+            const reviewablePaths = allowNormative ? (policy?.reviewablePaths ?? []) : [];
+            if (allowNormative && report.normative && reviewablePaths.length === 0) {
+              quarantineReason = `No hay rutas revisables configuradas para aprobar el cambio normativo de ${layer}.`;
+            } else if (policy) {
+              const effectivePolicy = reviewablePaths.length
+                ? { ...policy, promotablePaths: [...(policy.promotablePaths ?? []), ...reviewablePaths] }
+                : policy;
+              const disallowed = findDisallowedCandidateChanges(candidateLayer, currentLayer, effectivePolicy);
               if (disallowed.length) {
                 quarantineReason = `Candidato con cambios no promocionables en ${layer}: ${disallowed.join(", ")}. Requiere revisión humana.`;
+              }
+              if (!quarantineReason && allowNormative && report.normative) {
+                const hasReviewableChange = diffJson(candidateLayer, currentLayer)
+                  .some((changedPath) => reviewablePaths.some((allowed) => changedPath === allowed || changedPath.startsWith(`${allowed}.`)));
+                if (!hasReviewableChange) {
+                  quarantineReason = `La fuente normativa cambió pero el candidato no actualiza ninguna ruta revisable (${reviewablePaths.join(", ")}).`;
+                }
               }
             }
             if (!quarantineReason) {
               promotionPrepared = true;
+              if (allowNormative) report.normativeApproved = true;
               if (dryRun) {
                 report.wouldPromote = true;
               } else {

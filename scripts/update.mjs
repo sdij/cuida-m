@@ -1,6 +1,6 @@
 // Pipeline de actualización por capa o para todas las capas.
-//   node scripts/update.mjs transporte|salud|cuidados|festivos [--candidate DIR] [--dry-run] [--report FILE | --report-dir DIR]
-//   node scripts/update.mjs todas [--candidate-root DIR] [--dry-run] [--report-dir DIR]
+//   node scripts/update.mjs transporte|salud|cuidados|festivos [--candidate DIR] [--approve-normative] [--dry-run] [--report FILE | --report-dir DIR]
+//   node scripts/update.mjs todas [--candidate-root DIR] [--approve-normative] [--dry-run] [--report-dir DIR]
 // - Descarga las fuentes oficiales de cada capa y compara hash/ETag con data/state.json.
 // - Si no hay cambios: registra la comprobación y sale 0.
 // - Si hay cambios y NO hay candidato: marca la capa stale en el manifest,
@@ -8,7 +8,8 @@
 // - Si hay candidato (JSON ya extraído): valida esquema/rangos y política de la
 //   capa; si pasa, promueve atómicamente con copia de la versión buena.
 // - Cambios normativos de Cuidados (cuantías/copagos/plazos/derechos) nunca se
-//   autoaplican: quedan en cuarentena para revisión humana.
+//   autoaplican: quedan en cuarentena salvo revisión humana local con
+//   --approve-normative y un candidato válido que cubra las rutas revisables.
 // - Si una fuente cae: la última versión buena queda intacta y se marca stale.
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -29,7 +30,8 @@ const candidateRootArg = valueFor("--candidate-root");
 const reportArg = valueFor("--report");
 const reportDirArg = valueFor("--report-dir");
 const dryRun = args.includes("--dry-run");
-const usage = "Uso: node scripts/update.mjs transporte|salud|cuidados|festivos|todas [--candidate DIR | --candidate-root DIR] [--dry-run] [--report FILE | --report-dir DIR]";
+const approveNormative = args.includes("--approve-normative");
+const usage = "Uso: node scripts/update.mjs transporte|salud|cuidados|festivos|todas [--candidate DIR | --candidate-root DIR] [--approve-normative] [--dry-run] [--report FILE | --report-dir DIR]";
 
 if (![...VALID_LAYERS, "festivos", "todas"].includes(layer)) {
   console.error(usage);
@@ -39,6 +41,10 @@ if (![...VALID_LAYERS, "festivos", "todas"].includes(layer)) {
 if (layer === "festivos") {
   if (candidateArg || candidateRootArg) {
     console.error("El dataset festivos se extrae automáticamente; no usa --candidate.");
+    process.exit(2);
+  }
+  if (approveNormative) {
+    console.error("--approve-normative no se aplica al dataset festivos.");
     process.exit(2);
   }
   if (reportArg && reportDirArg) {
@@ -66,6 +72,10 @@ if (layer === "todas") {
     console.error("Con 'todas' usa --candidate-root (carpeta con subcarpetas por capa).");
     process.exit(2);
   }
+  if (approveNormative && !candidateRootArg) {
+    console.error("--approve-normative requiere --candidate-root.");
+    process.exit(2);
+  }
   if (reportArg) {
     console.error("Con 'todas' usa --report-dir (un JSON por capa).");
     process.exit(2);
@@ -76,6 +86,7 @@ if (layer === "todas") {
       candidateRoot: candidateRootArg ? path.resolve(candidateRootArg) : null,
       dryRun,
       reportDir: reportDirArg ? path.resolve(reportDirArg) : null,
+      approveNormative,
     });
     console.log(JSON.stringify(summary, null, 2));
     process.exit(summary.failures ? 1 : 0);
@@ -95,6 +106,10 @@ if (reportArg && reportDirArg) {
 }
 
 const candidateDir = candidateArg ? path.resolve(candidateArg) : null;
+if (approveNormative && !candidateDir) {
+  console.error("--approve-normative requiere --candidate.");
+  process.exit(2);
+}
 const reportPath = reportArg
   ? path.resolve(reportArg)
   : reportDirArg
@@ -103,7 +118,7 @@ const reportPath = reportArg
 
 try {
   if (reportDirArg && reportPath) await mkdir(path.dirname(reportPath), { recursive: true });
-  const report = await runUpdate({ root, layer, candidateDir, dryRun, reportPath });
+  const report = await runUpdate({ root, layer, candidateDir, dryRun, reportPath, allowNormative: approveNormative });
   console.log(JSON.stringify(report, null, 2));
   process.exit(report.failures.length ? 1 : 0);
 } catch (e) {

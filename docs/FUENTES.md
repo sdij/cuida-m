@@ -241,14 +241,23 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   (https://www.comunidad.madrid/asuntos-sociales/lista-espera-servicios-prestaciones-atencion-dependencia,
   corte actual del dato: 30 de noviembre de 2026) **dejó de monitorizarse**
   por el mismo motivo: rota contenido entre peticiones.
-- Guía práctica (https://www.comunidad.madrid/asuntos-sociales/guia-practica-dependencia)
-  y trámite (https://sede.comunidad.madrid/prestacion-social/reconocimiento-dependencia):
-  **sin detector automático**. Son HTML que rotan contenido entre peticiones y
-  entre horas, así que el hash no distingue ruido de cambio normativo; la
-  revisión de cuantías/copagos/plazos/derechos es manual. La protección
-  normativa sigue garantizada por la política de promoción: un candidato que
-  toque esos campos nunca se autoaplica (compuerta `normative` probada en
-  tests con una fuente sintética).
+- Detector de cuantías (`cuidados-guia`, `normative: true`): guía práctica
+  https://www.comunidad.madrid/asuntos-sociales/guia-practica-dependencia,
+  consultada el 02-01-2027 (fecha visible de la guía: 03-11-2026). El HTML
+  rota UUIDs de menús, noticias, mapas y configuración de scripts entre
+  peticiones y horas, y su `Last-Modified` es dinámico; por eso no se usa hash
+  del HTML ni petición condicional. `cuidados-guia` extrae solo las cinco
+  tablas estables de cuantías (PEVS SAD, residencia y centro de día, PECEF y
+  PEAP) y firma su JSON normalizado. Cinco comprobaciones seguidas dieron dos
+  hashes de HTML distintos pero las mismas tablas, y los 34 importes
+  coincidieron con `data/current/cuidados.json`. Un cambio real en las tablas
+  queda en cuarentena normativa; la revisión humana prepara el candidato con
+  `npm run extract:cuidados -- --out-dir candidatos/cuidados` y lo promueve en
+  local con `--approve-normative` (el workflow programado nunca usa ese flag).
+  El trámite de la sede
+  (https://sede.comunidad.madrid/prestacion-social/reconocimiento-dependencia)
+  sigue **sin detector automático**; plazos, copagos y derechos se revisan a
+  mano.
 - Registro de centros de atención social (datos abiertos, CC BY 4.0):
   https://datos.comunidad.madrid/dataset/atencion_social_registro_centros
   (CSV/JSON actualizado el 15-12-2026; consultado el 23-12-2026). Los
@@ -261,13 +270,16 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
   en `funding`. La lista se revisa a mano y no se autopromociona.
 - Política de promoción: un candidato solo se promueve si cambia `waitingLists`
   o los metadatos permitidos (`meta.dataDate`, `meta.cut`, `meta.checkedOn`,
-  `meta.source`, `meta.stale`). Cualquier cambio en cuantías, copagos, plazos,
-  derechos, corredores o centros queda en cuarentena para revisión humana.
-- Un cambio en las fuentes marcadas `normative` fuerza cuarentena aunque el
-  candidato solo modifique listas. Nunca se autoaplican cambios normativos.
-  Desde el 23-12-2026 ninguna fuente real lleva esa marca (las páginas HTML
-  normativas rotaban contenido); la compuerta se mantiene en el pipeline y se
-  cubre con una fuente sintética en los tests.
+  `meta.source`, `meta.stale`). `amounts` está declarado en `reviewablePaths`:
+  solo se acepta con aprobación explícita y un cambio real en `amounts`.
+  Cualquier cambio en copagos, plazos, derechos, corredores, centros o avisos
+  queda en cuarentena para revisión humana.
+- Un cambio en las fuentes marcadas `normative` (hoy `cuidados-guia`) fuerza
+  cuarentena aunque el candidato solo modifique listas. Nunca se autoaplican
+  cambios normativos: retirar la cuarentena exige ejecutar en local
+  `node scripts/update.mjs cuidados --candidate candidatos/cuidados --approve-normative`
+  tras revisar las tablas extraídas. La compuerta se cubre en tests con la guía
+  real simulada y con una fuente normativa sintética.
 
 ## Festivos — Comunidad de Madrid, datos abiertos (mensual)
 
@@ -365,8 +377,8 @@ Configuración máquina en `config/sources.json`. URLs verificadas el
 
 No forman parte de las fuentes oficiales: se editan a mano y quedan cubiertos
 por la validación. En Cuidados no están entre las rutas promocionables, así
-que un candidato que los toque va a cuarentena; en Transporte toda promoción
-ya exige revisión humana.
+que un candidato que los toque va a cuarentena; `amounts` solo es revisable con
+aprobación explícita. En Transporte toda promoción ya exige revisión humana.
 
 ## Actualización a demanda de todas las capas
 

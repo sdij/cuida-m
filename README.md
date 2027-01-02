@@ -77,6 +77,13 @@ workflow de despliegue.
   conserva datos dispersos (cada caso debe tener al menos una espera). La UI
   agrupa el selector en Consultas externas, Pruebas diagnósticas y terapéuticas
   y Cirugías, con Traumatología como opción por defecto y tras «Limpiar».
+- Cuidados extrae las cinco tablas de cuantías de la guía práctica con
+  `npm run extract:cuidados -- --out-dir /tmp/cuidados-candidato` (o
+  `--out /tmp/cuidados.json`), sin tocar `data/current`. La fuente se firma
+  solo por esas tablas: el ruido de UUIDs, menús, noticias, mapas y scripts
+  que rota el HTML no cuenta como cambio. Un cambio real de cuantías queda en
+  cuarentena normativa y solo se promueve en local, tras revisar el candidato,
+  con `--approve-normative`.
 - Estado de cobertura (29-12-2026): 46 corredores, 27 tablas de líneas, 19
   matriciales, 2 tablas de frecuencia (`8224H1`/`8224H2`, línea 224) y 22 PDF
   (ninguno pendiente); 245 escenarios (195 verificados, 50 parciales,
@@ -88,7 +95,7 @@ workflow de despliegue.
 | Workflow | Cuándo | Qué hace |
 |---|---|---|
 | `.github/workflows/deploy.yml` | Push a `main`, manual o llamado por el de actualización | `npm test` + `npm run build` + despliegue a Pages (permisos mínimos: `contents: read` para construir; `pages: write` + `id-token: write` solo en el job de despliegue) |
-| `.github/workflows/update.yml` | Transporte diario 05:15 UTC · Salud lunes 05:30 UTC · Cuidados día 2 05:45 UTC · Festivos día 3 06:00 UTC · manual (`transporte`, `salud`, `cuidados`, `festivos` o `todas`) | Comprueba la fuente oficial con `scripts/update.mjs`, usa peticiones condicionales y extracción semántica de HTML, guarda un informe por capa como artefacto y decide cuarentena/issue por capa. Con `todas` ejecuta las tres capas en orden y hace un único commit y despliegue. `festivos` actualiza su dataset derivado sin candidato manual |
+| `.github/workflows/update.yml` | Transporte diario 05:15 UTC · Salud lunes 05:30 UTC · Cuidados día 2 05:45 UTC · Festivos día 3 06:00 UTC · manual (`transporte`, `salud`, `cuidados`, `festivos` o `todas`) | Comprueba la fuente oficial con `scripts/update.mjs`, usa peticiones condicionales y extracción semántica específica de Cuidados (solo las tablas de cuantías), guarda un informe por capa como artefacto y decide cuarentena/issue por capa. Con `todas` ejecuta las tres capas en orden y hace un único commit y despliegue. `festivos` actualiza su dataset derivado sin candidato manual |
 | `.github/workflows/ci.yml` | Pull request a `main` o manual | `npm run validate` + `npm run coverage` + `npm test` + `npm run build` antes de integrar cambios |
 
 Resultados posibles de una comprobación:
@@ -112,9 +119,12 @@ Resultados posibles de una comprobación:
   informe queda como artefacto de la ejecución (90 días) y se abre o actualiza
   una issue «Datos \<capa\>: revisión pendiente» para que una persona lo revise;
   cuando la capa se recupera, el workflow cierra la issue automáticamente.
-- **Cambio normativo de Cuidados:** la fuente normativa (guía y sede) y
-  cualquier cambio fuera de `waitingLists`/metadatos permitidos van siempre a
-  cuarentena, aunque el candidato solo modifique listas.
+- **Cambio normativo de Cuidados:** un cambio en las tablas de la guía
+  (`cuidados-guia`, marcada `normative`) o cualquier cambio fuera de
+  `waitingLists`/metadatos permitidos va siempre a cuarentena, aunque el
+  candidato solo modifique listas. El workflow programado nunca aprueba
+  cuantías: prepara la revisión humana y, tras validar el candidato, la
+  promoción local exige `--approve-normative`.
 - **Primera comprobación (`first-check`):** guarda el baseline de hashes en
   `data/state.json` sin modificar los datos publicados.
 
@@ -131,7 +141,7 @@ promueve, todas las promociones válidas comparten un único commit/push y un
 |---|---|---|---|
 | Transporte | Diario | Detectar cambios en GTFS/PDF CRTM por hash y avisar con issue | Regenerar horarios: el GTFS de interurbanos es parcial (sin 720/724 completas) y los PDF exigen extracción; hace falta preparar un JSON candidato, validarlo y relanzar el workflow manual con `candidate_dir` |
 | Salud | Semanal | Detectar nuevo corte en las páginas oficiales y avisar | Extraer demora por hospital/caso: `npm run extract:salud` consulta la API pública de ES·pera y prepara el candidato; se valida y promueve igual que Transporte |
-| Cuidados | Mensual | Detectar cambios en listas y guía y avisar; promover un candidato que solo cambie `waitingLists` y metadatos permitidos | Cuantías, copagos, plazos, derechos, corredores y centros: **cuarentena normativa**, nunca se autoaplican; revisión humana siempre |
+| Cuidados | Mensual | Detectar cambios en listas y en las cinco tablas de cuantías de la guía por firma semántica, avisar y promover un candidato que solo cambie `waitingLists` y metadatos permitidos | Cuantías: `npm run extract:cuidados -- --out-dir …` prepara el candidato y la promoción local exige `--approve-normative` tras revisión humana. Copagos, plazos, derechos, corredores y centros siguen siempre en cuarentena |
 | Festivos | Mensual | Descargar los JSON oficiales, normalizar, validar y promover el calendario por entidad; conserva años ya verificados y exige los ámbitos de la beta en cada año; avisar si falla o el candidato no valida | Si falta el año publicado o el dataset está `stale`, la UI pide tipo de día manual; no se extrapolan calendarios |
 
 Es decir: la app **nunca sirve datos viejos como si fueran nuevos**; o están
@@ -196,6 +206,7 @@ npm run validate    # esquema, rangos y cobertura de data/current
 npm run coverage    # informe de cobertura y horarios verificados/parciales/estimados
 npm run extract:transporte -- --id 8653H1 --pdf-dir /tmp/crtm --out /tmp/candidato.json
 npm run extract:salud -- --out /tmp/salud.json
+npm run extract:cuidados -- --out-dir /tmp/cuidados-candidato
 npm run update:transporte   # o update:salud / update:cuidados
 npm run update:festivos     # dataset de festivos regionales y locales
 npm run extract:festivos -- --out /tmp/festivos.json
@@ -214,7 +225,9 @@ Cerceda con Villalba primero (25,6); Cuidados sin solicitar viviendo sola
 municipio cercano, centros privados sin concierto mostrados todos y ordenados
 por zona, cuantías y horas); pipeline con `fetch` simulado en
 directorios temporales (first-check, no-change, cuarentena, stale, dry-run,
-promoción de listas, bloqueo normativo y manifest candidato no confiable);
+promoción de listas, bloqueo normativo y manifest candidato no confiable,
+aprobación explícita de cuantías y firmas estables ante ruido HTML);
+extracción de cuantías por CLI contra un servidor local sin tocar `data/current`;
 `runUpdateAll` con todas las capas, informes por capa, promoción y cuarentena
 en la misma ejecución, aislamiento de fallos y dry-run; normalización y
 validación de festivos, resolución de festivo local por entidad, ida/vuelta
@@ -246,6 +259,12 @@ SW (`BUILD_VERSION = <versiónDatos>-<buildId>`). En `dist/` queda
 Para promover un candidato extraído a mano en local:
 `node scripts/update.mjs transporte --candidate candidatos/transporte`
 (valida esquema/rangos, aplica la política de la capa y guarda copia previa).
+Para aplicar una revisión humana de cuantías de Cuidados, parte del candidato
+completo que crea `npm run extract:cuidados -- --out-dir candidatos/cuidados` y
+promuévelo en local con
+`node scripts/update.mjs cuidados --candidate candidatos/cuidados --approve-normative`
+(primero conviene comprobarlo con `--dry-run`); sin ese flag, o si el candidato
+toca campos fuera de `amounts` y los metadatos permitidos, queda en cuarentena.
 En Transporte, las exclusiones manuales de tokens declaradas en
 `config/transport-curation.json` se aplican al candidato antes de validarlo y
 quedan registradas en `curation` del informe (por ejemplo, el `23:00x`

@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runUpdateAll } from "../scripts/lib/update-all.mjs";
+import { CUIDADOS_GUIDE_URL } from "../scripts/lib/extract-cuidados.mjs";
+import { cuidadosGuideHtml } from "./helpers/cuidados-guide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const validatorPath = path.join(root, "scripts/validate.mjs");
@@ -39,10 +41,13 @@ async function makeCandidate(layer, mutate) {
 }
 
 function fakeFetch(version = "v1", changedUrl = null, changedVersion = "v2") {
-  return async (url) => new Response(
-    Buffer.from(`${url === changedUrl ? changedVersion : version}:${url}`),
-    { status: 200, headers: { etag: `"${version}"` } },
-  );
+  return async (url) => {
+    const current = JSON.parse(await readFile(path.join(root, "data/current/cuidados.json"), "utf8"));
+    const body = url === CUIDADOS_GUIDE_URL
+      ? Buffer.from(cuidadosGuideHtml(current.amounts, { version }))
+      : Buffer.from(`${url === changedUrl ? changedVersion : version}:${url}`);
+    return new Response(body, { status: 200, headers: { etag: `"${version}"` } });
+  };
 }
 
 async function snapshot(rootDir) {
@@ -124,11 +129,12 @@ test("runUpdateAll aísla un fallo de fuente y sigue comprobando las demás capa
   await primeBaseline(rootDir);
   const config = JSON.parse(await readFile(path.join(rootDir, "config/sources.json"), "utf8"));
   const saludUrl = config.sources.find((s) => s.layer === "salud").url;
+  const baseFetch = fakeFetch("v1");
   const summary = await runUpdateAll({
     root: rootDir,
     fetchImpl: async (url) => url === saludUrl
       ? new Response("error", { status: 500 })
-      : new Response(Buffer.from(`v1:${url}`), { status: 200 }),
+      : baseFetch(url),
     validatorPath, now: "2026-12-22T01:00:00.000Z",
   });
   const byLayer = Object.fromEntries(summary.reports.map((r) => [r.layer, r]));

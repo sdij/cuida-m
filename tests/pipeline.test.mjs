@@ -7,9 +7,23 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runUpdate, semanticPayload } from "../scripts/lib/update-core.mjs";
+import { CUIDADOS_GUIDE_URL } from "../scripts/lib/extract-cuidados.mjs";
+import { cuidadosGuideHtml } from "./helpers/cuidados-guide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const validatorPath = path.join(root, "scripts/validate.mjs");
+
+async function guideBody(version = "v1", mutate = null, noise = "") {
+  const current = JSON.parse(await readFile(path.join(root, "data/current/cuidados.json"), "utf8"));
+  const amounts = structuredClone(current.amounts);
+  mutate?.(amounts);
+  return Buffer.from(cuidadosGuideHtml(amounts, { version, noise }));
+}
+
+async function sourceBody(src, url, version = "v1") {
+  if (src.semanticExtractor === "cuidados-guia") return guideBody(version);
+  return Buffer.from(`${version}:${url}`);
+}
 
 async function makeRoot() {
   const dir = await mkdtemp(path.join(tmpdir(), "puedo-root-"));
@@ -47,10 +61,24 @@ async function makeCandidate(layer, mutate, mutateManifest) {
 }
 
 function fakeFetch(version = "v1") {
-  return async (url) => new Response(Buffer.from(`${version}:${url}`), {
-    status: 200,
-    headers: { etag: `"${version}"` },
-  });
+  return async (url) => {
+    const body = url === CUIDADOS_GUIDE_URL ? await guideBody(version) : Buffer.from(`${version}:${url}`);
+    return new Response(body, {
+      status: 200,
+      headers: { etag: `"${version}"` },
+    });
+  };
+}
+
+function guideFetch(version = "v1", mutate = null) {
+  const baseFetch = fakeFetch(version);
+  return async (url) => {
+    if (url !== CUIDADOS_GUIDE_URL) return baseFetch(url);
+    return new Response(await guideBody(version, mutate), {
+      status: 200,
+      headers: { etag: `"${version}"` },
+    });
+  };
 }
 
 async function baselineState(layer, version = "v1") {
@@ -58,8 +86,9 @@ async function baselineState(layer, version = "v1") {
   const sources = {};
   for (const src of config.sources.filter((s) => s.layer === layer)) {
     for (const url of [src.url, ...(src.also ?? [])].filter(Boolean)) {
-      const body = Buffer.from(`${version}:${url}`);
-      sources[url] = { sha256: createHash("sha256").update(body).digest("hex"), etag: `"${version}"`, size: body.length, checkedAt: "2026-12-21T00:00:00.000Z" };
+      const body = await sourceBody(src, url, version);
+      const hash = createHash("sha256").update(semanticPayload(body, "", src)).digest("hex");
+      sources[url] = { sha256: hash, etag: `"${version}"`, size: body.length, checkedAt: "2026-12-21T00:00:00.000Z" };
     }
   }
   return { updatedAt: "2026-12-21T00:00:00.000Z", sources };
@@ -77,8 +106,9 @@ async function fullBaselineState(layer, version = "v1") {
       }
     }
     for (const url of [src.url, ...(src.also ?? [])].filter(Boolean)) {
-      const body = Buffer.from(`${version}:${url}`);
-      sources[url] = { sha256: createHash("sha256").update(body).digest("hex"), etag: `"${version}"`, size: body.length, checkedAt: "2026-12-21T00:00:00.000Z" };
+      const body = await sourceBody(src, url, version);
+      const hash = createHash("sha256").update(semanticPayload(body, "", src)).digest("hex");
+      sources[url] = { sha256: hash, etag: `"${version}"`, size: body.length, checkedAt: "2026-12-21T00:00:00.000Z" };
     }
   }
   return { updatedAt: "2026-12-21T00:00:00.000Z", sources };
@@ -331,13 +361,111 @@ test("fuente normativa cambiada queda en cuarentena aunque el candidato solo cam
   baseline.sources[normativeUrl] = { sha256: createHash("sha256").update(normativeBody).digest("hex"), etag: '"v1"', size: normativeBody.length, checkedAt: "2026-12-21T00:00:00.000Z" };
   await writeFile(path.join(rootDir, "data/state.json"), JSON.stringify(baseline, null, 2));
   const candidate = await makeCandidate("cuidados", (c) => { c.waitingLists[0].people += 1; });
-  const fetch = async (url) => new Response(Buffer.from(`${url === normativeUrl ? "v2" : "v1"}:${url}`), { status: 200 });
+  const baseFetch = fakeFetch("v1");
+  const fetch = async (url) => url === normativeUrl
+    ? new Response(Buffer.from(`v2:${url}`), { status: 200 })
+    : baseFetch(url);
   const report = await runUpdate({
     root: rootDir, layer: "cuidados", candidateDir: candidate,
     fetchImpl: fetch, validatorPath, now: "2026-12-22T00:00:00.000Z",
   });
   assert.equal(report.outcome, "quarantine");
   assert.equal(report.normative, true);
+});
+
+test("si la guía cambia de estructura la extracción falla y Cuidados queda stale sin avanzar baseline", async () => {
+  const rootDir = await makeRoot();
+  const baseline = await baselineState("cuidados", "v1");
+  await writeFile(path.join(rootDir, "data/state.json"), JSON.stringify(baseline, null, 2));
+  const baseFetch = fakeFetch("v1");
+  const fetch = async (url) => url === CUIDADOS_GUIDE_URL
+    ? new Response("<html><body>nueva estructura sin tablas</body></html>", { status: 200 })
+    : baseFetch(url);
+  const report = await runUpdate({
+    root: rootDir, layer: "cuidados", fetchImpl: fetch,
+    validatorPath, now: "2027-01-02T00:00:00.000Z",
+  });
+  assert.equal(report.outcome, "source-failure");
+  assert.equal(report.failures.length, 1);
+  assert.match(report.failures[0].error, /Extracción semántica fallida/);
+  const current = JSON.parse(await readFile(path.join(rootDir, "data/current/cuidados.json"), "utf8"));
+  assert.equal(current.amounts.pecef.I.min, 180);
+  const state = JSON.parse(await readFile(path.join(rootDir, "data/state.json"), "utf8"));
+  assert.equal(state.sources[CUIDADOS_GUIDE_URL].sha256, baseline.sources[CUIDADOS_GUIDE_URL].sha256);
+  const manifest = JSON.parse(await readFile(path.join(rootDir, "data/current/manifest.json"), "utf8"));
+  assert.equal(manifest.layers.cuidados.stale, true);
+});
+
+test("Cuidados promueve cuantías con la guía cambiada solo con aprobación normativa explícita", async () => {
+  const rootDir = await makeRoot();
+  await writeFile(path.join(rootDir, "data/state.json"), JSON.stringify(await baselineState("cuidados", "v1"), null, 2));
+  const candidate = await makeCandidate("cuidados", (c) => {
+    c.amounts.pecef.I.min += 1;
+    c.amounts.pecef.I.max += 1;
+    c.meta.checkedOn = "2 de enero de 2027";
+  });
+  const fetch = guideFetch("v2", (amounts) => {
+    amounts.pecef.I.min += 1;
+    amounts.pecef.I.max += 1;
+  });
+  const blocked = await runUpdate({
+    root: rootDir, layer: "cuidados", candidateDir: candidate, fetchImpl: fetch,
+    validatorPath, now: "2027-01-02T00:00:00.000Z",
+  });
+  assert.equal(blocked.outcome, "quarantine");
+  assert.equal(blocked.normative, true);
+  assert.equal(blocked.normativeApproved, false);
+  assert.match(blocked.reason, /normativo/);
+  let current = JSON.parse(await readFile(path.join(rootDir, "data/current/cuidados.json"), "utf8"));
+  assert.equal(current.amounts.pecef.I.min, 180);
+
+  const approved = await runUpdate({
+    root: rootDir, layer: "cuidados", candidateDir: candidate, fetchImpl: fetch,
+    validatorPath, allowNormative: true, now: "2027-01-02T01:00:00.000Z",
+  });
+  assert.equal(approved.outcome, "promoted");
+  assert.equal(approved.normative, true);
+  assert.equal(approved.normativeApproved, true);
+  current = JSON.parse(await readFile(path.join(rootDir, "data/current/cuidados.json"), "utf8"));
+  assert.equal(current.amounts.pecef.I.min, 181);
+  assert.equal(current.amounts.pecef.I.max, 181);
+  assert.equal(current.meta.checkedOn, "2 de enero de 2027");
+  assert.equal(current.meta.dataDate, "2026-11-30");
+});
+
+test("la aprobación normativa exige cambio en amounts y no permite campos ajenos", async () => {
+  const rootDir = await makeRoot();
+  await writeFile(path.join(rootDir, "data/state.json"), JSON.stringify(await baselineState("cuidados", "v1"), null, 2));
+  const listOnly = await makeCandidate("cuidados", (c) => { c.waitingLists[0].people += 1; });
+  const guideChanged = guideFetch("v2", (amounts) => {
+    amounts.pecef.I.min += 1;
+    amounts.pecef.I.max += 1;
+  });
+  const missingAmounts = await runUpdate({
+    root: rootDir, layer: "cuidados", candidateDir: listOnly, fetchImpl: guideChanged,
+    validatorPath, allowNormative: true, now: "2027-01-02T00:00:00.000Z",
+  });
+  assert.equal(missingAmounts.outcome, "quarantine");
+  assert.match(missingAmounts.reason, /ninguna ruta revisable \(amounts\)/);
+  const original = JSON.parse(await readFile(path.join(root, "data/current/cuidados.json"), "utf8"));
+  let current = JSON.parse(await readFile(path.join(rootDir, "data/current/cuidados.json"), "utf8"));
+  assert.equal(current.waitingLists[0].people, original.waitingLists[0].people);
+
+  const rootDir2 = await makeRoot();
+  await writeFile(path.join(rootDir2, "data/state.json"), JSON.stringify(await baselineState("cuidados", "v1"), null, 2));
+  const outOfPolicy = await makeCandidate("cuidados", (c) => {
+    c.amounts.pecef.I.min += 1;
+    c.amounts.pecef.I.max += 1;
+    c.notices.applicationDeadline.text += " Revisado.";
+  });
+  const rejected = await runUpdate({
+    root: rootDir2, layer: "cuidados", candidateDir: outOfPolicy, fetchImpl: guideChanged,
+    validatorPath, allowNormative: true, now: "2027-01-02T01:00:00.000Z",
+  });
+  assert.equal(rejected.outcome, "quarantine");
+  assert.match(rejected.reason, /notices/);
+  current = JSON.parse(await readFile(path.join(rootDir2, "data/current/cuidados.json"), "utf8"));
+  assert.equal(current.amounts.pecef.I.min, 180);
 });
 
 test("un fallo de fuente bloquea la promoción aunque otra fuente cambie y haya candidato", async () => {

@@ -12,6 +12,7 @@ const failReport = (layer, now, error, reason) => ({
   promoted: false,
   quarantined: true,
   normative: false,
+  normativeApproved: false,
   recovered: false,
   outcome: "error",
   reason,
@@ -26,6 +27,7 @@ export async function runUpdateAll({
   fetchImpl = globalThis.fetch,
   now = new Date().toISOString(),
   validatorPath = null,
+  approveNormative = false,
 }) {
   if (!Array.isArray(layers) || layers.length === 0 || layers.some((layer) => !VALID_LAYERS.includes(layer))) {
     throw new Error(`Capas no válidas: ${Array.isArray(layers) ? layers.join(", ") : layers}`);
@@ -43,6 +45,7 @@ export async function runUpdateAll({
     try {
       report = await runUpdate({
         root, layer, candidateDir, dryRun, reportPath, fetchImpl, now, validatorPath,
+        allowNormative: approveNormative && Boolean(candidateDir),
       });
     } catch (e) {
       const error = String(e?.message ?? e);

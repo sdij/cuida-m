@@ -10,6 +10,9 @@
         "meta.checkedOn",
         "meta.source",
         "meta.stale"
+      ],
+      "reviewablePaths": [
+        "amounts"
       ]
     }
   },
@@ -80,6 +83,17 @@
         "https://datos.comunidad.madrid/dataset/1b965fe0-63ee-4c47-9725-12875093de2f/resource/49d6e839-1797-4dd0-932f-91770ea2a469/download/beneficiarios-y-prestaciones-del-sistema-para-la-autonomia-y-atencion-a-la-dependencia.json"
       ],
       "notes": "Datasets JSON del SAD (solicitudes/resoluciones y beneficiarios/prestaciones), fuente máquina estable más próxima a la dependencia. La página HTML de listas rota contenido entre peticiones y dejó de monitorizarse. Candidato validable si solo cambia waitingLists y metadatos; cuantías/copagos/plazos/derechos quedan en cuarentena."
+    },
+    {
+      "id": "cuidados-guia",
+      "layer": "cuidados",
+      "cadence": "monthly",
+      "kind": "detector",
+      "url": "https://www.comunidad.madrid/asuntos-sociales/guia-practica-dependencia",
+      "normative": true,
+      "semanticExtractor": "cuidados-guia",
+      "conditional": false,
+      "notes": "Guía práctica de dependencia. El HTML rota noticias, mapas y UUIDs entre peticiones; la firma semántica extrae solo las 5 tablas estables de cuantías (PEVS SAD, residencia y centro de día, PECEF y PEAP). No usa Last-Modified ni peticiones condicionales. Un cambio en las tablas queda en cuarentena normativa y requiere el candidato de extract:cuidados y aprobación humana explícita."
     }
   ]
 }
