@@ -234,10 +234,14 @@ test("el landing CuidaM muestra identidad, mosaico hero con iconos y abre /panel
   await expect(page.locator("header brand-logo")).toHaveAttribute("variant", "horizontal");
   await expect(page.locator("header .brand-img--light")).toBeVisible();
   await expect(page.locator("#header-access")).toHaveCount(0);
-  await expect(page.locator("h1")).toHaveText("Muévete y cuídate sin barreras en Madrid");
+  await expect(page.locator("h1")).toHaveText("Muévete y cuídate sin barreras en la Sierra Noroeste de Madrid");
   await expect(page.locator(".hero-sub")).toContainText(
     "La app que une transporte accesible, salud y cuidados a domicilio para ti y los tuyos.",
   );
+  await expect(page.locator(".hero-sub")).toContainText(
+    "Beta centrada en la Sierra Noroeste de Madrid, con 10 municipios de origen y 12 hospitales.",
+  );
+  await expect(page.locator(".footer-tagline")).toContainText("Sierra Noroeste de Madrid");
   await expect(page.locator("#hero-cta")).toHaveText("Descubre CuidaM");
   await expect(page.locator('.hero-cta-row a[href="panel/"]')).toHaveCount(0);
   await expect(page.locator(".hero-cta-row")).not.toContainText("Abrir panel");
@@ -278,6 +282,7 @@ test("el landing CuidaM muestra identidad, mosaico hero con iconos y abre /panel
   await expect(page.locator("#app-view")).toBeVisible();
   await expect(page.locator("#back-home")).toHaveCount(0);
   await expect(page.locator('.header-actions a[href="../"]')).toContainText("← Inicio");
+  await expect(page.locator(".app-context")).toContainText("Sierra Noroeste de Madrid");
   await expect(page.locator("#freshness")).toContainText("Datos:");
   await expect(page.locator("#sources")).toContainText("Fuentes:");
   expect(errors).toEqual([]);

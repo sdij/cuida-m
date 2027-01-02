@@ -43,8 +43,9 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   assert.doesNotMatch(css, /\.pricing-grid|\.pricing-card|\.check-list|\.back-home|\.freshness-inline/);
   assert.match(css, /fonts\/nunito-latin\.woff2/);
   assert.match(css, /fonts\/nunito-latin-ext\.woff2/);
-  assert.match(html, /Muévete y cuídate sin barreras en Madrid/);
+  assert.match(html, /Muévete y cuídate sin barreras en la Sierra Noroeste de Madrid/);
   assert.match(html, /La app que une transporte accesible, salud y cuidados a domicilio para ti y los tuyos\./);
+  assert.match(html, /Beta centrada en la Sierra Noroeste de Madrid, con 10 municipios de origen y 12 hospitales\./);
   assert.match(html, /Descubre CuidaM/);
   assert.doesNotMatch(html, /Abrir panel/);
   assert.doesNotMatch(html, /id="freshness"/);
@@ -65,6 +66,8 @@ test("build estático con rutas relativas para subruta de GitHub Pages", async (
   for (const navLabel of ["Cómo funciona", "Servicios", "Tarifas", "Para cuidadores", "Contacto"]) {
     assert.ok(html.includes(navLabel), `falta el enlace ${navLabel}`);
   }
+  assert.match(panelHtml, /Panel CuidaM — Transporte, Salud y Cuidados en la Sierra Noroeste de Madrid/);
+  assert.match(panelHtml, /Panel · Sierra Noroeste de Madrid/);
   assert.match(panelHtml, /id="app-view"/);
   assert.doesNotMatch(panelHtml, /id="back-home"/);
   assert.match(panelHtml, /← Inicio/);
